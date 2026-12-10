@@ -684,22 +684,26 @@
   </div>
 
   <script>
-    function makeSvgDataUri(bg, accent, label) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bg}"/>
-            <stop offset="100%" stop-color="${accent}"/>
-          </linearGradient>
-        </defs>
-        <rect width="1200" height="750" fill="url(#g)"/>
-        <circle cx="960" cy="190" r="240" fill="#ffffff" fill-opacity="0.08"/>
-        <circle cx="240" cy="610" r="280" fill="#ffffff" fill-opacity="0.06"/>
-        <rect x="60" y="60" width="1080" height="630" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Georgia, serif" font-size="36" font-weight="700" letter-spacing="1">${label}</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
+   function makeSvgDataUri(bg, accent, label) {
+  const safeLabel = String(label || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${bg}"/>
+        <stop offset="100%" stop-color="${accent}"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="750" fill="url(#g)"/>
+    <circle cx="960" cy="190" r="240" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="240" cy="610" r="280" fill="#ffffff" fill-opacity="0.06"/>
+    <rect x="60" y="60" width="1080" height="630" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Georgia, serif" font-size="36" font-weight="700" letter-spacing="1">${safeLabel}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
 
     const DEFAULT_STATE = {
       licensed: false,
