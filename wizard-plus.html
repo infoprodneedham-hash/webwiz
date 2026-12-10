@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Wizard+ ($250 Pro Edition) — Multi-Page Boutique CMS &amp; Conversion Suite</title>
+  <meta name="description" content="Zero-subscription multi-page boutique website builder ($250 one-time) with live preview, lightbox slideshow, smart quote estimator, booking integration, conversion boosters, and Cloudflare Pages export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .tab-btn.active {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+    .preview-frame {
+      transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 h-screen flex flex-col overflow-hidden select-none">
+
+  <!-- Top Builder Header (Dedicated $250 Website Wizard+ Pro Edition) -->
+  <header class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between shrink-0 z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-slate-900 text-amber-300 flex items-center justify-center font-display font-extrabold text-sm shadow-sm">
+        W+
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-slate-900 text-sm tracking-tight">Website Wizard+</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-600 text-white shadow-2xs">Pro Edition &bull; $250 One-Time</span>
+          <span id="licenseStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Free Preview Mode</span>
+        </div>
+        <p class="text-[11px] text-slate-500 hidden sm:block">Multi-page static CMS, gallery lightbox, smart quotes &amp; conversion suite</p>
+      </div>
+    </div>
+
+    <!-- Center Page Switcher + Viewport Toggle -->
+    <div class="flex items-center gap-2">
+      <!-- Active Page Preview Switcher -->
+      <div class="hidden xl:flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2">Page:</span>
+        <button onclick="setActivePage('home')" id="pg-home" class="px-2 py-1 rounded text-xs font-semibold bg-white text-indigo-700 shadow-2xs transition">Home</button>
+        <button onclick="setActivePage('services')" id="pg-services" class="px-2 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Services</button>
+        <button onclick="setActivePage('gallery')" id="pg-gallery" class="px-2 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Gallery</button>
+        <button onclick="setActivePage('faq')" id="pg-faq" class="px-2 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 transition">FAQ</button>
+        <button onclick="setActivePage('contact')" id="pg-contact" class="px-2 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 transition">Contact</button>
+      </div>
+
+      <div class="hidden md:flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
+        <button onclick="setViewport('desktop')" id="vpDesktop" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-xs flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Desktop
+        </button>
+        <button onclick="setViewport('mobile')" id="vpMobile" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          Mobile
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Actions: JSON Portability + Multi-Page ZIP Export -->
+    <div class="flex items-center gap-2">
+      <label class="cursor-pointer px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 transition" title="Reload a saved project.json file for unlimited free edits">
+        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="hidden sm:inline">Load .JSON</span>
+        <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" onchange="importProjectJSON(event)" />
+      </label>
+
+      <button onclick="downloadProjectJSON()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 transition" title="Save portable backup file">
+        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span class="hidden sm:inline">Save .JSON</span>
+      </button>
+
+      <button onclick="openExportModal()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export Pro ZIP</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Split Workspace -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- Left Control Sidebar -->
+    <aside class="w-full sm:w-[440px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-10">
+      <!-- 6 Navigation Tabs -->
+      <div class="p-2 border-b border-slate-200 grid grid-cols-6 gap-1 bg-slate-50/80">
+        <button onclick="switchTab('brand')" id="tab-brand" class="tab-btn active py-2 px-0.5 rounded-lg border border-transparent text-[10px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0 0 14 1.5 1.5 0 0 1 1.5 1.5v.5a2 2 0 0 0 2 2 6.5 6.5 0 0 0 6.5-6.5C22 7.1 17.5 2 12 2z"/></svg>
+          Style
+        </button>
+        <button onclick="switchTab('pages')" id="tab-pages" class="tab-btn py-2 px-0.5 rounded-lg border border-transparent text-[10px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Pages
+        </button>
+        <button onclick="switchTab('gallery')" id="tab-gallery" class="tab-btn py-2 px-0.5 rounded-lg border border-transparent text-[10px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Gallery
+        </button>
+        <button onclick="switchTab('quote')" id="tab-quote" class="tab-btn py-2 px-0.5 rounded-lg border border-transparent text-[10px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Quote/Book
+        </button>
+        <button onclick="switchTab('boosters')" id="tab-boosters" class="tab-btn py-2 px-0.5 rounded-lg border border-transparent text-[10px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Boosters
+        </button>
+        <button onclick="switchTab('seo')" id="tab-seo" class="tab-btn py-2 px-0.5 rounded-lg border border-transparent text-[10px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          SEO/Export
+        </button>
+      </div>
+
+      <!-- Scrollable Controls Body -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5 select-text" id="sidebarContent">
+
+        <!-- TAB 1: BOUTIQUE STYLE & CUSTOMIZABLE CSS -->
+        <div id="panel-brand" class="space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Boutique Brochure Themes</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="applyPreset('editorial')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-left transition bg-[#faf8f5]">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="w-3 h-3 rounded-full bg-[#1c1917]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#b45309]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#f5f0e8] border border-slate-300"></span>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Warm Linen &amp; Brass</div>
+                <div class="text-[10px] text-slate-600">Boutique editorial &amp; dining</div>
+              </button>
+              <button onclick="applyPreset('coastal')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-left transition bg-[#f4f7f6]">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="w-3 h-3 rounded-full bg-[#134e4a]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#0d9488]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#e6efec] border border-slate-300"></span>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Coastal Sage &amp; Sand</div>
+                <div class="text-[10px] text-slate-600">Day spa, wellness &amp; B&amp;B</div>
+              </button>
+              <button onclick="applyPreset('obsidian')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-left transition bg-slate-900 text-white">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="w-3 h-3 rounded-full bg-[#0f172a] border border-slate-600"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#f59e0b]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#1e293b]"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Midnight Atelier</div>
+                <div class="text-[10px] text-slate-300">Dark luxury &amp; architecture</div>
+              </button>
+              <button onclick="applyPreset('tradie')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-left transition bg-slate-50">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="w-3 h-3 rounded-full bg-[#0f172a]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#d97706]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#eef2f6] border border-slate-300"></span>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Architectural Slate</div>
+                <div class="text-[10px] text-slate-600">Premium trades &amp; builders</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Business Identity</label>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Business / Studio Name</label>
+              <input type="text" data-bind="businessName" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Top Boutique Ribbon / Tagline</label>
+              <input type="text" data-bind="tagline" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Phone Number</label>
+                <input type="text" data-bind="phone" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Public Email</label>
+                <input type="email" data-bind="publicEmail" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Street Address / Service Area</label>
+              <input type="text" data-bind="location" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <!-- Expanded Customizable CSS Controls -->
+          <div class="border-t border-slate-100 pt-4 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Customizable CSS Palette &amp; Surfaces</label>
+            <div class="grid grid-cols-4 gap-2">
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-1">Primary</label>
+                <input type="color" data-bind="primaryColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-1">Accent</label>
+                <input type="color" data-bind="accentColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-1">Page Canvas</label>
+                <input type="color" data-bind="bgColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-1">Alt Band</label>
+                <input type="color" data-bind="surfaceAltColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Card Surface Color</label>
+                <input type="color" data-bind="cardBgColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Body Text Color</label>
+                <input type="color" data-bind="textColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Heading Font</label>
+                <select data-bind="headingFont" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="Playfair Display">Playfair Display (Editorial)</option>
+                  <option value="Cormorant Garamond">Cormorant Garamond (Luxury)</option>
+                  <option value="Plus Jakarta Sans">Plus Jakarta Sans (Modern)</option>
+                  <option value="DM Sans">DM Sans (Geometric)</option>
+                  <option value="Inter">Inter (Clean Sans)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Body Font</label>
+                <select data-bind="bodyFont" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="DM Sans">DM Sans</option>
+                  <option value="Inter">Inter</option>
+                  <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                  <option value="Georgia">Georgia Serif</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Corner Radius</label>
+                <select data-bind="borderRadius" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="0px">0px (Sharp)</option>
+                  <option value="6px">6px (Subtle)</option>
+                  <option value="14px">14px (Boutique)</option>
+                  <option value="24px">24px (Soft)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Card Elevation</label>
+                <select data-bind="cardStyle" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="bordered">Hairline Border</option>
+                  <option value="elevated">Soft Ambient Shadow</option>
+                  <option value="editorial">Editorial Frame</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Canvas Texture</label>
+                <select data-bind="bgPattern" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="none">Smooth Surface</option>
+                  <option value="linen">Linen Paper Grain</option>
+                  <option value="dots">Micro-Dots</option>
+                  <option value="gradient">Ambient Wash</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-slate-800">Custom CSS Rules (styles.css)</label>
+                <span class="text-[10px] font-mono text-indigo-600">Shared Across All Pages</span>
+              </div>
+              <textarea rows="3" data-bind="customCss" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 bg-slate-900 text-emerald-300 focus:outline-none focus:border-indigo-500"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MULTI-PAGE ARCHITECTURE & HERO/SERVICES -->
+        <div id="panel-pages" class="space-y-5 hidden">
+          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-2">
+            <div class="text-xs font-bold text-indigo-950">Multi-Page Static Site Architecture (5 Pages)</div>
+            <p class="text-[11px] text-indigo-900/80 leading-relaxed">
+              Wizard+ generates dedicated static HTML files (<code class="font-mono">index.html</code>, <code class="font-mono">services.html</code>, <code class="font-mono">gallery.html</code>, <code class="font-mono">faq.html</code>, <code class="font-mono">contact.html</code>) linked via a shared responsive navigation bar and <code class="font-mono">sitemap.xml</code>.
+            </p>
+            <div class="grid grid-cols-5 gap-1 pt-1">
+              <button onclick="setActivePage('home')" class="py-1.5 rounded bg-white border border-indigo-200 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50">Home</button>
+              <button onclick="setActivePage('services')" class="py-1.5 rounded bg-white border border-indigo-200 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50">Services</button>
+              <button onclick="setActivePage('gallery')" class="py-1.5 rounded bg-white border border-indigo-200 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50">Gallery</button>
+              <button onclick="setActivePage('faq')" class="py-1.5 rounded bg-white border border-indigo-200 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50">FAQ</button>
+              <button onclick="setActivePage('contact')" class="py-1.5 rounded bg-white border border-indigo-200 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-50">Contact</button>
+            </div>
+          </div>
+
+          <!-- Home Hero Layout -->
+          <div class="space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Home Hero Layout (4 Options)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="updateState('heroLayout', 'split')" id="hl-split" class="p-2 rounded-xl border border-indigo-500 bg-indigo-50/60 text-left transition">
+                <div class="text-xs font-bold text-slate-900">1. Side-by-Side Split</div>
+                <div class="text-[10px] text-slate-500">Editorial copy left, photo right</div>
+              </button>
+              <button onclick="updateState('heroLayout', 'banner')" id="hl-banner" class="p-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-left transition">
+                <div class="text-xs font-bold text-slate-900">2. Full-Width Banner</div>
+                <div class="text-[10px] text-slate-500">Full-bleed backdrop + overlay</div>
+              </button>
+              <button onclick="updateState('heroLayout', 'framed')" id="hl-framed" class="p-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-left transition">
+                <div class="text-xs font-bold text-slate-900">3. Framed Brochure</div>
+                <div class="text-[10px] text-slate-500">Centered header + wide frame</div>
+              </button>
+              <button onclick="updateState('heroLayout', 'reversed')" id="hl-reversed" class="p-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-left transition">
+                <div class="text-xs font-bold text-slate-900">4. Media-First Left</div>
+                <div class="text-[10px] text-slate-500">Large showcase left, story right</div>
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Hero Headline</label>
+              <input type="text" data-bind="heroHeadline" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Hero Subheadline</label>
+              <textarea rows="2" data-bind="heroSubheadline" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200"></textarea>
+            </div>
+            <div class="border border-dashed border-slate-300 rounded-xl p-2.5 bg-slate-50 flex items-center justify-between gap-3">
+              <img id="heroThumbPreview" src="" alt="Hero preview" class="w-20 h-14 object-cover rounded border border-slate-200" />
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700">
+                Upload Hero Photo
+                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'heroImage', 1400)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Services Page Editor -->
+          <div class="border-t border-slate-100 pt-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Services &amp; Packages (services.html)</label>
+              <select data-bind="servicesLayout" class="px-2 py-1 text-xs rounded border border-slate-200 bg-white">
+                <option value="cards">Photo Cards Grid</option>
+                <option value="brochure-list">Editorial Menu List</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Services Page Heading</label>
+              <input type="text" data-bind="servicesTitle" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" />
+            </div>
+            <div id="servicesEditorList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: INTERACTIVE SLIDESHOW & LIGHTBOX GALLERY -->
+        <div id="panel-gallery" class="space-y-5 hidden">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900">Interactive Slideshow &amp; Lightbox</span>
+              <button onclick="setActivePage('gallery')" class="text-[11px] font-semibold text-indigo-600 underline">Preview Gallery Page &rarr;</button>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              Includes a featured auto-advancing hero slideshow on the Gallery page plus a clickable masonry/grid gallery with full-screen keyboard-accessible lightbox zoom.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Gallery Heading</label>
+                <input type="text" data-bind="galleryTitle" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Gallery Display Mode</label>
+                <select data-bind="galleryMode" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="slideshow-grid">Hero Slideshow + Lightbox Grid</option>
+                  <option value="lightbox-grid">Lightbox Photo Grid Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Gallery Slides &amp; Captions</label>
+              <button onclick="addGallerySlide()" class="px-2.5 py-1 rounded bg-indigo-600 text-white text-[11px] font-semibold hover:bg-indigo-700">+ Add Slide</button>
+            </div>
+
+            <div id="galleryEditorList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SMART QUOTE ESTIMATOR, BOOKING & VERIFIED CONTACT -->
+        <div id="panel-quote" class="space-y-5 hidden">
+          <!-- Smart Quote / Multi-Step Inquiry Builder -->
+          <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold text-indigo-950">Smart Quote &amp; Multi-Step Inquiry</h3>
+                <p class="text-[11px] text-indigo-900/75">Interactive service selector &amp; instant estimate</p>
+              </div>
+              <input type="checkbox" data-bind="enableSmartQuote" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Quote Widget Title</label>
+                <input type="text" data-bind="quoteWidgetTitle" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Show Instant Ballpark Total</label>
+                <select data-bind="showEstimateTotal" class="w-full px-2 py-1.5 text-xs rounded border border-slate-200 bg-white">
+                  <option value="yes">Yes — Show Live AUD Estimate</option>
+                  <option value="no">No — Scope &amp; Urgency Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-[11px] font-bold text-slate-700">Selectable Quote Line Items ($ AUD)</label>
+              <div id="quoteOptionsEditor" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Booking Calendar Integration -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold text-slate-900">Booking Calendar Integration</h3>
+                <p class="text-[11px] text-slate-500">Cal.com / Calendly embed + preferred date/time</p>
+              </div>
+              <input type="checkbox" data-bind="enableBooking" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-700 mb-1">Cal.com or Calendly Booking URL</label>
+              <input type="url" data-bind="bookingUrl" placeholder="https://cal.com/yourbusiness/consultation" class="w-full px-2.5 py-1.5 text-xs font-mono rounded border border-slate-200 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-700 mb-1">Booking Button Label</label>
+              <input type="text" data-bind="bookingBtnLabel" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200 bg-white" />
+            </div>
+          </div>
+
+          <!-- Formspree + Human Verification -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900">Formspree Endpoint &amp; Human Check</span>
+              <button onclick="setActivePage('contact')" class="text-[11px] font-semibold text-indigo-600 underline">Preview Contact Page &rarr;</button>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-700 mb-1">Editable Formspree Endpoint URL</label>
+              <input type="url" data-bind="formspreeEndpoint" placeholder="https://formspree.io/f/your-form-id" class="w-full px-2.5 py-1.5 text-xs font-mono rounded border border-slate-300 bg-slate-50" />
+              <div class="flex items-center justify-between mt-1">
+                <span class="text-[10px] text-slate-500">Routes quote &amp; booking details to your inbox</span>
+                <button onclick="testFormspreeEndpoint()" class="text-[11px] font-semibold text-indigo-600 hover:underline">Verify Format</button>
+              </div>
+              <p id="endpointVerifyMsg" class="text-[11px] mt-1 hidden"></p>
+            </div>
+
+            <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+              <span class="text-xs font-medium text-slate-800">Human Verification Anti-Spam</span>
+              <select data-bind="humanVerifyMode" class="px-2 py-1 text-xs rounded border border-slate-200 bg-white">
+                <option value="math">Dynamic Math Check (a + b)</option>
+                <option value="checkbox">Human Confirmation + Honeypot</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: CONVERSION BOOSTERS (REVIEWS, OPEN NOW, MAPS, FAQ, STICKY BAR) -->
+        <div id="panel-boosters" class="space-y-4 hidden">
+          <!-- Sticky Mobile Call/Quote Bar -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-slate-900">Sticky Mobile Call &amp; Quote Bar</div>
+              <div class="text-[11px] text-slate-500">Persistent bottom action bar on mobile viewports</div>
+            </div>
+            <input type="checkbox" data-bind="boosterStickyBar" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+          </div>
+
+          <!-- Live "Open Now" Business Hours Badge -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-900">Live &ldquo;Open Now&rdquo; Hours Badge</div>
+                <div class="text-[11px] text-slate-500">Real-time browser clock status badge in header</div>
+              </div>
+              <input type="checkbox" data-bind="boosterOpenBadge" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-0.5">Opening Hour (24h)</label>
+                <input type="number" min="0" max="23" data-bind="openHour" class="w-full px-2 py-1 text-xs rounded border border-slate-200 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-0.5">Closing Hour (24h)</label>
+                <input type="number" min="1" max="24" data-bind="closeHour" class="w-full px-2 py-1 text-xs rounded border border-slate-200 bg-white" />
+              </div>
+            </div>
+            <input type="text" data-bind="businessHours" placeholder="Mon–Sat: 8:30 AM – 5:30 PM" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200 bg-white" />
+          </div>
+
+          <!-- Google Reviews Grid -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-900">5-Star Google Reviews Grid</div>
+                <div class="text-[11px] text-slate-500">Verified customer social proof cards</div>
+              </div>
+              <input type="checkbox" data-bind="boosterReviews" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <div id="reviewsEditorList" class="space-y-2"></div>
+          </div>
+
+          <!-- Google Maps Location Embed -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-900">Google Maps Location Card</div>
+                <div class="text-[11px] text-slate-500">Interactive map frame on Contact page</div>
+              </div>
+              <input type="checkbox" data-bind="boosterMap" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <input type="text" data-bind="mapQuery" placeholder="e.g. Ocean Grove VIC 3226" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200 bg-white" />
+          </div>
+
+          <!-- FAQ Accordion -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-900">FAQ Accordion (faq.html &amp; Home)</div>
+                <div class="text-[11px] text-slate-500">Expandable answers to buyer objections</div>
+              </div>
+              <button onclick="setActivePage('faq')" class="text-[11px] font-semibold text-indigo-600 underline">Preview FAQ Page &rarr;</button>
+            </div>
+            <div id="faqEditorList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 6: SEO & MULTI-PAGE EXPORT -->
+        <div id="panel-seo" class="space-y-5 hidden">
+          <div class="space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">SEO &amp; Multi-Page Sitemap</label>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Production Domain (for sitemap.xml)</label>
+              <input type="text" data-bind="customDomain" placeholder="https://yourbusiness.com.au" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Home Meta Title</label>
+              <input type="text" data-bind="metaTitle" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Home Meta Description</label>
+              <textarea rows="3" data-bind="metaDescription" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200"></textarea>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/60 space-y-2">
+            <h3 class="text-xs font-bold text-indigo-950">Included in Your $250 Wizard+ Pro ZIP</h3>
+            <ul class="text-[11px] text-indigo-950/85 space-y-1.5 list-disc pl-4">
+              <li><strong>5 Complete Static HTML Pages</strong>: <code class="font-mono">index.html</code>, <code class="font-mono">services.html</code>, <code class="font-mono">gallery.html</code>, <code class="font-mono">faq.html</code>, and <code class="font-mono">contact.html</code></li>
+              <li><strong>Shared <code class="font-mono">styles.css</code></strong> with custom CSS palette, typography, and custom rules</li>
+              <li><strong>Interactive Slideshow &amp; Lightbox</strong> + <strong>Smart Quote Estimator</strong> + <strong>Booking CTA</strong></li>
+              <li><strong>Conversion Boosters</strong>: Live Open Now badge, Sticky Mobile Bar, Google Reviews &amp; Maps</li>
+              <li><strong>Multi-Page <code class="font-mono">sitemap.xml</code></strong>, <code class="font-mono">robots.txt</code>, <code class="font-mono">project.json</code> &amp; launch guide</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] text-slate-500">
+        <span id="saveIndicator" class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Pro draft saved locally
+        </span>
+        <button onclick="resetToDefault()" class="text-slate-500 hover:text-rose-600 font-medium underline">Reset Demo</button>
+      </div>
+    </aside>
+
+    <!-- Right Live Preview Canvas -->
+    <main class="flex-1 bg-slate-200/75 flex flex-col items-center justify-center p-3 sm:p-6 overflow-hidden relative">
+      <div id="previewWrapper" class="preview-frame w-full h-full bg-white rounded-xl shadow-xl border border-slate-300/80 flex flex-col overflow-hidden">
+        <div class="h-9 bg-slate-100 border-b border-slate-200 px-3 flex items-center justify-between shrink-0 gap-2">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-md px-3 py-0.5 text-[11px] text-slate-600 font-mono truncate max-w-md" id="previewUrlBar">
+            https://atelierbellarine.com.au/index.html
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="previewPagePill" class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 uppercase">HOME</span>
+          </div>
+        </div>
+        <iframe id="livePreviewFrame" title="Live Multi-Page Website Preview" class="w-full flex-1 border-0 bg-white"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <!-- Export & 3-Step Launch Wizard Modal -->
+  <div id="exportModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h2 class="font-display font-bold text-lg text-slate-900">Export Website Wizard+ Pro Multi-Page ZIP</h2>
+          <p class="text-xs text-slate-500">5 static HTML pages + shared styles.css + multi-page sitemap.xml + portable project.json</p>
+        </div>
+        <button onclick="closeExportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Paywall / License Unlock Box -->
+        <div id="paywallGate" class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/70 space-y-3">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white mb-1">One-Time Pro Lifetime License</span>
+              <h3 class="font-display font-bold text-base text-slate-900">Website Wizard+ Pro Edition &mdash; $250 AUD One-Time</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Includes all 5 static pages, lightbox gallery slideshow, smart quote estimator, booking integration, conversion boosters, and unlimited lifetime edits via <code class="font-mono">project.json</code>.</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display font-extrabold text-2xl text-slate-900">$250</div>
+              <div class="text-[10px] text-slate-500">One-time</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button onclick="simulateStripeUnlock()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+              Unlock Pro Multi-Page Export (Demo Checkout)
+            </button>
+            <span class="text-[11px] text-slate-500">Already purchased? Load your licensed <code class="bg-white px-1 py-0.5 rounded border border-slate-200">project.json</code> in the top bar.</span>
+          </div>
+        </div>
+
+        <!-- Unlocked Download Action -->
+        <div id="unlockedDownloadBox" class="hidden p-4 rounded-xl border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Wizard+ Pro License Active &mdash; Ready to Download
+            </div>
+            <p class="text-[11px] text-emerald-800 mt-0.5">Contains <code class="font-mono">index.html</code>, <code class="font-mono">services.html</code>, <code class="font-mono">gallery.html</code>, <code class="font-mono">faq.html</code>, <code class="font-mono">contact.html</code>, <code class="font-mono">styles.css</code>, <code class="font-mono">sitemap.xml</code> &amp; <code class="font-mono">project.json</code>.</p>
+          </div>
+          <button onclick="generateProductionZIP()" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shrink-0 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Pro ZIP
+          </button>
+        </div>
+
+        <!-- 3-Step Self-Serve Launch Wizard -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">3-Step Zero-Cost Hosting Launch Guide</h3>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-2">1</div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">Connect Formspree &amp; Cal</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Paste your free <strong>formspree.io</strong> endpoint and optional <strong>Cal.com / Calendly</strong> link in the Quote/Book tab.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-2">2</div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">Register Domain</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Register your domain at wholesale (~$15&ndash;$25/yr) via <strong>Cloudflare Registrar</strong> with free automatic SSL.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-2">3</div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">Drag &amp; Drop Live</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Unzip your 5-page folder and drag it into <strong>Cloudflare Pages</strong> (Direct Upload) for $0/month hosting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function makeSvgDataUri(bg, accent, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg}"/>
+            <stop offset="100%" stop-color="${accent}"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="750" fill="url(#g)"/>
+        <circle cx="960" cy="190" r="240" fill="#ffffff" fill-opacity="0.08"/>
+        <circle cx="240" cy="610" r="280" fill="#ffffff" fill-opacity="0.06"/>
+        <rect x="60" y="60" width="1080" height="630" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Georgia, serif" font-size="36" font-weight="700" letter-spacing="1">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_STATE = {
+      licensed: false,
+      activePage: 'home', // 'home' | 'services' | 'gallery' | 'faq' | 'contact'
+      businessName: 'Atelier Bellarine',
+      tagline: 'Bespoke Botanical Day Spa & Coastal Bathhouse • Ocean Grove VIC',
+      phone: '(03) 5255 0194',
+      publicEmail: 'concierge@atelierbellarine.com.au',
+      location: '74 The Terrace, Ocean Grove VIC 3226',
+      primaryColor: '#1c1917',
+      accentColor: '#b45309',
+      bgColor: '#faf7f2',
+      surfaceAltColor: '#f2ece1',
+      cardBgColor: '#ffffff',
+      textColor: '#292524',
+      headingFont: 'Playfair Display',
+      bodyFont: 'DM Sans',
+      borderRadius: '14px',
+      cardStyle: 'editorial',
+      bgPattern: 'linen',
+      customCss: '/* Shared across all 5 pages */\n.brand { letter-spacing: 0.02em; }',
+      heroLayout: 'framed',
+      heroHeadline: 'Restorative Rituals Crafted for Quiet Coastal Living.',
+      heroSubheadline: 'Warm sandstone treatment suites, wild-harvested Australian botanicals, slow holistic massage, and private magnesium cedar soaking baths.',
+      heroImage: makeSvgDataUri('#292524', '#92400e', 'Botanical Sanctuary Suite'),
+      servicesTitle: 'Signature Treatments & Spa Packages',
+      servicesLayout: 'cards',
+      services: [
+        {
+          title: 'Deep Relaxation Aromatherapy Massage',
+          price: '$145 • 60 Min',
+          desc: 'Slow, rhythmic full-body massage using warm cold-pressed macadamia and native kunzea essential oils.',
+          image: makeSvgDataUri('#292524', '#78350f', 'Aromatherapy Massage')
+        },
+        {
+          title: 'Botanical Radiance Renewal Facial',
+          price: '$165 • 60 Min',
+          desc: 'Gentle enzyme resurfacing, lymphatic facial sculpting, and Kakadu plum vitamin infusion.',
+          image: makeSvgDataUri('#1c1917', '#a16207', 'Botanical Facial')
+        },
+        {
+          title: 'Private Cedar Bathhouse & Clay Ritual',
+          price: '$295 • 2.5 Hrs',
+          desc: 'Forty-five minutes in our private magnesium cedar tub followed by full-body white clay wrap and massage.',
+          image: makeSvgDataUri('#44403c', '#854d0e', 'Cedar Bathhouse & Clay')
+        }
+      ],
+      galleryTitle: 'Inside the Sanctuary',
+      galleryMode: 'slideshow-grid',
+      gallerySlides: [
+        {
+          caption: 'Private Magnesium Cedar Soaking Suite',
+          sub: 'Filtered rainwater infused with Bellarine sea salts',
+          image: makeSvgDataUri('#1c1917', '#92400e', 'Cedar Soaking Suite')
+        },
+        {
+          caption: 'Sandstone & Linen Treatment Room',
+          sub: 'Heated organic linen beds and acoustic calm',
+          image: makeSvgDataUri('#292524', '#b45309', 'Sandstone Treatment Room')
+        },
+        {
+          caption: 'Botanical Apothecary & Tea Lounge',
+          sub: 'Post-treatment native lemon myrtle herbal infusions',
+          image: makeSvgDataUri('#3f2e21', '#78350f', 'Botanical Tea Lounge')
+        },
+        {
+          caption: 'Couples Coastal Retreat Suite',
+          sub: 'Side-by-side massage and private coastal courtyard',
+          image: makeSvgDataUri('#1c1917', '#a16207', 'Couples Retreat Suite')
+        }
+      ],
+      enableSmartQuote: true,
+      quoteWidgetTitle: 'Build a Custom Package / Instant Estimate',
+      showEstimateTotal: 'yes',
+      quoteOptions: [
+        { label: '60-Min Signature Massage', price: 145 },
+        { label: '60-Min Botanical Facial', price: 165 },
+        { label: '45-Min Private Cedar Bathhouse', price: 95 },
+        { label: 'Organic Grazing & Herbal Tea Platter', price: 45 }
+      ],
+      enableBooking: true,
+      bookingUrl: 'https://cal.com/atelierbellarine/treatment',
+      bookingBtnLabel: 'Book Live Calendar Slot',
+      formspreeEndpoint: 'https://formspree.io/f/your-form-id',
+      humanVerifyMode: 'math',
+      boosterStickyBar: true,
+      boosterOpenBadge: true,
+      openHour: 9,
+      closeHour: 18,
+      businessHours: 'Tue – Sun: 9:00 AM – 6:00 PM',
+      boosterReviews: true,
+      reviews: [
+        { name: 'Claire M.', suburb: 'Geelong West', rating: 5, text: 'The private cedar bathhouse and aromatherapy massage felt like a week away. Impeccable attention to detail.' },
+        { name: 'Hannah T.', suburb: 'Barwon Heads', rating: 5, text: 'Booked a half-day package for my sister and me. Warm, unhurried, and genuinely restorative.' },
+        { name: 'Sophie R.', suburb: 'Newtown', rating: 5, text: 'Best facial on the Bellarine Peninsula. My skin glowed for weeks and there was zero hard sell.' }
+      ],
+      boosterMap: true,
+      mapQuery: '74 The Terrace, Ocean Grove VIC 3226',
+      faqs: [
+        { q: 'How early should I arrive before my treatment?', a: 'Please arrive 15 minutes prior to enjoy a warm lemon-myrtle towel and herbal tea before your ritual begins.' },
+        { q: 'Do you offer couples or side-by-side bookings?', a: 'Yes — our Coastal Retreat Suite accommodates two guests simultaneously for massages, facials, and private cedar baths.' },
+        { q: 'Are gift vouchers available with instant digital delivery?', a: 'Yes, digital and embossed linen gift vouchers are available for any dollar value or signature package.' },
+        { q: 'What is your rescheduling policy?', a: 'We kindly ask for 24 hours notice to reschedule appointments without fee.' }
+      ],
+      customDomain: 'https://atelierbellarine.com.au',
+      metaTitle: 'Atelier Bellarine | Botanical Day Spa & Bathhouse Ocean Grove',
+      metaDescription: 'Multi-page boutique coastal day spa in Ocean Grove offering organic facials, remedial massage, private cedar baths, and instant package quotes.'
+    };
+
+    const PRESETS = {
+      editorial: {
+        businessName: 'Atelier Bellarine',
+        tagline: 'Bespoke Botanical Day Spa & Coastal Bathhouse • Ocean Grove VIC',
+        primaryColor: '#1c1917',
+        accentColor: '#b45309',
+        bgColor: '#faf7f2',
+        surfaceAltColor: '#f2ece1',
+        cardBgColor: '#ffffff',
+        textColor: '#292524',
+        headingFont: 'Playfair Display',
+        bodyFont: 'DM Sans',
+        borderRadius: '14px',
+        cardStyle: 'editorial',
+        bgPattern: 'linen',
+        heroLayout: 'framed',
+        heroImage: makeSvgDataUri('#292524', '#92400e', 'Botanical Sanctuary Suite')
+      },
+      coastal: {
+        businessName: 'Saltwater & Sage Wellness',
+        tagline: 'Holistic Physiotherapy, Reformer Pilates & Coastal Recovery',
+        primaryColor: '#134e4a',
+        accentColor: '#0d9488',
+        bgColor: '#f3f7f6',
+        surfaceAltColor: '#e4eeec',
+        cardBgColor: '#ffffff',
+        textColor: '#1e293b',
+        headingFont: 'Cormorant Garamond',
+        bodyFont: 'Plus Jakarta Sans',
+        borderRadius: '14px',
+        cardStyle: 'elevated',
+        bgPattern: 'gradient',
+        heroLayout: 'split',
+        heroImage: makeSvgDataUri('#134e4a', '#0d9488', 'Coastal Wellness Studio')
+      },
+      obsidian: {
+        businessName: 'Vanguard Architectural Joinery',
+        tagline: 'Custom Timber Cabinetry & Architectural Interiors • Melbourne & Geelong',
+        primaryColor: '#f8fafc',
+        accentColor: '#d97706',
+        bgColor: '#0f172a',
+        surfaceAltColor: '#1e293b',
+        cardBgColor: '#162033',
+        textColor: '#e2e8f0',
+        headingFont: 'Playfair Display',
+        bodyFont: 'Inter',
+        borderRadius: '6px',
+        cardStyle: 'bordered',
+        bgPattern: 'dots',
+        heroLayout: 'reversed',
+        heroImage: makeSvgDataUri('#090d16', '#92400e', 'Architectural Joinery')
+      },
+      tradie: {
+        businessName: 'Bayside Electrical & Solar',
+        tagline: 'Licensed Geelong Electricians • Upfront Fixed Pricing',
+        primaryColor: '#0f172a',
+        accentColor: '#d97706',
+        bgColor: '#f4f6f9',
+        surfaceAltColor: '#e6ebf2',
+        cardBgColor: '#ffffff',
+        textColor: '#1e293b',
+        headingFont: 'Plus Jakarta Sans',
+        bodyFont: 'Inter',
+        borderRadius: '14px',
+        cardStyle: 'elevated',
+        bgPattern: 'none',
+        heroLayout: 'split',
+        heroImage: makeSvgDataUri('#0f172a', '#334155', 'Master Electrical Work')
+      }
+    };
+
+    const STORAGE_KEY = 'website_wizard_plus_250_v1';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const ind = document.getElementById('saveIndicator');
+        if (ind) {
+          ind.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Pro draft saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+      } catch (e) {
+        console.warn('LocalStorage quota warning:', e);
+      }
+    }
+
+    function updateState(key, value) {
+      state[key] = value;
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    function setActivePage(pageName) {
+      state.activePage = pageName;
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    function applyPreset(presetKey) {
+      const p = PRESETS[presetKey];
+      if (!p) return;
+      Object.assign(state, p);
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    function switchTab(tabName) {
+      ['brand', 'pages', 'gallery', 'quote', 'boosters', 'seo'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        if (t === tabName) {
+          btn.classList.add('active');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('active');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function setViewport(mode) {
+      const wrapper = document.getElementById('previewWrapper');
+      const btnD = document.getElementById('vpDesktop');
+      const btnM = document.getElementById('vpMobile');
+      if (mode === 'mobile') {
+        wrapper.style.width = '390px';
+        wrapper.style.maxWidth = '100%';
+        btnM.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnM.classList.remove('text-slate-600');
+        btnD.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnD.classList.add('text-slate-600');
+      } else {
+        wrapper.style.width = '100%';
+        btnD.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnD.classList.remove('text-slate-600');
+        btnM.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnM.classList.add('text-slate-600');
+      }
+    }
+
+    function compressImageFile(file, maxWidth, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageUpload(event, stateKey, maxWidth) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file, maxWidth);
+      updateState(stateKey, compressed);
+    }
+
+    async function handleArrayImageUpload(event, arrayKey, index, maxWidth) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file, maxWidth);
+      state[arrayKey][index].image = compressed;
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    function addGallerySlide() {
+      const num = state.gallerySlides.length + 1;
+      state.gallerySlides.push({
+        caption: 'Sanctuary Showcase #' + num,
+        sub: 'Custom treatment space & coastal ambiance',
+        image: makeSvgDataUri('#292524', '#b45309', 'Gallery Slide #' + num)
+      });
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    function removeGallerySlide(idx) {
+      if (state.gallerySlides.length <= 1) return;
+      state.gallerySlides.splice(idx, 1);
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    function testFormspreeEndpoint() {
+      const msg = document.getElementById('endpointVerifyMsg');
+      const val = (state.formspreeEndpoint || '').trim();
+      msg.classList.remove('hidden', 'text-emerald-600', 'text-amber-600', 'text-rose-600');
+      if (/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9_-]{4,}$/.test(val) && !val.endsWith('your-form-id')) {
+        msg.textContent = 'Valid Formspree endpoint format detected.';
+        msg.classList.add('text-emerald-600');
+      } else if (val.endsWith('your-form-id')) {
+        msg.textContent = 'Placeholder ID active. Replace "your-form-id" with your free Formspree ID.';
+        msg.classList.add('text-amber-600');
+      } else {
+        msg.textContent = 'Expected format: https://formspree.io/f/xxxxxxxx';
+        msg.classList.add('text-rose-600');
+      }
+    }
+
+    function renderDynamicEditors() {
+      // Services editor
+      document.getElementById('servicesEditorList').innerHTML = state.services.map((item, idx) => `
+        <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">Service #${idx + 1}</span>
+            <label class="cursor-pointer text-[11px] font-medium text-slate-600 hover:text-indigo-600 underline">
+              Photo
+              <input type="file" accept="image/*" class="hidden" onchange="handleArrayImageUpload(event, 'services', ${idx}, 900)" />
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <input type="text" data-array="services" data-index="${idx}" data-field="title" value="${escapeHtml(item.title)}" class="col-span-2 px-2 py-1 text-xs rounded border border-slate-200 bg-white" />
+            <input type="text" data-array="services" data-index="${idx}" data-field="price" value="${escapeHtml(item.price)}" class="px-2 py-1 text-xs rounded border border-slate-200 bg-white" />
+          </div>
+          <textarea rows="2" data-array="services" data-index="${idx}" data-field="desc" class="w-full px-2 py-1 text-xs rounded border border-slate-200 bg-white">${escapeHtml(item.desc)}</textarea>
+        </div>
+      `).join('');
+
+      // Gallery editor
+      document.getElementById('galleryEditorList').innerHTML = state.gallerySlides.map((slide, idx) => `
+        <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">Slide #${idx + 1}</span>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer text-[11px] font-medium text-slate-600 hover:text-indigo-600 underline">
+                Upload Photo
+                <input type="file" accept="image/*" class="hidden" onchange="handleArrayImageUpload(event, 'gallerySlides', ${idx}, 1200)" />
+              </label>
+              ${state.gallerySlides.length > 1 ? `<button onclick="removeGallerySlide(${idx})" class="text-[11px] text-rose-600 hover:underline">Remove</button>` : ''}
+            </div>
+          </div>
+          <input type="text" data-array="gallerySlides" data-index="${idx}" data-field="caption" value="${escapeHtml(slide.caption)}" placeholder="Caption" class="w-full px-2 py-1 text-xs rounded border border-slate-200 bg-white" />
+          <input type="text" data-array="gallerySlides" data-index="${idx}" data-field="sub" value="${escapeHtml(slide.sub)}" placeholder="Subtitle" class="w-full px-2 py-1 text-xs rounded border border-slate-200 bg-white" />
+        </div>
+      `).join('');
+
+      // Quote options editor
+      document.getElementById('quoteOptionsEditor').innerHTML = state.quoteOptions.map((opt, idx) => `
+        <div class="grid grid-cols-4 gap-1.5">
+          <input type="text" data-array="quoteOptions" data-index="${idx}" data-field="label" value="${escapeHtml(opt.label)}" class="col-span-3 px-2 py-1 text-xs rounded border border-slate-200 bg-white" />
+          <input type="number" data-array="quoteOptions" data-index="${idx}" data-field="price" value="${opt.price}" class="px-2 py-1 text-xs rounded border border-slate-200 bg-white" />
+        </div>
+      `).join('');
+
+      // Reviews editor
+      document.getElementById('reviewsEditorList').innerHTML = state.reviews.map((rev, idx) => `
+        <div class="p-2 bg-white rounded border border-slate-200 space-y-1">
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" data-array="reviews" data-index="${idx}" data-field="name" value="${escapeHtml(rev.name)}" class="px-2 py-1 text-xs rounded border border-slate-200" />
+            <input type="text" data-array="reviews" data-index="${idx}" data-field="suburb" value="${escapeHtml(rev.suburb)}" class="px-2 py-1 text-xs rounded border border-slate-200" />
+          </div>
+          <textarea rows="2" data-array="reviews" data-index="${idx}" data-field="text" class="w-full px-2 py-1 text-xs rounded border border-slate-200">${escapeHtml(rev.text)}</textarea>
+        </div>
+      `).join('');
+
+      // FAQ editor
+      document.getElementById('faqEditorList').innerHTML = state.faqs.map((f, idx) => `
+        <div class="p-2 bg-white rounded border border-slate-200 space-y-1">
+          <input type="text" data-array="faqs" data-index="${idx}" data-field="q" value="${escapeHtml(f.q)}" class="w-full px-2 py-1 text-xs font-semibold rounded border border-slate-200" />
+          <textarea rows="2" data-array="faqs" data-index="${idx}" data-field="a" class="w-full px-2 py-1 text-xs rounded border border-slate-200">${escapeHtml(f.a)}</textarea>
+        </div>
+      `).join('');
+
+      // Bind dynamic array inputs
+      document.querySelectorAll('[data-array]').forEach(el => {
+        el.oninput = e => {
+          const arr = e.target.getAttribute('data-array');
+          const idx = parseInt(e.target.getAttribute('data-index'), 10);
+          const field = e.target.getAttribute('data-field');
+          state[arr][idx][field] = e.target.type === 'number' ? Number(e.target.value) : e.target.value;
+          saveState();
+          renderPreview();
+        };
+      });
+    }
+
+    function syncControlsFromState() {
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const key = el.getAttribute('data-bind');
+        if (el.type === 'checkbox') {
+          el.checked = !!state[key];
+        } else {
+          el.value = state[key] ?? '';
+        }
+      });
+
+      renderDynamicEditors();
+
+      // Page switcher highlight
+      const pageMap = { home: 'index.html', services: 'services.html', gallery: 'gallery.html', faq: 'faq.html', contact: 'contact.html' };
+      ['home', 'services', 'gallery', 'faq', 'contact'].forEach(p => {
+        const btn = document.getElementById('pg-' + p);
+        if (!btn) return;
+        btn.className = (state.activePage === p)
+          ? 'px-2 py-1 rounded text-xs font-semibold bg-white text-indigo-700 shadow-2xs transition'
+          : 'px-2 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      });
+
+      // Hero layout buttons
+      ['split', 'banner', 'framed', 'reversed'].forEach(mode => {
+        const btn = document.getElementById('hl-' + mode);
+        if (!btn) return;
+        btn.className = (state.heroLayout === mode)
+          ? 'p-2 rounded-xl border border-indigo-500 bg-indigo-50/60 text-left transition'
+          : 'p-2 rounded-xl border border-slate-200 hover:border-indigo-300 text-left transition';
+      });
+
+      const thumb = document.getElementById('heroThumbPreview');
+      if (thumb) thumb.src = state.heroImage;
+
+      const licBadge = document.getElementById('licenseStatusBadge');
+      if (state.licensed) {
+        licBadge.textContent = 'Pro Lifetime Licensed';
+        licBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        document.getElementById('paywallGate').classList.add('hidden');
+        document.getElementById('unlockedDownloadBox').classList.remove('hidden');
+      } else {
+        licBadge.textContent = 'Free Preview Mode';
+        licBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+        document.getElementById('paywallGate').classList.remove('hidden');
+        document.getElementById('unlockedDownloadBox').classList.add('hidden');
+      }
+
+      const domainClean = (state.customDomain || 'https://atelierbellarine.com.au').replace(/\/+$/, '');
+      document.getElementById('previewUrlBar').textContent = `${domainClean}/${pageMap[state.activePage] || 'index.html'}`;
+      document.getElementById('previewPagePill').textContent = state.activePage.toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function isDarkHex(hex) {
+      const c = (hex || '#ffffff').replace('#', '');
+      if (c.length !== 6) return false;
+      const r = parseInt(c.substr(0, 2), 16);
+      const g = parseInt(c.substr(2, 2), 16);
+      const b = parseInt(c.substr(4, 2), 16);
+      return (r * 299 + g * 587 + b * 114) / 1000 < 128;
+    }
+
+    // Shared CSS across all 5 static HTML pages
+    function buildGeneratedCSS(s) {
+      const darkBg = isDarkHex(s.bgColor);
+      const borderCol = darkBg ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.10)';
+      const headerBg = darkBg ? 'rgba(15,23,42,0.90)' : 'rgba(255,255,255,0.90)';
+
+      let patternRule = '';
+      if (s.bgPattern === 'linen') {
+        patternRule = `background-image: radial-gradient(${darkBg ? 'rgba(255,255,255,0.04)' : 'rgba(28,25,23,0.045)'} 1px, transparent 0), radial-gradient(${darkBg ? 'rgba(255,255,255,0.03)' : 'rgba(180,83,9,0.035)'} 1px, transparent 0); background-size: 24px 24px; background-position: 0 0, 12px 12px;`;
+      } else if (s.bgPattern === 'dots') {
+        patternRule = `background-image: radial-gradient(${darkBg ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'} 1px, transparent 1px); background-size: 20px 20px;`;
+      } else if (s.bgPattern === 'gradient') {
+        patternRule = `background-image: linear-gradient(180deg, var(--bg) 0%, var(--surface-alt) 50%, var(--bg) 100%);`;
+      }
+
+      let cardShadowRule = 'box-shadow: none;';
+      if (s.cardStyle === 'elevated') {
+        cardShadowRule = 'box-shadow: 0 14px 34px -12px rgba(15,23,42,0.12);';
+      } else if (s.cardStyle === 'editorial') {
+        cardShadowRule = `box-shadow: 0 6px 20px -8px rgba(15,23,42,0.08); border-bottom: 3px solid var(--accent);`;
+      }
+
+      return `:root {
+  --primary: ${s.primaryColor};
+  --accent: ${s.accentColor};
+  --bg: ${s.bgColor};
+  --surface-alt: ${s.surfaceAltColor};
+  --card-bg: ${s.cardBgColor};
+  --text-main: ${s.textColor};
+  --border-subtle: ${borderCol};
+  --radius: ${s.borderRadius};
+  --font-heading: '${s.headingFont}', Georgia, serif;
+  --font-body: '${s.bodyFont}', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  ${patternRule}
+  color: var(--text-main);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .brand { font-family: var(--font-heading); color: var(--primary); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.container-narrow { max-width: 820px; margin: 0 auto; }
+
+.top-ribbon {
+  background: var(--primary); color: var(--bg);
+  text-align: center; font-size: 0.76rem; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 7px 16px; font-weight: 600;
+}
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: ${headerBg}; backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.header-inner {
+  height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand-wrap { display: flex; align-items: center; gap: 12px; }
+.brand { font-weight: 700; font-size: 1.3rem; }
+.open-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.72rem; font-weight: 700; padding: 3px 10px;
+  border-radius: 999px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+}
+.open-badge.closed { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.open-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.9rem; font-weight: 600; }
+.nav-links a { opacity: 0.8; padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.15s; }
+.nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--accent); border-bottom-color: var(--accent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 24px; border-radius: var(--radius);
+  font-weight: 600; font-size: 0.92rem; cursor: pointer;
+  border: 1.5px solid transparent; transition: all 0.18s ease;
+}
+.btn-sm { padding: 8px 16px; font-size: 0.83rem; }
+.btn-full { width: 100%; }
+.btn-accent { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.btn-accent:hover { filter: brightness(0.92); transform: translateY(-1px); }
+.btn-outline { border-color: var(--border-subtle); color: var(--primary); background: var(--card-bg); }
+.btn-outline:hover { border-color: var(--primary); }
+.btn-outline-light { border-color: rgba(255,255,255,0.5); color: #ffffff; background: rgba(255,255,255,0.08); }
+
+.kicker {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;
+}
+
+/* Heroes */
+.hero-banner {
+  background-size: cover; background-position: center; color: #ffffff;
+  padding: 104px 0; text-align: center;
+}
+.hero-banner h1 { color: #ffffff; font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.14; margin-bottom: 16px; }
+.hero-banner p { font-size: 1.1rem; color: rgba(255,255,255,0.88); max-width: 720px; margin: 0 auto 28px; }
+.hero-split { padding: 80px 0; }
+.hero-copy h1 { font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.15; margin-bottom: 16px; }
+.hero-copy p { font-size: 1.05rem; opacity: 0.86; margin-bottom: 26px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-media img { border-radius: var(--radius); border: 1px solid var(--border-subtle); box-shadow: 0 20px 40px -15px rgba(15,23,42,0.2); width: 100%; aspect-ratio: 16/11; object-fit: cover; }
+
+.hero-framed { padding: 76px 0; text-align: center; }
+.hero-framed-head { max-width: 760px; margin: 0 auto 36px; }
+.hero-framed-head h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.14; margin-bottom: 16px; }
+.hero-framed-head p { font-size: 1.08rem; opacity: 0.86; margin-bottom: 24px; }
+.hero-framed-head .hero-actions { justify-content: center; }
+.hero-framed-media { padding: 12px; background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius); box-shadow: 0 20px 45px -18px rgba(15,23,42,0.16); }
+.hero-framed-media img { width: 100%; max-height: 470px; object-fit: cover; border-radius: calc(var(--radius) * 0.7); }
+
+.page-header {
+  padding: 64px 0 48px; background: var(--surface-alt);
+  border-bottom: 1px solid var(--border-subtle); text-align: center;
+}
+.page-header h1 { font-size: clamp(1.9rem, 3.5vw, 2.75rem); margin-bottom: 10px; }
+.page-header p { max-width: 640px; margin: 0 auto; opacity: 0.85; }
+
+.section { padding: 76px 0; }
+.section-alt { background: var(--surface-alt); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+.section-head { text-align: center; max-width: 660px; margin: 0 auto 44px; }
+.section-head h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.2; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.items-center { align-items: center; }
+
+.card {
+  background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+  overflow: hidden; ${cardShadowRule}
+}
+.card-img { width: 100%; height: 210px; object-fit: cover; }
+.card-body { padding: 24px; }
+.card-body h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.card-body p { font-size: 0.94rem; opacity: 0.85; }
+.price-pill { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+
+/* Brochure Menu List */
+.brochure-list { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 10px 30px; ${cardShadowRule} }
+.brochure-item { padding: 22px 0; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.brochure-item:last-child { border-bottom: none; }
+.brochure-price { font-weight: 700; color: var(--accent); font-size: 0.9rem; white-space: nowrap; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-subtle); }
+
+/* Interactive Slideshow & Lightbox Gallery */
+.slideshow-box {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border-subtle); background: #0f172a; margin-bottom: 36px;
+  box-shadow: 0 20px 40px -15px rgba(15,23,42,0.22);
+}
+.slide-item { display: none; position: relative; }
+.slide-item.active { display: block; }
+.slide-item img { width: 100%; height: 460px; object-fit: cover; }
+.slide-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(15,23,42,0.88));
+  color: #ffffff; padding: 36px 28px 22px;
+}
+.slide-caption h3 { color: #ffffff; font-size: 1.35rem; margin-bottom: 4px; }
+.slide-caption p { font-size: 0.92rem; color: #e2e8f0; }
+.slide-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,0.9); color: #0f172a; border: none;
+  width: 40px; height: 40px; border-radius: 50%; font-weight: 800; cursor: pointer;
+}
+.slide-prev { left: 16px; }
+.slide-next { right: 16px; }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.gallery-tile {
+  position: relative; border-radius: var(--radius); overflow: hidden; cursor: zoom-in;
+  border: 1px solid var(--border-subtle); background: var(--card-bg); ${cardShadowRule}
+}
+.gallery-tile img { width: 100%; height: 260px; object-fit: cover; transition: transform 0.3s ease; }
+.gallery-tile:hover img { transform: scale(1.03); }
+.gallery-tile-cap { padding: 14px 18px; font-size: 0.9rem; font-weight: 600; }
+
+/* Lightbox Modal */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 90;
+  background: rgba(9, 13, 22, 0.92); align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { max-width: 960px; width: 100%; text-align: center; color: #ffffff; }
+.lightbox-inner img { max-height: 76vh; margin: 0 auto 14px; border-radius: 10px; }
+.lightbox-close {
+  position: fixed; top: 20px; right: 26px; background: rgba(255,255,255,0.15);
+  color: #ffffff; border: 1px solid rgba(255,255,255,0.3); border-radius: 8px;
+  padding: 8px 14px; font-weight: 700; cursor: pointer;
+}
+
+/* Smart Quote Estimator */
+.quote-builder {
+  background: var(--card-bg); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius); padding: 28px; ${cardShadowRule}
+}
+.quote-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 10px;
+  margin-bottom: 10px; cursor: pointer; background: var(--bg);
+}
+.quote-option input { width: 18px; height: 18px; accent-color: var(--accent); }
+.estimate-banner {
+  margin-top: 16px; padding: 16px; border-radius: 10px;
+  background: var(--surface-alt); border: 1px solid var(--border-subtle);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.estimate-amount { font-family: var(--font-heading); font-size: 1.65rem; font-weight: 800; color: var(--accent); }
+
+/* Google Reviews */
+.stars { color: #f59e0b; letter-spacing: 2px; font-size: 0.95rem; margin-bottom: 8px; }
+
+/* FAQ Accordion */
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 18px 22px; ${cardShadowRule} }
+.faq-item summary { font-weight: 700; color: var(--primary); cursor: pointer; font-size: 1.02rem; }
+.faq-item p { margin-top: 10px; font-size: 0.94rem; opacity: 0.86; }
+
+/* Contact Form & Human Check */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; }
+.contact-form { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 28px; ${cardShadowRule} }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 10px 13px; border: 1px solid var(--border-subtle);
+  border-radius: calc(var(--radius) * 0.65); font-family: inherit; font-size: 0.94rem;
+  background: var(--bg); color: var(--text-main);
+}
+.verify-box { background: var(--surface-alt); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 13px; margin-bottom: 16px; }
+.verify-header { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.verify-refresh { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 2px 8px; font-size: 0.74rem; cursor: pointer; }
+.form-feedback { margin-top: 12px; font-size: 0.88rem; font-weight: 600; border-radius: 8px; display: none; padding: 10px 14px; }
+.form-feedback.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.form-feedback.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+.map-frame { width: 100%; height: 240px; border: 1px solid var(--border-subtle); border-radius: var(--radius); margin-top: 20px; }
+
+/* Sticky Mobile Bar */
+.sticky-mobile-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+  background: var(--card-bg); border-top: 1px solid var(--border-subtle); padding: 10px 14px; gap: 10px;
+  box-shadow: 0 -4px 16px rgba(15,23,42,0.1);
+}
+.sticky-btn { flex: 1; text-align: center; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; }
+.sticky-call { background: var(--primary); color: var(--bg); }
+.sticky-quote { background: var(--accent); color: #ffffff; }
+
+.site-footer {
+  background: ${darkBg ? '#070b14' : 'var(--primary)'};
+  color: ${darkBg ? '#cbd5e1' : 'var(--bg)'};
+  padding: 40px 0; font-size: 0.88rem; border-top: 1px solid var(--border-subtle);
+}
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+@media (max-width: 820px) {
+  .grid-2, .grid-3, .contact-grid, .form-row, .gallery-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .sticky-mobile-bar { display: ${s.boosterStickyBar ? 'flex' : 'none'}; }
+  body { padding-bottom: ${s.boosterStickyBar ? '64px' : '0'}; }
+}
+
+/* Custom User CSS */
+${s.customCss || ''}`;
+    }
+
+    // Builds any of the 5 pages ('home', 'services', 'gallery', 'faq', 'contact')
+    function buildPageHTML(s, pageKey, isPreview = true) {
+      const telHref = 'tel:' + (s.phone || '').replace(/[^+\d]/g, '');
+      const navLink = (key, filename, label) => {
+        const href = isPreview ? `#page:${key}` : filename;
+        const activeClass = pageKey === key ? 'active' : '';
+        return `<a href="${href}" data-nav-page="${key}" class="${activeClass}">${label}</a>`;
+      };
+
+      const styleTag = isPreview
+        ? `<style>${buildGeneratedCSS(s)}</style>`
+        : `<link rel="stylesheet" href="styles.css" />`;
+
+      const openBadgeHtml = s.boosterOpenBadge
+        ? `<span id="liveOpenBadge" class="open-badge"><span class="open-dot"></span><span id="liveOpenText">Checking Hours...</span></span>`
+        : '';
+
+      const stickyBarHtml = s.boosterStickyBar
+        ? `<div class="sticky-mobile-bar">
+            <a href="${escapeHtml(telHref)}" class="sticky-btn sticky-call">Call ${escapeHtml(s.phone)}</a>
+            <a href="${isPreview ? '#page:contact' : 'contact.html'}" data-nav-page="contact" class="sticky-btn sticky-quote">Quote / Book</a>
+          </div>`
+        : '';
+
+      // Reusable sections
+      const servicesGridHtml = s.servicesLayout === 'brochure-list'
+        ? `<div class="container-narrow"><div class="brochure-list">${s.services.map(item => `
+            <div class="brochure-item">
+              <div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.desc)}</p></div>
+              <span class="brochure-price">${escapeHtml(item.price)}</span>
+            </div>`).join('')}</div></div>`
+        : `<div class="grid-3">${s.services.map(item => `
+            <article class="card">
+              <img src="${item.image}" alt="${escapeHtml(item.title)}" class="card-img" />
+              <div class="card-body">
+                <span class="price-pill">${escapeHtml(item.price)}</span>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p>${escapeHtml(item.desc)}</p>
+              </div>
+            </article>`).join('')}</div>`;
+
+      const reviewsSectionHtml = s.boosterReviews ? `
+        <section class="section section-alt">
+          <div class="container">
+            <div class="section-head">
+              <span class="kicker">Verified Local Reviews</span>
+              <h2>Loved by Our Community</h2>
+            </div>
+            <div class="grid-3">
+              ${s.reviews.map(r => `
+                <article class="card">
+                  <div class="card-body">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p style="margin-bottom:14px;">&ldquo;${escapeHtml(r.text)}&rdquo;</p>
+                    <div style="font-weight:700;font-size:0.88rem;">${escapeHtml(r.name)} &bull; <span style="opacity:0.7;font-weight:500;">${escapeHtml(r.suburb)}</span></div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>` : '';
+
+      const smartQuoteHtml = s.enableSmartQuote ? `
+        <div class="quote-builder" style="margin-bottom:32px;">
+          <span class="kicker">Interactive Estimator</span>
+          <h3 style="font-size:1.45rem;margin-bottom:6px;">${escapeHtml(s.quoteWidgetTitle)}</h3>
+          <p style="font-size:0.9rem;opacity:0.82;margin-bottom:16px;">Tick the services you are interested in to include them automatically in your inquiry below.</p>
+          <div id="quoteChecklist">
+            ${s.quoteOptions.map((opt, idx) => `
+              <label class="quote-option">
+                <span style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:0.92rem;">
+                  <input type="checkbox" class="quote-item-chk" data-label="${escapeHtml(opt.label)}" data-price="${opt.price}" ${idx === 0 ? 'checked' : ''} />
+                  ${escapeHtml(opt.label)}
+                </span>
+                <span style="font-weight:700;color:var(--accent);">$${opt.price}</span>
+              </label>
+            `).join('')}
+          </div>
+          ${s.showEstimateTotal === 'yes' ? `
+            <div class="estimate-banner">
+              <div>
+                <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Estimated Package Total</div>
+                <div style="font-size:0.78rem;opacity:0.75;">AUD incl. GST &bull; Finalized upon confirmation</div>
+              </div>
+              <div class="estimate-amount" id="liveEstimateTotal">$${s.quoteOptions[0] ? s.quoteOptions[0].price : 0}</div>
+            </div>
+          ` : ''}
+        </div>` : '';
+
+      const humanVerifyHtml = s.humanVerifyMode === 'math'
+        ? `<div class="verify-box">
+            <div class="verify-header">
+              <span>&#128737; Human Verification</span>
+              <button type="button" id="refreshChallengeBtn" class="verify-refresh">&#8635; New</button>
+            </div>
+            <label for="humanMathAnswer" id="humanMathLabel" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Security Check: What is 4 + 3?</label>
+            <input type="number" id="humanMathAnswer" required placeholder="Enter number answer" />
+          </div>`
+        : `<div class="verify-box">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.86rem;font-weight:600;">
+              <input type="checkbox" id="humanCheckConfirm" required style="width:17px;height:17px;accent-color:var(--accent);" />
+              <span>I am a human submitting a genuine inquiry (Anti-spam check)</span>
+            </label>
+          </div>`;
+
+      const contactFormHtml = `
+        <form id="wizardContactForm" action="${escapeHtml(s.formspreeEndpoint)}" method="POST" class="contact-form" novalidate>
+          <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_subject" value="New Wizard+ Inquiry — ${escapeHtml(s.businessName)}" />
+          <input type="hidden" id="hiddenSelectedServices" name="selected_services" value="" />
+          <input type="hidden" id="hiddenEstimatedTotal" name="estimated_total" value="" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cName">Your Name *</label>
+              <input type="text" id="cName" name="name" required placeholder="Jane Citizen" />
+            </div>
+            <div class="form-group">
+              <label for="cPhone">Phone Number</label>
+              <input type="tel" id="cPhone" name="phone" placeholder="0400 000 000" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cEmail">Email Address *</label>
+              <input type="email" id="cEmail" name="email" required placeholder="jane@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="cDate">Preferred Date / Window</label>
+              <input type="text" id="cDate" name="preferred_date" placeholder="e.g. Next Friday morning" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cMessage">Project / Appointment Notes *</label>
+            <textarea id="cMessage" name="message" rows="3" required placeholder="Share any extra details or questions..."></textarea>
+          </div>
+
+          ${humanVerifyHtml}
+
+          <button type="submit" id="contactSubmitBtn" class="btn btn-accent btn-full">Send Verified Inquiry</button>
+          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>`;
+
+      // Page Body Content
+      let pageBody = '';
+      if (pageKey === 'services') {
+        pageBody = `
+          <section class="page-header">
+            <div class="container">
+              <span class="kicker">Our Offerings</span>
+              <h1>${escapeHtml(s.servicesTitle)}</h1>
+              <p>Transparent pricing, tailored options, and direct online inquiry or booking.</p>
+            </div>
+          </section>
+          <section class="section">
+            <div class="container">
+              ${servicesGridHtml}
+              <div style="text-align:center;margin-top:42px;">
+                <a href="${isPreview ? '#page:contact' : 'contact.html'}" data-nav-page="contact" class="btn btn-accent">Build a Custom Package Quote &rarr;</a>
+              </div>
+            </div>
+          </section>
+          ${reviewsSectionHtml}`;
+      } else if (pageKey === 'gallery') {
+        const slidesHtml = s.galleryMode === 'slideshow-grid' ? `
+          <div class="slideshow-box" id="heroSlideshow">
+            ${s.gallerySlides.map((sl, i) => `
+              <div class="slide-item ${i === 0 ? 'active' : ''}">
+                <img src="${sl.image}" alt="${escapeHtml(sl.caption)}" />
+                <div class="slide-caption">
+                  <h3>${escapeHtml(sl.caption)}</h3>
+                  <p>${escapeHtml(sl.sub)}</p>
+                </div>
+              </div>
+            `).join('')}
+            <button type="button" class="slide-nav slide-prev" id="slidePrevBtn">&#10094;</button>
+            <button type="button" class="slide-nav slide-next" id="slideNextBtn">&#10095;</button>
+          </div>` : '';
+
+        pageBody = `
+          <section class="page-header">
+            <div class="container">
+              <span class="kicker">Visual Showcase</span>
+              <h1>${escapeHtml(s.galleryTitle)}</h1>
+              <p>Click any photograph below to inspect in full-screen lightbox view.</p>
+            </div>
+          </section>
+          <section class="section">
+            <div class="container">
+              ${slidesHtml}
+              <div class="gallery-grid">
+                ${s.gallerySlides.map((sl, i) => `
+                  <div class="gallery-tile" data-lightbox-idx="${i}">
+                    <img src="${sl.image}" alt="${escapeHtml(sl.caption)}" />
+                    <div class="gallery-tile-cap">${escapeHtml(sl.caption)} <span style="opacity:0.65;font-weight:400;">&mdash; ${escapeHtml(sl.sub)}</span></div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+          <div class="lightbox" id="galleryLightbox">
+            <button type="button" class="lightbox-close" id="lightboxCloseBtn">Close &#10005;</button>
+            <div class="lightbox-inner">
+              <img id="lightboxImg" src="" alt="" />
+              <h3 id="lightboxCap" style="color:#ffffff;font-size:1.25rem;"></h3>
+            </div>
+          </div>`;
+      } else if (pageKey === 'faq') {
+        pageBody = `
+          <section class="page-header">
+            <div class="container">
+              <span class="kicker">Helpful Answers</span>
+              <h1>Frequently Asked Questions</h1>
+              <p>Everything you need to know before booking or requesting a quote.</p>
+            </div>
+          </section>
+          <section class="section">
+            <div class="container container-narrow">
+              <div class="faq-list">
+                ${s.faqs.map((f, idx) => `
+                  <details class="faq-item" ${idx === 0 ? 'open' : ''}>
+                    <summary>${escapeHtml(f.q)}</summary>
+                    <p>${escapeHtml(f.a)}</p>
+                  </details>
+                `).join('')}
+              </div>
+              <div style="text-align:center;margin-top:36px;">
+                <a href="${isPreview ? '#page:contact' : 'contact.html'}" data-nav-page="contact" class="btn btn-accent">Still Have a Question? Contact Us</a>
+              </div>
+            </div>
+          </section>`;
+      } else if (pageKey === 'contact') {
+        const mapEmbed = s.boosterMap
+          ? `<iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(s.mapQuery || s.location)}&output=embed"></iframe>`
+          : '';
+        pageBody = `
+          <section class="page-header">
+            <div class="container">
+              <span class="kicker">Bookings &amp; Quotes</span>
+              <h1>Get in Touch or Request an Instant Quote</h1>
+              <p>Use our interactive estimator below or book directly on our calendar.</p>
+            </div>
+          </section>
+          <section class="section">
+            <div class="container">
+              <div class="contact-grid">
+                <div>
+                  <span class="kicker">Direct Details</span>
+                  <h2 style="font-size:1.85rem;margin-bottom:12px;">Visit or Call Us</h2>
+                  <p style="opacity:0.85;margin-bottom:20px;">We respond to all verified inquiries within 2 business hours.</p>
+                  <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:0.95rem;margin-bottom:22px;">
+                    <li><strong>Phone:</strong> <a href="${escapeHtml(telHref)}" style="color:var(--accent);font-weight:700;">${escapeHtml(s.phone)}</a></li>
+                    <li><strong>Email:</strong> <a href="mailto:${escapeHtml(s.publicEmail)}" style="color:var(--accent);font-weight:700;">${escapeHtml(s.publicEmail)}</a></li>
+                    <li><strong>Location:</strong> ${escapeHtml(s.location)}</li>
+                    <li><strong>Hours:</strong> ${escapeHtml(s.businessHours)}</li>
+                  </ul>
+                  ${s.enableBooking && s.bookingUrl ? `<a href="${escapeHtml(s.bookingUrl)}" target="_blank" rel="noopener" class="btn btn-outline" style="margin-bottom:12px;">&#128197; ${escapeHtml(s.bookingBtnLabel)}</a>` : ''}
+                  ${mapEmbed}
+                </div>
+                <div>
+                  ${smartQuoteHtml}
+                  ${contactFormHtml}
+                </div>
+              </div>
+            </div>
+          </section>`;
+      } else {
+        // HOME PAGE ('home' -> index.html)
+        let heroHtml = '';
+        if (s.heroLayout === 'banner') {
+          heroHtml = `
+            <section class="hero-banner" style="background-image:linear-gradient(rgba(15,23,42,0.66),rgba(15,23,42,0.75)),url('${s.heroImage}');">
+              <div class="container">
+                <span class="kicker" style="color:#fbbf24;">${escapeHtml(s.location)}</span>
+                <h1>${escapeHtml(s.heroHeadline)}</h1>
+                <p>${escapeHtml(s.heroSubheadline)}</p>
+                <div class="hero-actions" style="justify-content:center;">
+                  <a href="${isPreview ? '#page:contact' : 'contact.html'}" data-nav-page="contact" class="btn btn-accent">Instant Quote &amp; Inquiry</a>
+                  ${s.enableBooking && s.bookingUrl ? `<a href="${escapeHtml(s.bookingUrl)}" target="_blank" rel="noopener" class="btn btn-outline-light">${escapeHtml(s.bookingBtnLabel)}</a>` : `<a href="${escapeHtml(telHref)}" class="btn btn-outline-light">Call ${escapeHtml(s.phone)}</a>`}
+                </div>
+              </div>
+            </section>`;
+        } else if (s.heroLayout === 'framed') {
+          heroHtml = `
+            <section class="hero-framed">
+              <div class="container">
+                <div class="hero-framed-head">
+                  <span class="kicker">${escapeHtml(s.location)}</span>
+                  <h1>${escapeHtml(s.heroHeadline)}</h1>
+                  <p>${escapeHtml(s.heroSubheadline)}</p>
+                  <div class="hero-actions">
+                    <a href="${isPreview ? '#page:contact' : 'contact.html'}" data-nav-page="contact" class="btn btn-accent">Instant Quote &amp; Inquiry</a>
+                    ${s.enableBooking && s.bookingUrl ? `<a href="${escapeHtml(s.bookingUrl)}" target="_blank" rel="noopener" class="btn btn-outline">${escapeHtml(s.bookingBtnLabel)}</a>` : `<a href="${isPreview ? '#page:services' : 'services.html'}" data-nav-page="services" class="btn btn-outline">Explore Services</a>`}
+                  </div>
+                </div>
+                <div class="hero-framed-media">
+                  <img src="${s.heroImage}" alt="${escapeHtml(s.businessName)}" />
+                </div>
+              </div>
+            </section>`;
+        } else if (s.heroLayout === 'reversed') {
+          heroHtml = `
+            <section class="hero-split">
+              <div class="container grid-2 items-center">
+                <div class="hero-media"><img src="${s.heroImage}" alt="${escapeHtml(s.businessName)}" /></div>
+                <div class="hero-copy">
+                  <span class="kicker">${escapeHtml(s.location)}</span>
+                  <h1>${escapeHtml(s.heroHeadline)}</h1>
+                  <p>${escapeHtml(s.heroSubheadline)}</p>
+                  <div class="hero-actions">
+                    <a href="${isPreview ? '#page:contact' : 'contact.html'}" data-nav-page="contact" class="btn btn-accent">Instant Quote &amp; Inquiry</a>
+                    <a href="${isPreview ? '#page:gallery' : 'gallery.html'}" data-nav-page="gallery" class="btn btn-outline">View Gallery</a>
+                  </div>
+                </div>
+              </div>
+            </section>`;
+        } else {
+          heroHtml = `
+            <section class="hero-split">
+              <div class="container grid-2 items-center">
+                <div class="hero-copy">
+                  <span class="kicker">${escapeHtml(s.location)}</span>
+                  <h1>${escapeHtml(s.heroHeadline)}</h1>
+                  <p>${escapeHtml(s.heroSubheadline)}</p>
+                  <div class="hero-actions">
+                    <a href="${isPreview ? '#page:contact' : 'contact.html'}" data-nav-page="contact" class="btn btn-accent">Instant Quote &amp; Inquiry</a>
+                    ${s.enableBooking && s.bookingUrl ? `<a href="${escapeHtml(s.bookingUrl)}" target="_blank" rel="noopener" class="btn btn-outline">${escapeHtml(s.bookingBtnLabel)}</a>` : `<a href="${isPreview ? '#page:services' : 'services.html'}" data-nav-page="services" class="btn btn-outline">Explore Services</a>`}
+                  </div>
+                </div>
+                <div class="hero-media"><img src="${s.heroImage}" alt="${escapeHtml(s.businessName)}" /></div>
+              </div>
+            </section>`;
+        }
+
+        pageBody = `
+          ${heroHtml}
+          <section class="section section-alt">
+            <div class="container">
+              <div class="section-head">
+                <span class="kicker">Signature Offerings</span>
+                <h2>${escapeHtml(s.servicesTitle)}</h2>
+              </div>
+              ${servicesGridHtml}
+              <div style="text-align:center;margin-top:34px;">
+                <a href="${isPreview ? '#page:gallery' : 'gallery.html'}" data-nav-page="gallery" class="btn btn-outline">Open Full Photo Gallery &amp; Slideshow &rarr;</a>
+              </div>
+            </div>
+          </section>
+          ${reviewsSectionHtml}
+          <section class="section">
+            <div class="container container-narrow">
+              <div class="section-head">
+                <span class="kicker">Instant Estimate &amp; Contact</span>
+                <h2>Start Your Quote or Inquiry</h2>
+              </div>
+              ${smartQuoteHtml}
+              ${contactFormHtml}
+            </div>
+          </section>`;
+      }
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(s.metaTitle || s.businessName)}</title>
+  <meta name="description" content="${escapeHtml(s.metaDescription)}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  ${styleTag}
+</head>
+<body>
+  ${s.tagline ? `<div class="top-ribbon">${escapeHtml(s.tagline)}</div>` : ''}
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a href="${isPreview ? '#page:home' : 'index.html'}" data-nav-page="home" class="brand">${escapeHtml(s.businessName)}</a>
+        ${openBadgeHtml}
+      </div>
+      <nav class="nav-links">
+        ${navLink('home', 'index.html', 'Home')}
+        ${navLink('services', 'services.html', 'Services')}
+        ${navLink('gallery', 'gallery.html', 'Gallery')}
+        ${navLink('faq', 'faq.html', 'FAQ')}
+        ${navLink('contact', 'contact.html', 'Contact')}
+      </nav>
+      <a href="${escapeHtml(telHref)}" class="btn btn-accent btn-sm">Call ${escapeHtml(s.phone)}</a>
+    </div>
+  </header>
+
+  <main>${pageBody}</main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>${escapeHtml(s.businessName)}</strong> &mdash; ${escapeHtml(s.location)}</div>
+      <div style="display:flex;gap:18px;font-size:0.84rem;">
+        ${navLink('home', 'index.html', 'Home')}
+        ${navLink('services', 'services.html', 'Services')}
+        ${navLink('gallery', 'gallery.html', 'Gallery')}
+        ${navLink('faq', 'faq.html', 'FAQ')}
+        ${navLink('contact', 'contact.html', 'Contact')}
+      </div>
+      <div>&copy; ${new Date().getFullYear()} ${escapeHtml(s.businessName)}</div>
+    </div>
+  </footer>
+
+  ${stickyBarHtml}
+
+  <script>
+    (function() {
+      const isPreview = ${JSON.stringify(isPreview)};
+
+      // In preview mode, route multi-page clicks smoothly back to parent builder state
+      if (isPreview) {
+        document.querySelectorAll('[data-nav-page]').forEach(function(link) {
+          link.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            const targetPage = this.getAttribute('data-nav-page');
+            if (window.parent && typeof window.parent.setActivePage === 'function') {
+              window.parent.setActivePage(targetPage);
+            }
+          });
+        });
+      }
+
+      // Live "Open Now" Business Hours Badge
+      const openBadge = document.getElementById('liveOpenBadge');
+      const openText = document.getElementById('liveOpenText');
+      if (openBadge && openText) {
+        const now = new Date();
+        const hr = now.getHours();
+        const openHr = ${Number(s.openHour || 9)};
+        const closeHr = ${Number(s.closeHour || 18)};
+        if (hr >= openHr && hr < closeHr) {
+          openText.textContent = 'Open Now';
+          openBadge.classList.remove('closed');
+        } else {
+          openText.textContent = 'Opens ' + openHr + ':00 AM';
+          openBadge.classList.add('closed');
+        }
+      }
+
+      // Gallery Slideshow & Lightbox
+      const slides = document.querySelectorAll('.slide-item');
+      let slideIdx = 0;
+      function showSlide(n) {
+        if (!slides.length) return;
+        slides[slideIdx].classList.remove('active');
+        slideIdx = (n + slides.length) % slides.length;
+        slides[slideIdx].classList.add('active');
+      }
+      const prevBtn = document.getElementById('slidePrevBtn');
+      const nextBtn = document.getElementById('slideNextBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => showSlide(slideIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => showSlide(slideIdx + 1));
+
+      const lightbox = document.getElementById('galleryLightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCap = document.getElementById('lightboxCap');
+      const lbClose = document.getElementById('lightboxCloseBtn');
+      document.querySelectorAll('[data-lightbox-idx]').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const img = tile.querySelector('img');
+          const cap = tile.querySelector('.gallery-tile-cap');
+          if (lightbox && lbImg && img) {
+            lbImg.src = img.src;
+            if (lbCap && cap) lbCap.textContent = cap.textContent;
+            lightbox.classList.add('open');
+          }
+        });
+      });
+      if (lbClose && lightbox) {
+        lbClose.addEventListener('click', () => lightbox.classList.remove('open'));
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+      }
+
+      // Smart Quote Live Calculator
+      const chks = document.querySelectorAll('.quote-item-chk');
+      const totalEl = document.getElementById('liveEstimateTotal');
+      const hiddenServices = document.getElementById('hiddenSelectedServices');
+      const hiddenTotal = document.getElementById('hiddenEstimatedTotal');
+      function recalcQuote() {
+        let sum = 0;
+        const selected = [];
+        chks.forEach(c => {
+          if (c.checked) {
+            sum += Number(c.getAttribute('data-price') || 0);
+            selected.push(c.getAttribute('data-label'));
+          }
+        });
+        if (totalEl) totalEl.textContent = '$' + sum;
+        if (hiddenServices) hiddenServices.value = selected.join(', ');
+        if (hiddenTotal) hiddenTotal.value = '$' + sum + ' AUD';
+      }
+      if (chks.length) {
+        chks.forEach(c => c.addEventListener('change', recalcQuote));
+        recalcQuote();
+      }
+
+      // Human-Verified Formspree Submission
+      const form = document.getElementById('wizardContactForm');
+      if (!form) return;
+      const verifyMode = ${JSON.stringify(s.humanVerifyMode)};
+      let expectedSum = 7;
+      function generateMathChallenge() {
+        const a = Math.floor(Math.random() * 8) + 2;
+        const b = Math.floor(Math.random() * 8) + 1;
+        expectedSum = a + b;
+        const lbl = document.getElementById('humanMathLabel');
+        const inp = document.getElementById('humanMathAnswer');
+        if (lbl) lbl.textContent = 'Security Check: What is ' + a + ' + ' + b + '?';
+        if (inp) inp.value = '';
+      }
+      if (verifyMode === 'math') {
+        generateMathChallenge();
+        const rBtn = document.getElementById('refreshChallengeBtn');
+        if (rBtn) rBtn.addEventListener('click', generateMathChallenge);
+      }
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const feedback = document.getElementById('formFeedback');
+        const submitBtn = document.getElementById('contactSubmitBtn');
+        feedback.className = 'form-feedback';
+        feedback.textContent = '';
+
+        const honeypot = form.querySelector('input[name="_gotcha"]');
+        if (honeypot && honeypot.value.trim() !== '') return;
+
+        const nameVal = form.querySelector('[name="name"]').value.trim();
+        const emailVal = form.querySelector('[name="email"]').value.trim();
+        const msgVal = form.querySelector('[name="message"]').value.trim();
+        if (!nameVal || !emailVal || !msgVal) {
+          feedback.className = 'form-feedback err';
+          feedback.textContent = 'Please fill in your name, email address, and project notes.';
+          return;
+        }
+
+        if (verifyMode === 'math') {
+          const ans = parseInt(document.getElementById('humanMathAnswer').value, 10);
+          if (ans !== expectedSum) {
+            feedback.className = 'form-feedback err';
+            feedback.textContent = 'Human verification failed. Please enter the correct answer.';
+            generateMathChallenge();
+            return;
+          }
+        } else {
+          const chk = document.getElementById('humanCheckConfirm');
+          if (!chk || !chk.checked) {
+            feedback.className = 'form-feedback err';
+            feedback.textContent = 'Please tick the human verification checkbox.';
+            return;
+          }
+        }
+
+        const endpoint = form.getAttribute('action') || '';
+        if (!endpoint || endpoint.includes('your-form-id')) {
+          feedback.className = 'form-feedback ok';
+          feedback.textContent = 'Human verification passed! (Preview Mode: Add your Formspree endpoint URL in Quote/Book tab to receive live inquiries.)';
+          form.reset();
+          recalcQuote();
+          if (verifyMode === 'math') generateMathChallenge();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        const origText = submitBtn.textContent;
+        submitBtn.textContent = 'Sending...';
+        try {
+          const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+          if (res.ok) {
+            feedback.className = 'form-feedback ok';
+            feedback.textContent = 'Thank you! Your verified quote & inquiry has been sent.';
+            form.reset();
+            recalcQuote();
+            if (verifyMode === 'math') generateMathChallenge();
+          } else {
+            feedback.className = 'form-feedback err';
+            feedback.textContent = 'Submission error. Please verify your Formspree endpoint URL.';
+          }
+        } catch (err) {
+          feedback.className = 'form-feedback err';
+          feedback.textContent = 'Network error sending inquiry. Please call us directly.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origText;
+        }
+      });
+    })();
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function renderPreview() {
+      const iframe = document.getElementById('livePreviewFrame');
+      if (!iframe) return;
+      iframe.srcdoc = buildPageHTML(state, state.activePage || 'home', true);
+    }
+
+    function downloadProjectJSON() {
+      const slug = (state.businessName || 'website-wizard-pro').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}-pro-project.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProjectJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = Object.assign({}, DEFAULT_STATE, parsed);
+          saveState();
+          syncControlsFromState();
+          renderPreview();
+          alert('Wizard+ Pro project loaded! All 5 pages, gallery slides, quote items, and settings restored.');
+        } catch (err) {
+          alert('Invalid project.json file.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openExportModal() {
+      syncControlsFromState();
+      const modal = document.getElementById('exportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExportModal() {
+      const modal = document.getElementById('exportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function simulateStripeUnlock() {
+      state.licensed = true;
+      saveState();
+      syncControlsFromState();
+    }
+
+    async function generateProductionZIP() {
+      if (typeof JSZip === 'undefined') {
+        alert('ZIP library still loading. Please try again in a moment.');
+        return;
+      }
+      const zip = new JSZip();
+      const domain = (state.customDomain || 'https://atelierbellarine.com.au').replace(/\/+$/, '');
+      const slug = (state.businessName || 'website-pro').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+      // 1. All 5 static HTML pages + shared styles.css
+      zip.file('index.html', buildPageHTML(state, 'home', false));
+      zip.file('services.html', buildPageHTML(state, 'services', false));
+      zip.file('gallery.html', buildPageHTML(state, 'gallery', false));
+      zip.file('faq.html', buildPageHTML(state, 'faq', false));
+      zip.file('contact.html', buildPageHTML(state, 'contact', false));
+      zip.file('styles.css', buildGeneratedCSS(state));
+
+      // 2. robots.txt
+      zip.file('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`);
+
+      // 3. Multi-page sitemap.xml
+      const today = new Date().toISOString().split('T')[0];
+      const pages = ['', '/services.html', '/gallery.html', '/faq.html', '/contact.html'];
+      const urlEntries = pages.map((p, idx) => `  <url>\n    <loc>${domain}${p || '/'}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${idx === 0 ? '1.0' : '0.8'}</priority>\n  </url>`).join('\n');
+      zip.file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`);
+
+      // 4. Portable project.json
+      zip.file('project.json', JSON.stringify(state, null, 2));
+
+      // 5. README-HOW-TO-EDIT.html
+      zip.file('README-HOW-TO-EDIT.html', `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>How to Edit &amp; Host ${escapeHtml(state.businessName)}</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1e293b}h1{color:#0f172a}code{background:#f1f5f9;padding:2px 6px;border-radius:4px}</style></head>
+<body>
+<h1>Website Wizard+ ($250 Pro Edition) &mdash; Owner Launch &amp; Edit Guide</h1>
+<p><strong>Business:</strong> ${escapeHtml(state.businessName)}</p>
+<h2>1. Included Multi-Page Production Files</h2>
+<ul>
+<li><code>index.html</code> (Home), <code>services.html</code>, <code>gallery.html</code>, <code>faq.html</code>, <code>contact.html</code></li>
+<li><code>styles.css</code> (Shared boutique theme &amp; custom CSS)</li>
+<li><code>sitemap.xml</code> &amp; <code>robots.txt</code></li>
+<li><code>project.json</code> (Your portable backup file for unlimited free edits)</li>
+</ul>
+<h2>2. How to Make Free Unlimited Edits Later</h2>
+<ol>
+<li>Open <code>wizard-plus.html</code> in your browser.</li>
+<li>Click <strong>Load .JSON</strong> and select <code>project.json</code>.</li>
+<li>Edit any page, photo, quote item, or Formspree URL and export an updated ZIP at $0 cost.</li>
+</ol>
+<h2>3. How to Host Online for $0/Month (Cloudflare Pages)</h2>
+<ol>
+<li>Sign in to <strong>dash.cloudflare.com</strong> and open <em>Workers &amp; Pages &rarr; Create &rarr; Pages &rarr; Direct Upload</em>.</li>
+<li>Drag and drop this unzipped folder to deploy all 5 pages globally with free SSL.</li>
+</ol>
+</body></html>`);
+
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}-wizard-plus-pro.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetToDefault() {
+      if (!confirm('Reset all 5 pages, gallery slides, and theme settings back to default?')) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    document.querySelectorAll('[data-bind]').forEach(el => {
+      const eventName = (el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'input';
+      el.addEventListener(eventName, e => {
+        const key = e.target.getAttribute('data-bind');
+        const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+        state[key] = val;
+        saveState();
+        if (key === 'customDomain') {
+          syncControlsFromState();
+        }
+        renderPreview();
+      });
+    });
+
+    syncControlsFromState();
+    renderPreview();
+  </script>
+</body>
+</html>
