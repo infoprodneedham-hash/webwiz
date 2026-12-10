@@ -143,7 +143,7 @@
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
           Resume .JSON
         </button>
-        <a href="/builder.html" class="btn-primary px-4 py-2 rounded-xl text-white font-semibold text-xs sm:text-sm">
+        <a href="builder.html" class="btn-primary px-4 py-2 rounded-xl text-white font-semibold text-xs sm:text-sm">
           Launch Builder →
         </a>
       </div>
@@ -173,14 +173,14 @@
 
           <!-- Primary Hero CTAs -->
           <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-            <button onclick="launchBuilder('Website Wizard', 150)" class="btn-primary px-6 py-3.5 rounded-xl text-white font-display font-bold text-base flex items-center justify-center gap-2.5">
+            <a href="builder.html" class="btn-primary px-6 py-3.5 rounded-xl text-white font-display font-bold text-base flex items-center justify-center gap-2.5">
               <span>Launch Website Wizard</span>
               <span class="bg-white/15 text-xs font-semibold px-2.5 py-0.5 rounded-full">$150 Once</span>
-            </button>
-            <button onclick="launchBuilder('Website Wizard+', 250)" class="btn-secondary px-6 py-3.5 rounded-xl text-white font-display font-bold text-base flex items-center justify-center gap-2.5">
+            </a>
+            <a href="wizard-plus.html" class="btn-secondary px-6 py-3.5 rounded-xl text-white font-display font-bold text-base flex items-center justify-center gap-2.5">
               <span>Launch Wizard+</span>
               <span class="bg-emerald-400/20 text-emerald-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">$250 Once</span>
-            </button>
+            </a>
           </div>
 
           <!-- Trust Pills -->
@@ -769,10 +769,10 @@
           </div>
 
           <div class="space-y-3">
-            <button onclick="launchBuilder('Website Wizard', 150)" class="btn-secondary w-full py-4 px-6 rounded-xl text-white font-display font-bold text-lg flex items-center justify-center gap-2">
+            <a href="builder.html" class="btn-secondary w-full py-4 px-6 rounded-xl text-white font-display font-bold text-lg flex items-center justify-center gap-2">
               <span>Launch App Now</span>
               <span>→</span>
-            </button>
+            </a>
             <p class="text-center text-xs text-slate-400">
               Try the full builder free first • Pay $150 only on export
             </p>
@@ -830,10 +830,10 @@
           </div>
 
           <div class="space-y-3">
-            <button onclick="launchBuilder('Website Wizard+', 250)" class="btn-primary w-full py-4 px-6 rounded-xl text-white font-display font-bold text-lg flex items-center justify-center gap-2">
+            <a href="wizard-plus.html" class="btn-primary w-full py-4 px-6 rounded-xl text-white font-display font-bold text-lg flex items-center justify-center gap-2">
               <span>Launch App Now</span>
               <span>→</span>
-            </button>
+            </a>
             <p class="text-center text-xs text-slate-400">
               Includes all Wizard+ modules • Unlimited lifetime JSON edits
             </p>
@@ -874,24 +874,24 @@
     </div>
   </footer>
 
-  <!-- INTERACTIVE LAUNCH / JSON HANDOFF MODAL -->
+  <!-- INTERACTIVE JSON HANDOFF MODAL -->
   <div id="launch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
     <div class="bg-white border border-slate-200 shadow-elevated rounded-3xl max-w-md w-full p-7 relative space-y-5">
       <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center text-sm transition-colors">✕</button>
       
       <div class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold uppercase tracking-wide" id="modal-badge">
-        Builder Workspace Ready
+        Lifetime Edit Mode
       </div>
       
       <h3 class="font-display font-extrabold text-2xl text-slate-900" id="modal-title">
-        Launching Website Wizard
+        Load Your Saved Project (.JSON)
       </h3>
       
       <p class="text-sm text-slate-600 leading-relaxed" id="modal-desc">
-        You're entering the interactive DIY CMS Builder in <strong class="text-slate-900">Free Preview Mode</strong>. Customize your theme, CSS, layouts, and content—your one-time payment is only requested when you export your finished website ZIP.
+        Upload the project.json file from your previous Website Wizard download to restore your site and make unlimited free updates.
       </p>
 
-      <div id="json-upload-box" class="hidden p-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 text-center space-y-2">
+      <div id="json-upload-box" class="p-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 text-center space-y-2">
         <div class="text-2xl">📄</div>
         <label class="block text-xs font-semibold text-slate-700 cursor-pointer">
           Select your <span class="underline text-indigo-600">project.json</span> backup file
@@ -901,9 +901,9 @@
       </div>
 
       <div class="pt-2 flex flex-col gap-2">
-        <button onclick="closeModal()" class="btn-primary w-full py-3.5 rounded-xl text-white font-display font-bold text-base">
+        <a id="modal-continue-link" href="builder.html" class="btn-primary w-full py-3.5 rounded-xl text-white font-display font-bold text-base text-center">
           Continue to DIY CMS Builder →
-        </button>
+        </a>
         <button onclick="closeModal()" class="text-xs font-medium text-slate-500 hover:text-slate-800 py-1.5">
           Back to Landing Page
         </button>
@@ -1037,34 +1037,56 @@
       document.getElementById('total-savings').textContent = `$${savings.toLocaleString()} Saved`;
     }
 
-    // 4. Launch Builder / JSON Loader Modal Logic
-    function launchBuilder(tierName, price) {
-      const modal = document.getElementById('launch-modal');
-      document.getElementById('json-upload-box').classList.add('hidden');
-      document.getElementById('modal-badge').textContent = `${tierName} • $${price} One-Time`;
-      document.getElementById('modal-title').textContent = `Launching ${tierName}`;
-      document.getElementById('modal-desc').innerHTML = `
-        You're opening the <strong class="text-slate-900">${tierName}</strong> DIY CMS Builder in <strong class="text-slate-900">Free Build &amp; Preview Mode</strong>. Customize your layouts, CSS theme, and content—your $${price} lifetime unlock is only needed when you're ready to download your finished site ZIP.
-      `;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
+    // 4. JSON Loader Modal Logic (Routes to builder.html or wizard-plus.html)
     function openJsonLoader() {
       const modal = document.getElementById('launch-modal');
-      document.getElementById('json-upload-box').classList.remove('hidden');
-      document.getElementById('json-status').textContent = '';
-      document.getElementById('modal-badge').textContent = 'Lifetime Edit Mode';
-      document.getElementById('modal-title').textContent = 'Load Your Saved Project (.JSON)';
-      document.getElementById('modal-desc').textContent = 'Upload the project.json file from your previous Website Wizard download to restore your site and make unlimited free updates.';
+      const statusEl = document.getElementById('json-status');
+      const continueLink = document.getElementById('modal-continue-link');
+      statusEl.textContent = '';
+      statusEl.className = 'text-xs text-emerald-600 font-semibold';
+      continueLink.href = 'builder.html';
+      continueLink.textContent = 'Continue to DIY CMS Builder →';
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function handleJsonSelected(input) {
-      if (input.files && input.files[0]) {
-        document.getElementById('json-status').textContent = `✓ Loaded "${input.files[0].name}" — ready to open in builder!`;
-      }
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const statusEl = document.getElementById('json-status');
+      const continueLink = document.getElementById('modal-continue-link');
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          const isPro = Boolean(
+            data.tier === 'pro' ||
+            data.edition === 'wizard-plus' ||
+            data.gallery ||
+            data.quoteItems ||
+            data.boosters
+          );
+          if (isPro) {
+            localStorage.setItem('website_wizard_plus_250_v2', JSON.stringify(data));
+            continueLink.href = 'wizard-plus.html';
+            continueLink.textContent = 'Open Project in Website Wizard+ →';
+            statusEl.className = 'text-xs text-emerald-600 font-semibold';
+            statusEl.textContent = `✓ Loaded "${file.name}" for Website Wizard+!`;
+          } else {
+            localStorage.setItem('website_wizard_150_v1', JSON.stringify(data));
+            continueLink.href = 'builder.html';
+            continueLink.textContent = 'Open Project in Website Wizard →';
+            statusEl.className = 'text-xs text-emerald-600 font-semibold';
+            statusEl.textContent = `✓ Loaded "${file.name}" for Website Wizard!`;
+          }
+        } catch (err) {
+          statusEl.className = 'text-xs text-rose-600 font-semibold';
+          statusEl.textContent = 'Invalid JSON file — please select a valid project.json backup.';
+        }
+      };
+
+      reader.readAsText(file);
     }
 
     function closeModal() {
