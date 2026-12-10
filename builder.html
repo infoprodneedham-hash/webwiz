@@ -660,8 +660,8 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button onclick="simulateStripeUnlock()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
-              Unlock Production Export (Demo Checkout)
+            <button onclick="startStripeCheckout()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+              Pay $150 AUD via Stripe &amp; Unlock Export &rarr;
             </button>
             <span class="text-[11px] text-slate-500">Already purchased? Load your licensed <code class="bg-white px-1 py-0.5 rounded border border-slate-200">project.json</code> in the top bar.</span>
           </div>
@@ -708,6 +708,8 @@
   </div>
 
   <script>
+    const STRIPE_PAYMENT_LINK_150 = 'https://buy.stripe.com/fZu5kD90g1zAfgf4Aje3e05';
+
     function makeSvgDataUri(bg, accent, label) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
         <defs>
@@ -727,6 +729,8 @@
 
     const DEFAULT_STATE = {
       licensed: false,
+      stripeSessionId: '',
+      licensedAt: '',
       businessName: 'Atelier Bellarine',
       tagline: 'Bespoke Botanical Day Spa & Coastal Retreat • Ocean Grove VIC',
       phone: '(03) 5255 0194',
@@ -1910,10 +1914,28 @@ ${s.customCss || ''}`;
       modal.classList.remove('flex');
     }
 
-    function simulateStripeUnlock() {
-      state.licensed = true;
+    function startStripeCheckout() {
       saveState();
-      syncControlsFromState();
+      window.location.href = STRIPE_PAYMENT_LINK_150;
+    }
+
+    function checkStripeReturnUnlock() {
+      const params = new URLSearchParams(window.location.search);
+      const unlockFlag = params.get('unlock');
+      const sessionId = params.get('session_id');
+
+      if (unlockFlag === 'ww150_verified' || (sessionId && sessionId.startsWith('cs_'))) {
+        state.licensed = true;
+        state.stripeSessionId = sessionId || 'verified';
+        state.licensedAt = new Date().toISOString();
+        saveState();
+
+        // Remove query parameters from URL bar cleanly
+        window.history.replaceState({}, document.title, window.location.pathname);
+
+        // Automatically open the Export modal so customer can download their ZIP right away
+        openExportModal();
+      }
     }
 
     async function generateProductionZIP() {
@@ -1991,6 +2013,7 @@ ${s.customCss || ''}`;
       });
     });
 
+    checkStripeReturnUnlock();
     syncControlsFromState();
     renderPreview();
   </script>
