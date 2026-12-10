@@ -4,8 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Website Wizard — Pay Once ($150), Own Your Website Forever. Zero Monthly Fees.</title>
+  <script src="https://cdn.counter.dev/script.js" data-id="da4b8fa3-0676-4ec8-a4ee-4f118e988fb1" data-utcoffset="11"></script>
   <meta name="description" content="Build a custom small business website in minutes with Website Wizard. One-time $150 lifetime payment, unlimited edits via JSON backup, and free hosting setup." />
-  
+  <!-- Canonical & Robots -->
+  <link rel="canonical" href="https://websitewizard.app/" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Website Wizard" />
+  <meta property="og:url" content="https://websitewizard.app/" />
+  <meta property="og:title" content="Website Wizard — Pay Once ($150), Own Your Website Forever. Zero Monthly Fees." />
+  <meta property="og:description" content="Build a custom small business website in minutes with our DIY static builder. One-time $150 or $250 lifetime payment, unlimited edits via JSON backup, and $0/mo hosting." />
+  <meta property="og:image" content="https://websitewizard.app/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_AU" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Website Wizard — Pay Once ($150), Own Your Website Forever." />
+  <meta name="twitter:description" content="Zero-subscription DIY static website builder for small businesses. Build free, pay once on export, and edit anytime via portable JSON." />
+  <meta name="twitter:image" content="https://websitewizard.app/og-preview.jpg" />
+
+  <!-- Structured Data (SoftwareApplication Schema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Website Wizard",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "description": "Zero-subscription DIY static website builder for small businesses with one-time lifetime pricing and portable JSON project backups.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Website Wizard — Core Edition",
+        "price": "150.00",
+        "priceCurrency": "AUD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Website Wizard+ — Pro Edition",
+        "price": "250.00",
+        "priceCurrency": "AUD"
+      }
+    ]
+  }
+  </script>
   <!-- Google Fonts: Plus Jakarta Sans + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1252,7 +1298,7 @@
             statusEl.className = 'text-xs text-emerald-600 font-semibold';
             statusEl.textContent = `✓ Loaded "${file.name}" for Website Wizard+!`;
           } else {
-            localStorage.setItem('website_wizard_150_v1', JSON.stringify(data));
+            localStorage.setItem('website_wizard_150_v2', JSON.stringify(data));
             continueLink.href = 'builder.html';
             continueLink.textContent = 'Open Project in Website Wizard →';
             statusEl.className = 'text-xs text-emerald-600 font-semibold';
