@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Wizard ($150 Core Edition) — Boutique Brochure Site Builder</title>
+  <meta name="description" content="Zero-subscription boutique brochure website builder ($150 one-time) with live preview, customizable CSS tokens, human-verified Formspree contact forms, and Cloudflare Pages export." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .tab-btn.active {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+    .preview-frame {
+      transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 h-screen flex flex-col overflow-hidden select-none">
+
+  <!-- Top Builder Header (Dedicated $150 Core Edition) -->
+  <header class="h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between shrink-0 z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-display font-extrabold text-sm shadow-sm">
+        W
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-slate-900 text-sm tracking-tight">Website Wizard</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Core Edition &bull; $150 One-Time</span>
+          <span id="licenseStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Free Preview Mode</span>
+        </div>
+        <p class="text-[11px] text-slate-500 hidden sm:block">Boutique brochure static website builder &bull; Zero monthly fees</p>
+      </div>
+    </div>
+
+    <!-- Center Viewport Switcher -->
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
+        <button onclick="setViewport('desktop')" id="vpDesktop" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-xs flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Desktop
+        </button>
+        <button onclick="setViewport('mobile')" id="vpMobile" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          Mobile
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Actions: JSON Portability + Export ZIP -->
+    <div class="flex items-center gap-2">
+      <label class="cursor-pointer px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 transition" title="Reload a saved project.json file for unlimited free edits">
+        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="hidden sm:inline">Load .JSON</span>
+        <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" onchange="importProjectJSON(event)" />
+      </label>
+
+      <button onclick="downloadProjectJSON()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 transition" title="Save portable backup file">
+        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span class="hidden sm:inline">Save .JSON</span>
+      </button>
+
+      <button onclick="openExportModal()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export &amp; Launch</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Split Workspace -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- Left Control Sidebar -->
+    <aside class="w-full sm:w-[430px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-10">
+      <!-- Navigation Tabs -->
+      <div class="p-2.5 border-b border-slate-200 grid grid-cols-5 gap-1 bg-slate-50/70">
+        <button onclick="switchTab('brand')" id="tab-brand" class="tab-btn active py-2 px-1 rounded-lg border border-transparent text-[11px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0 0 14 1.5 1.5 0 0 1 1.5 1.5v.5a2 2 0 0 0 2 2 6.5 6.5 0 0 0 6.5-6.5C22 7.1 17.5 2 12 2z"/></svg>
+          Style &amp; CSS
+        </button>
+        <button onclick="switchTab('hero')" id="tab-hero" class="tab-btn py-2 px-1 rounded-lg border border-transparent text-[11px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+          Hero
+        </button>
+        <button onclick="switchTab('sections')" id="tab-sections" class="tab-btn py-2 px-1 rounded-lg border border-transparent text-[11px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Layouts
+        </button>
+        <button onclick="switchTab('contact')" id="tab-contact" class="tab-btn py-2 px-1 rounded-lg border border-transparent text-[11px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact
+        </button>
+        <button onclick="switchTab('seo')" id="tab-seo" class="tab-btn py-2 px-1 rounded-lg border border-transparent text-[11px] font-semibold text-slate-600 hover:bg-white transition flex flex-col items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          SEO &amp; Export
+        </button>
+      </div>
+
+      <!-- Scrollable Controls Body -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5 select-text" id="sidebarContent">
+
+        <!-- TAB 1: BOUTIQUE STYLE & CUSTOMIZABLE CSS -->
+        <div id="panel-brand" class="space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Boutique Brochure Themes</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="applyPreset('editorial')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-left transition bg-[#faf8f5]">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="w-3 h-3 rounded-full bg-[#1c1917]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#b45309]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#f5f0e8] border border-slate-300"></span>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Warm Linen &amp; Brass</div>
+                <div class="text-[10px] text-slate-600">Boutique editorial &amp; dining</div>
+              </button>
+              <button onclick="applyPreset('coastal')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-left transition bg-[#f4f7f6]">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="w-3 h-3 rounded-full bg-[#134e4a]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#0d9488]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#e6efec] border border-slate-300"></span>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Coastal Sage &amp; Sand</div>
+                <div class="text-[10px] text-slate-600">Day spa, wellness &amp; B&amp;B</div>
+              </button>
+              <button onclick="applyPreset('obsidian')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-left transition bg-slate-900 text-white">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="w-3 h-3 rounded-full bg-[#0f172a] border border-slate-600"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#f59e0b]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#1e293b]"></span>
+                </div>
+                <div class="text-xs font-bold text-white">Midnight Atelier</div>
+                <div class="text-[10px] text-slate-300">Dark luxury &amp; architecture</div>
+              </button>
+              <button onclick="applyPreset('tradie')" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 text-left transition bg-slate-50">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="w-3 h-3 rounded-full bg-[#0f172a]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#d97706]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#eef2f6] border border-slate-300"></span>
+                </div>
+                <div class="text-xs font-bold text-slate-900">Architectural Slate</div>
+                <div class="text-[10px] text-slate-600">Premium trades &amp; builders</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Business Identity</label>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Business / Studio Name</label>
+              <input type="text" data-bind="businessName" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Top Boutique Ribbon / Tagline</label>
+              <input type="text" data-bind="tagline" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Phone Number</label>
+                <input type="text" data-bind="phone" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Location / Suburb</label>
+                <input type="text" data-bind="location" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Expanded Customizable CSS Controls -->
+          <div class="border-t border-slate-100 pt-4 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Customizable CSS Palette &amp; Surfaces</label>
+            <div class="grid grid-cols-4 gap-2">
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-1">Primary</label>
+                <input type="color" data-bind="primaryColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-1">Accent</label>
+                <input type="color" data-bind="accentColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-1">Page Canvas</label>
+                <input type="color" data-bind="bgColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-slate-600 mb-1">Alt Band</label>
+                <input type="color" data-bind="surfaceAltColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Card Surface Color</label>
+                <input type="color" data-bind="cardBgColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Body Text Color</label>
+                <input type="color" data-bind="textColor" class="w-full h-8 rounded-lg border border-slate-200 cursor-pointer p-0.5 bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Heading Font</label>
+                <select data-bind="headingFont" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="Playfair Display">Playfair Display (Editorial)</option>
+                  <option value="Cormorant Garamond">Cormorant Garamond (Luxury)</option>
+                  <option value="Plus Jakarta Sans">Plus Jakarta Sans (Modern)</option>
+                  <option value="DM Sans">DM Sans (Geometric)</option>
+                  <option value="Inter">Inter (Clean Sans)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Body Font</label>
+                <select data-bind="bodyFont" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="DM Sans">DM Sans</option>
+                  <option value="Inter">Inter</option>
+                  <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                  <option value="Georgia">Georgia Serif</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Corner Radius</label>
+                <select data-bind="borderRadius" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="0px">0px (Sharp)</option>
+                  <option value="6px">6px (Subtle)</option>
+                  <option value="14px">14px (Boutique)</option>
+                  <option value="24px">24px (Soft)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Card Elevation</label>
+                <select data-bind="cardStyle" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="bordered">Hairline Border</option>
+                  <option value="elevated">Soft Ambient Shadow</option>
+                  <option value="editorial">Editorial Frame</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Section Rhythm</label>
+                <select data-bind="sectionPadding" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="64px">Compact (64px)</option>
+                  <option value="88px">Boutique (88px)</option>
+                  <option value="112px">Airy Luxury (112px)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Canvas Texture Pattern</label>
+                <select data-bind="bgPattern" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="none">Smooth Solid Surface</option>
+                  <option value="linen">Subtle Paper / Linen Grain</option>
+                  <option value="dots">Architectural Micro-Dots</option>
+                  <option value="gradient">Warm Ambient Wash</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-700 mb-1">Button Style</label>
+                <select data-bind="buttonStyle" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="solid">Solid Accent Fill</option>
+                  <option value="pill">Pill Capsule</option>
+                  <option value="editorial">Framed Bordered</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Live Custom CSS Override Box -->
+            <div class="pt-1">
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-slate-800">Custom CSS Rules (Live Injected)</label>
+                <span class="text-[10px] font-mono text-indigo-600">styles.css</span>
+              </div>
+              <textarea rows="4" data-bind="customCss" placeholder="/* Example:&#10;.hero-copy h1 { letter-spacing: -0.03em; }&#10;.card { border-bottom: 3px solid var(--accent); } */" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 bg-slate-900 text-emerald-300 focus:outline-none focus:border-indigo-500"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: HERO SECTION (4 BOUTIQUE LAYOUTS) -->
+        <div id="panel-hero" class="space-y-5 hidden">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Hero Layout Architecture (4 Options)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="updateState('heroLayout', 'split')" id="hl-split" class="p-2.5 rounded-xl border border-indigo-500 bg-indigo-50/60 text-left transition">
+                <div class="text-xs font-bold text-slate-900">1. Side-by-Side Split</div>
+                <div class="text-[10px] text-slate-500">Editorial copy left, photo right</div>
+              </button>
+              <button onclick="updateState('heroLayout', 'banner')" id="hl-banner" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 text-left transition">
+                <div class="text-xs font-bold text-slate-900">2. Full-Width Banner</div>
+                <div class="text-[10px] text-slate-500">Full-bleed backdrop + overlay</div>
+              </button>
+              <button onclick="updateState('heroLayout', 'framed')" id="hl-framed" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 text-left transition">
+                <div class="text-xs font-bold text-slate-900">3. Framed Brochure</div>
+                <div class="text-[10px] text-slate-500">Centered header + wide gallery frame</div>
+              </button>
+              <button onclick="updateState('heroLayout', 'reversed')" id="hl-reversed" class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 text-left transition">
+                <div class="text-xs font-bold text-slate-900">4. Media-First Left</div>
+                <div class="text-[10px] text-slate-500">Large showcase left, story right</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4 space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Eyebrow Kicker Label</label>
+              <input type="text" data-bind="heroKicker" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Main Hero Headline</label>
+              <input type="text" data-bind="heroHeadline" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Hero Subheadline</label>
+              <textarea rows="3" data-bind="heroSubheadline" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Primary CTA Text</label>
+                <input type="text" data-bind="heroCtaText" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">CTA Target</label>
+                <select data-bind="heroCtaLink" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="#contact">Scroll to Contact Form</option>
+                  <option value="#services">Scroll to Services</option>
+                  <option value="#story">Scroll to About / Story</option>
+                  <option value="tel">Direct Phone Call</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Hero Image (Auto-Compressed)</label>
+              <span class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium">Max 1400px JPEG</span>
+            </div>
+            <div class="border border-dashed border-slate-300 rounded-xl p-3 bg-slate-50 text-center">
+              <img id="heroThumbPreview" src="" alt="Hero preview" class="w-full h-28 object-cover rounded-lg mb-2 border border-slate-200" />
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 shadow-2xs transition">
+                <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Upload &amp; Compress Photo
+                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'heroImage', 1400)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: BROCHURE SECTION LAYOUTS -->
+        <div id="panel-sections" class="space-y-5 hidden">
+
+          <!-- About / Editorial Story Block -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold text-slate-900">Editorial Story &amp; Credentials Band</h3>
+                <p class="text-[11px] text-slate-500">Boutique intro statement + 3 trust pillars</p>
+              </div>
+              <input type="checkbox" data-bind="showStory" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1">Story Layout</label>
+                <select data-bind="storyLayout" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="centered">Centered Manifesto</option>
+                  <option value="columns">2-Column Editorial Split</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1">Section Kicker</label>
+                <input type="text" data-bind="storyKicker" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">Heading</label>
+              <input type="text" data-bind="storyTitle" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">Story Copy</label>
+              <textarea rows="3" data-bind="storyBody" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white"></textarea>
+            </div>
+          </div>
+
+          <!-- Two-Pick Showcase -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold text-slate-900">2-Pick Feature Showcase</h3>
+                <p class="text-[11px] text-slate-500">Side-by-side cards or alternating rows</p>
+              </div>
+              <input type="checkbox" data-bind="showTwoPick" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1">Section Title</label>
+                <input type="text" data-bind="twoPickTitle" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1">Layout Mode</label>
+                <select data-bind="twoPickLayout" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="grid">Side-by-Side Cards</option>
+                  <option value="alternating">Alternating Brochure Rows</option>
+                </select>
+              </div>
+            </div>
+            <div class="space-y-2.5 pt-1">
+              <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-indigo-600">Pick #1</span>
+                  <label class="cursor-pointer text-[11px] font-medium text-slate-600 hover:text-indigo-600 underline">
+                    Change Photo
+                    <input type="file" accept="image/*" class="hidden" onchange="handleArrayImageUpload(event, 'twoPicks', 0, 900)" />
+                  </label>
+                </div>
+                <input type="text" data-array="twoPicks" data-index="0" data-field="title" placeholder="Title" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200" />
+                <textarea rows="2" data-array="twoPicks" data-index="0" data-field="desc" placeholder="Description" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200"></textarea>
+              </div>
+              <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-indigo-600">Pick #2</span>
+                  <label class="cursor-pointer text-[11px] font-medium text-slate-600 hover:text-indigo-600 underline">
+                    Change Photo
+                    <input type="file" accept="image/*" class="hidden" onchange="handleArrayImageUpload(event, 'twoPicks', 1, 900)" />
+                  </label>
+                </div>
+                <input type="text" data-array="twoPicks" data-index="1" data-field="title" placeholder="Title" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200" />
+                <textarea rows="2" data-array="twoPicks" data-index="1" data-field="desc" placeholder="Description" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Three-Pick Grid / Brochure Menu -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold text-slate-900">3-Pick Services / Offerings</h3>
+                <p class="text-[11px] text-slate-500">Photo cards, clean list, or price-tagged brochure</p>
+              </div>
+              <input type="checkbox" data-bind="showThreePick" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1">Section Title</label>
+                <input type="text" data-bind="threePickTitle" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1">Layout Mode</label>
+                <select data-bind="threePickLayout" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="cards">3-Column Photo Cards</option>
+                  <option value="brochure-list">Editorial Price / Spec List</option>
+                  <option value="minimal-tiles">Minimal Icon/Badge Tiles</option>
+                </select>
+              </div>
+            </div>
+            <div class="space-y-2.5 pt-1" id="threePickEditorList">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Client Testimonial Pull-Quote -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold text-slate-900">Client Endorsement Pull-Quote</h3>
+                <p class="text-[11px] text-slate-500">Single high-impact brochure review</p>
+              </div>
+              <input type="checkbox" data-bind="showQuote" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <textarea rows="2" data-bind="quoteText" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200 bg-white"></textarea>
+            <input type="text" data-bind="quoteAuthor" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200 bg-white" />
+          </div>
+
+        </div>
+
+        <!-- TAB 4: HUMAN-VERIFIED CONTACT FORM & FORMSPREE -->
+        <div id="panel-contact" class="space-y-5 hidden">
+          <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Serverless Formspree + Human Check
+              </span>
+              <input type="checkbox" data-bind="showContact" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+            <p class="text-[11px] text-indigo-900/80 leading-relaxed">
+              Delivers inquiries straight to your email on static hosting with zero backend servers. Protected by a honeypot trap and built-in human verification.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-800 mb-1">
+                Editable Formspree Endpoint URL
+              </label>
+              <input type="url" data-bind="formspreeEndpoint" placeholder="https://formspree.io/f/your-form-id" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 focus:outline-none focus:border-indigo-500 bg-slate-50" />
+              <div class="flex items-center justify-between mt-1.5">
+                <span class="text-[11px] text-slate-500">Free tier: 50 submissions/mo at formspree.io</span>
+                <button onclick="testFormspreeEndpoint()" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800">Verify Format</button>
+              </div>
+              <p id="endpointVerifyMsg" class="text-[11px] mt-1 hidden"></p>
+            </div>
+
+            <div class="border-t border-slate-100 pt-3 space-y-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Human Verification Anti-Spam</label>
+              <div class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-white">
+                <div>
+                  <div class="text-xs font-semibold text-slate-800">Require Human Verification</div>
+                  <div class="text-[11px] text-slate-500">Blocks automated spam bots before submit</div>
+                </div>
+                <input type="checkbox" data-bind="enableHumanVerify" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Verification Challenge Style</label>
+                <select data-bind="humanVerifyMode" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="math">Simple Math Check (e.g. What is 4 + 3?)</option>
+                  <option value="checkbox">Human Confirmation + Honeypot Shield</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-3 space-y-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Contact Layout &amp; Copy</label>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Contact Section Layout</label>
+                <select data-bind="contactLayout" class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-200 bg-white">
+                  <option value="split">Split Details Left + Form Card Right</option>
+                  <option value="centered">Centered Boutique Inquiry Card</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Contact Section Heading</label>
+                <input type="text" data-bind="contactTitle" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Contact Subtext</label>
+                <input type="text" data-bind="contactSubtitle" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">Submit Button Label</label>
+                  <input type="text" data-bind="contactBtnText" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">Public Display Email</label>
+                  <input type="email" data-bind="publicEmail" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Operating Hours / Availability Note</label>
+                <input type="text" data-bind="businessHours" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-200" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: SEO & EXPORT SUMMARY -->
+        <div id="panel-seo" class="space-y-5 hidden">
+          <div class="space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">SEO &amp; Static Sitemap Metadata</label>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Production Domain (for sitemap.xml)</label>
+              <input type="text" data-bind="customDomain" placeholder="https://yourbusiness.com.au" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Page Meta Title</label>
+              <input type="text" data-bind="metaTitle" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Meta Description</label>
+              <textarea rows="3" data-bind="metaDescription" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200"></textarea>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <h3 class="text-xs font-bold text-slate-900">Included in Your $150 Core ZIP Export</h3>
+            <ul class="text-[11px] text-slate-600 space-y-1.5 list-disc pl-4">
+              <li><strong>index.html</strong> &amp; standalone <strong>styles.css</strong> with all your custom CSS variables and rules</li>
+              <li><strong>Human-verified Formspree form</strong> with math/checkbox check &amp; honeypot shield</li>
+              <li><strong>sitemap.xml</strong> &amp; <strong>robots.txt</strong> ready for Google Search Console</li>
+              <li><strong>project.json</strong> portable backup for unlimited free future edits</li>
+              <li><strong>README-HOW-TO-EDIT.html</strong> step-by-step Cloudflare Pages launch guide</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] text-slate-500">
+        <span id="saveIndicator" class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Draft saved in browser
+        </span>
+        <button onclick="resetToDefault()" class="text-slate-500 hover:text-rose-600 font-medium underline">Reset Demo</button>
+      </div>
+    </aside>
+
+    <!-- Right Live Preview Canvas -->
+    <main class="flex-1 bg-slate-200/75 flex flex-col items-center justify-center p-3 sm:p-6 overflow-hidden relative">
+      <!-- Browser Chrome Bar -->
+      <div id="previewWrapper" class="preview-frame w-full h-full bg-white rounded-xl shadow-xl border border-slate-300/80 flex flex-col overflow-hidden">
+        <div class="h-9 bg-slate-100 border-b border-slate-200 px-3 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-md px-3 py-0.5 text-[11px] text-slate-500 font-mono truncate max-w-xs sm:max-w-md" id="previewUrlBar">
+            https://yourbusiness.com.au
+          </div>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Live Preview</span>
+        </div>
+        <iframe id="livePreviewFrame" title="Live Website Preview" class="w-full flex-1 border-0 bg-white"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <!-- Export & 3-Step Launch Wizard Modal -->
+  <div id="exportModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h2 class="font-display font-bold text-lg text-slate-900">Export Production ZIP &amp; Launch Wizard</h2>
+          <p class="text-xs text-slate-500">Static HTML + CSS bundle &amp; portable project.json for unlimited free edits</p>
+        </div>
+        <button onclick="closeExportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Paywall / License Unlock Box -->
+        <div id="paywallGate" class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/60 space-y-3">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white mb-1">One-Time Lifetime License</span>
+              <h3 class="font-display font-bold text-base text-slate-900">Website Wizard Core Edition &mdash; $150 AUD One-Time</h3>
+              <p class="text-xs text-slate-600 mt-0.5">No monthly fees ever. Includes clean static ZIP export (<code class="font-mono">index.html</code> + <code class="font-mono">styles.css</code>), sitemap.xml, human-verified Formspree contact form, and unlimited lifetime edits via <code class="font-mono">project.json</code>.</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display font-extrabold text-2xl text-slate-900">$150</div>
+              <div class="text-[10px] text-slate-500">One-time</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button onclick="simulateStripeUnlock()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+              Unlock Production Export (Demo Checkout)
+            </button>
+            <span class="text-[11px] text-slate-500">Already purchased? Load your licensed <code class="bg-white px-1 py-0.5 rounded border border-slate-200">project.json</code> in the top bar.</span>
+          </div>
+        </div>
+
+        <!-- Unlocked Download Action -->
+        <div id="unlockedDownloadBox" class="hidden p-4 rounded-xl border border-emerald-200 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Lifetime License Active &mdash; Ready to Download
+            </div>
+            <p class="text-[11px] text-emerald-800 mt-0.5">Bundle contains <code class="font-mono">index.html</code>, <code class="font-mono">styles.css</code>, <code class="font-mono">sitemap.xml</code>, <code class="font-mono">robots.txt</code>, <code class="font-mono">project.json</code> &amp; edit guide.</p>
+          </div>
+          <button onclick="generateProductionZIP()" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shrink-0 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Website ZIP
+          </button>
+        </div>
+
+        <!-- 3-Step Self-Serve Launch Wizard -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">3-Step Zero-Cost Hosting Launch Guide</h3>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-2">1</div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">Connect Formspree</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Create a free form at <strong>formspree.io</strong> and paste your endpoint URL in the Contact tab so inquiries go straight to your email.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-2">2</div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">Register Domain</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Register your domain at wholesale (~$15&ndash;$25/yr) via <strong>Cloudflare Registrar</strong> with zero markup and free SSL.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50">
+              <div class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-2">3</div>
+              <h4 class="text-xs font-bold text-slate-900 mb-1">Drag &amp; Drop Live</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Unzip your folder and drag it into <strong>Cloudflare Pages</strong> (Direct Upload) for $0/month global edge hosting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function makeSvgDataUri(bg, accent, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg}"/>
+            <stop offset="100%" stop-color="${accent}"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="750" fill="url(#g)"/>
+        <circle cx="960" cy="190" r="240" fill="#ffffff" fill-opacity="0.08"/>
+        <circle cx="240" cy="610" r="280" fill="#ffffff" fill-opacity="0.06"/>
+        <rect x="60" y="60" width="1080" height="630" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Georgia, serif" font-size="36" font-weight="700" letter-spacing="1">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_STATE = {
+      licensed: false,
+      businessName: 'Atelier Bellarine',
+      tagline: 'Bespoke Botanical Day Spa & Coastal Retreat • Ocean Grove VIC',
+      phone: '(03) 5255 0194',
+      location: '74 The Terrace, Ocean Grove VIC',
+      primaryColor: '#1c1917',
+      accentColor: '#b45309',
+      bgColor: '#faf7f2',
+      surfaceAltColor: '#f2ece1',
+      cardBgColor: '#ffffff',
+      textColor: '#292524',
+      headingFont: 'Playfair Display',
+      bodyFont: 'DM Sans',
+      borderRadius: '14px',
+      cardStyle: 'editorial', // 'bordered' | 'elevated' | 'editorial'
+      sectionPadding: '88px',
+      bgPattern: 'linen', // 'none' | 'linen' | 'dots' | 'gradient'
+      buttonStyle: 'solid', // 'solid' | 'pill' | 'editorial'
+      customCss: '/* Add any custom CSS rules here */\n.brand { letter-spacing: 0.02em; }',
+      heroLayout: 'framed', // 'split' | 'banner' | 'framed' | 'reversed'
+      heroKicker: 'Coastal Sanctuary • Est. 2018',
+      heroHeadline: 'Restorative Rituals Crafted for Quiet Coastal Living.',
+      heroSubheadline: 'Step into warm sandstone treatment suites overlooking Bass Strait. Organic Australian botanicals, slow holistic massage, and private mineral soaking baths.',
+      heroCtaText: 'Reserve Your Treatment',
+      heroCtaLink: '#contact',
+      heroImage: makeSvgDataUri('#292524', '#92400e', 'Botanical Sanctuary Suite'),
+      showStory: true,
+      storyLayout: 'centered', // 'centered' | 'columns'
+      storyKicker: 'Our Philosophy',
+      storyTitle: 'Unrushed Care, Native Ingredients & Quiet Craftsmanship',
+      storyBody: 'Every appointment begins with a warm lemon-myrtle towel ritual and a tailored consultation. We never double-book rooms or rush transitions—giving you unhurried stillness from arrival to herbal tea.',
+      showTwoPick: true,
+      twoPickTitle: 'Signature Sanctuary Experiences',
+      twoPickLayout: 'alternating', // 'grid' | 'alternating'
+      twoPicks: [
+        {
+          title: '90-Minute Bass Strait Mineral & Clay Ritual',
+          desc: 'Full-body Australian white clay exfoliation followed by warm basalt stone massage and wild-harvested sea kelp hydration.',
+          image: makeSvgDataUri('#1c1917', '#b45309', 'Mineral & Clay Ritual')
+        },
+        {
+          title: 'Private Cedar Bathhouse & Facial',
+          desc: 'Forty-five minutes in our private magnesium cedar tub paired with a bespoke restorative organic facial.',
+          image: makeSvgDataUri('#44403c', '#78350f', 'Private Cedar Bathhouse')
+        }
+      ],
+      showThreePick: true,
+      threePickTitle: 'Treatment Menu & Packages',
+      threePickLayout: 'brochure-list', // 'cards' | 'brochure-list' | 'minimal-tiles'
+      threePicks: [
+        {
+          title: 'Deep Relaxation Aromatherapy Massage',
+          price: '$145 • 60 Min',
+          desc: 'Slow, rhythmic full-body massage using warm cold-pressed macadamia and native kunzea essential oils.',
+          image: makeSvgDataUri('#292524', '#78350f', 'Aromatherapy Massage')
+        },
+        {
+          title: 'Botanical Radiance Renewal Facial',
+          price: '$165 • 60 Min',
+          desc: 'Gentle enzyme resurfacing, lymphatic facial sculpting, and Kakadu plum vitamin infusion.',
+          image: makeSvgDataUri('#1c1917', '#a16207', 'Botanical Facial')
+        },
+        {
+          title: 'Half-Day Coastal Retreat Package',
+          price: '$295 • 2.5 Hrs',
+          desc: 'Includes private mineral bath soak, 60-minute signature massage, express facial, and organic lunch platter.',
+          image: makeSvgDataUri('#292524', '#854d0e', 'Half-Day Retreat')
+        }
+      ],
+      showQuote: true,
+      quoteText: '“From the scent of warm eucalyptus at the door to the most thoughtful massage I have ever experienced—Atelier Bellarine feels like a true escape.”',
+      quoteAuthor: '— Claire M., Geelong West',
+      showContact: true,
+      contactLayout: 'split', // 'split' | 'centered'
+      formspreeEndpoint: 'https://formspree.io/f/your-form-id',
+      enableHumanVerify: true,
+      humanVerifyMode: 'math',
+      contactTitle: 'Request an Appointment or Gift Voucher',
+      contactSubtitle: 'Share your preferred day, treatment, or voucher request and our concierge will confirm promptly.',
+      contactBtnText: 'Send Verified Inquiry',
+      publicEmail: 'concierge@atelierbellarine.com.au',
+      businessHours: 'Tue – Sun: 9:00 AM – 6:00 PM (Closed Mondays)',
+      customDomain: 'https://atelierbellarine.com.au',
+      metaTitle: 'Atelier Bellarine | Botanical Day Spa & Bathhouse Ocean Grove',
+      metaDescription: 'Boutique coastal day spa in Ocean Grove offering organic facials, remedial massage, and private magnesium cedar baths.'
+    };
+
+    const PRESETS = {
+      editorial: {
+        businessName: 'Atelier Bellarine',
+        tagline: 'Bespoke Botanical Day Spa & Coastal Retreat • Ocean Grove VIC',
+        primaryColor: '#1c1917',
+        accentColor: '#b45309',
+        bgColor: '#faf7f2',
+        surfaceAltColor: '#f2ece1',
+        cardBgColor: '#ffffff',
+        textColor: '#292524',
+        headingFont: 'Playfair Display',
+        bodyFont: 'DM Sans',
+        borderRadius: '14px',
+        cardStyle: 'editorial',
+        bgPattern: 'linen',
+        buttonStyle: 'solid',
+        heroLayout: 'framed',
+        heroImage: makeSvgDataUri('#292524', '#92400e', 'Botanical Sanctuary Suite')
+      },
+      coastal: {
+        businessName: 'Saltwater & Sage Wellness',
+        tagline: 'Holistic Physiotherapy, Reformer Pilates & Coastal Recovery',
+        primaryColor: '#134e4a',
+        accentColor: '#0d9488',
+        bgColor: '#f3f7f6',
+        surfaceAltColor: '#e4eeec',
+        cardBgColor: '#ffffff',
+        textColor: '#1e293b',
+        headingFont: 'Cormorant Garamond',
+        bodyFont: 'Plus Jakarta Sans',
+        borderRadius: '14px',
+        cardStyle: 'elevated',
+        bgPattern: 'gradient',
+        buttonStyle: 'pill',
+        heroLayout: 'split',
+        heroImage: makeSvgDataUri('#134e4a', '#0d9488', 'Coastal Wellness Studio')
+      },
+      obsidian: {
+        businessName: 'Vanguard Architectural Joinery',
+        tagline: 'Custom Timber Cabinetry & Architectural Interiors • Melbourne & Geelong',
+        primaryColor: '#f8fafc',
+        accentColor: '#d97706',
+        bgColor: '#0f172a',
+        surfaceAltColor: '#1e293b',
+        cardBgColor: '#162033',
+        textColor: '#e2e8f0',
+        headingFont: 'Playfair Display',
+        bodyFont: 'Inter',
+        borderRadius: '6px',
+        cardStyle: 'bordered',
+        bgPattern: 'dots',
+        buttonStyle: 'editorial',
+        heroLayout: 'reversed',
+        heroImage: makeSvgDataUri('#090d16', '#92400e', 'Architectural Joinery')
+      },
+      tradie: {
+        businessName: 'Bayside Electrical & Solar',
+        tagline: 'Licensed Geelong Electricians • Upfront Fixed Pricing',
+        primaryColor: '#0f172a',
+        accentColor: '#d97706',
+        bgColor: '#f4f6f9',
+        surfaceAltColor: '#e6ebf2',
+        cardBgColor: '#ffffff',
+        textColor: '#1e293b',
+        headingFont: 'Plus Jakarta Sans',
+        bodyFont: 'Inter',
+        borderRadius: '14px',
+        cardStyle: 'elevated',
+        bgPattern: 'none',
+        buttonStyle: 'solid',
+        heroLayout: 'split',
+        heroImage: makeSvgDataUri('#0f172a', '#334155', 'Master Electrical Work')
+      }
+    };
+
+    const STORAGE_KEY = 'website_wizard_core_150_v2';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const ind = document.getElementById('saveIndicator');
+        if (ind) {
+          ind.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+      } catch (e) {
+        console.warn('LocalStorage quota warning:', e);
+      }
+    }
+
+    function updateState(key, value) {
+      state[key] = value;
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    function applyPreset(presetKey) {
+      const p = PRESETS[presetKey];
+      if (!p) return;
+      Object.assign(state, p);
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    function switchTab(tabName) {
+      ['brand', 'hero', 'sections', 'contact', 'seo'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        if (t === tabName) {
+          btn.classList.add('active');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('active');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function setViewport(mode) {
+      const wrapper = document.getElementById('previewWrapper');
+      const btnD = document.getElementById('vpDesktop');
+      const btnM = document.getElementById('vpMobile');
+      if (mode === 'mobile') {
+        wrapper.style.width = '390px';
+        wrapper.style.maxWidth = '100%';
+        btnM.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnM.classList.remove('text-slate-600');
+        btnD.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnD.classList.add('text-slate-600');
+      } else {
+        wrapper.style.width = '100%';
+        btnD.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnD.classList.remove('text-slate-600');
+        btnM.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnM.classList.add('text-slate-600');
+      }
+    }
+
+    function compressImageFile(file, maxWidth, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageUpload(event, stateKey, maxWidth) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file, maxWidth);
+      updateState(stateKey, compressed);
+    }
+
+    async function handleArrayImageUpload(event, arrayKey, index, maxWidth) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const compressed = await compressImageFile(file, maxWidth);
+      state[arrayKey][index].image = compressed;
+      saveState();
+      renderPreview();
+    }
+
+    function testFormspreeEndpoint() {
+      const msg = document.getElementById('endpointVerifyMsg');
+      const val = (state.formspreeEndpoint || '').trim();
+      msg.classList.remove('hidden', 'text-emerald-600', 'text-amber-600', 'text-rose-600');
+      if (/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9_-]{4,}$/.test(val) && !val.endsWith('your-form-id')) {
+        msg.textContent = 'Valid Formspree endpoint format detected. Submissions will route live.';
+        msg.classList.add('text-emerald-600');
+      } else if (val.endsWith('your-form-id')) {
+        msg.textContent = 'Placeholder ID active. Replace "your-form-id" with your free Formspree ID before going live.';
+        msg.classList.add('text-amber-600');
+      } else {
+        msg.textContent = 'Expected format: https://formspree.io/f/xxxxxxxx';
+        msg.classList.add('text-rose-600');
+      }
+    }
+
+    function renderThreePickEditors() {
+      const container = document.getElementById('threePickEditorList');
+      container.innerHTML = state.threePicks.map((item, idx) => `
+        <div class="p-2.5 bg-white rounded-lg border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">Offering #${idx + 1}</span>
+            <label class="cursor-pointer text-[11px] font-medium text-slate-600 hover:text-indigo-600 underline">
+              Change Photo
+              <input type="file" accept="image/*" class="hidden" onchange="handleArrayImageUpload(event, 'threePicks', ${idx}, 800)" />
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <input type="text" data-array="threePicks" data-index="${idx}" data-field="title" value="${escapeHtml(item.title)}" placeholder="Service title" class="col-span-2 px-2.5 py-1.5 text-xs rounded border border-slate-200" />
+            <input type="text" data-array="threePicks" data-index="${idx}" data-field="price" value="${escapeHtml(item.price || '')}" placeholder="Price / Tag" class="px-2 py-1.5 text-xs rounded border border-slate-200" />
+          </div>
+          <textarea rows="2" data-array="threePicks" data-index="${idx}" data-field="desc" class="w-full px-2.5 py-1.5 text-xs rounded border border-slate-200">${escapeHtml(item.desc)}</textarea>
+        </div>
+      `).join('');
+      bindDynamicArrayInputs();
+    }
+
+    function bindDynamicArrayInputs() {
+      document.querySelectorAll('[data-array]').forEach(el => {
+        el.oninput = e => {
+          const arr = e.target.getAttribute('data-array');
+          const idx = parseInt(e.target.getAttribute('data-index'), 10);
+          const field = e.target.getAttribute('data-field');
+          state[arr][idx][field] = e.target.value;
+          saveState();
+          renderPreview();
+        };
+      });
+    }
+
+    function syncControlsFromState() {
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const key = el.getAttribute('data-bind');
+        if (el.type === 'checkbox') {
+          el.checked = !!state[key];
+        } else {
+          el.value = state[key] ?? '';
+        }
+      });
+
+      document.querySelectorAll('[data-array="twoPicks"]').forEach(el => {
+        const idx = parseInt(el.getAttribute('data-index'), 10);
+        const field = el.getAttribute('data-field');
+        el.value = state.twoPicks[idx][field] ?? '';
+      });
+
+      renderThreePickEditors();
+
+      // Hero layout button states
+      ['split', 'banner', 'framed', 'reversed'].forEach(mode => {
+        const btn = document.getElementById('hl-' + mode);
+        if (!btn) return;
+        btn.className = (state.heroLayout === mode)
+          ? 'p-2.5 rounded-xl border border-indigo-500 bg-indigo-50/60 text-left transition'
+          : 'p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 text-left transition';
+      });
+
+      const thumb = document.getElementById('heroThumbPreview');
+      if (thumb) thumb.src = state.heroImage;
+
+      const licBadge = document.getElementById('licenseStatusBadge');
+      if (state.licensed) {
+        licBadge.textContent = 'Lifetime Licensed';
+        licBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        document.getElementById('paywallGate').classList.add('hidden');
+        document.getElementById('unlockedDownloadBox').classList.remove('hidden');
+      } else {
+        licBadge.textContent = 'Free Preview Mode';
+        licBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+        document.getElementById('paywallGate').classList.remove('hidden');
+        document.getElementById('unlockedDownloadBox').classList.add('hidden');
+      }
+
+      document.getElementById('previewUrlBar').textContent = state.customDomain || 'https://yourbusiness.com.au';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function isDarkHex(hex) {
+      const c = (hex || '#ffffff').replace('#', '');
+      if (c.length !== 6) return false;
+      const r = parseInt(c.substr(0, 2), 16);
+      const g = parseInt(c.substr(2, 2), 16);
+      const b = parseInt(c.substr(4, 2), 16);
+      return (r * 299 + g * 587 + b * 114) / 1000 < 128;
+    }
+
+    // Separate CSS generator so both live preview and exported styles.css share identical rules
+    function buildGeneratedCSS(s) {
+      const darkBg = isDarkHex(s.bgColor);
+      const darkCard = isDarkHex(s.cardBgColor);
+      const borderCol = darkBg ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.10)';
+      const headerBg = darkBg ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.88)';
+      const btnRadius = s.buttonStyle === 'pill' ? '9999px' : (s.buttonStyle === 'editorial' ? '2px' : 'var(--radius)');
+
+      let patternRule = '';
+      if (s.bgPattern === 'linen') {
+        patternRule = `background-image: radial-gradient(${darkBg ? 'rgba(255,255,255,0.04)' : 'rgba(28,25,23,0.045)'} 1px, transparent 0), radial-gradient(${darkBg ? 'rgba(255,255,255,0.03)' : 'rgba(180,83,9,0.035)'} 1px, transparent 0); background-size: 24px 24px; background-position: 0 0, 12px 12px;`;
+      } else if (s.bgPattern === 'dots') {
+        patternRule = `background-image: radial-gradient(${darkBg ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'} 1px, transparent 1px); background-size: 20px 20px;`;
+      } else if (s.bgPattern === 'gradient') {
+        patternRule = `background-image: linear-gradient(180deg, var(--bg) 0%, var(--surface-alt) 50%, var(--bg) 100%);`;
+      }
+
+      let cardShadowRule = 'box-shadow: none;';
+      if (s.cardStyle === 'elevated') {
+        cardShadowRule = 'box-shadow: 0 14px 34px -12px rgba(15,23,42,0.12);';
+      } else if (s.cardStyle === 'editorial') {
+        cardShadowRule = `box-shadow: 0 6px 20px -8px rgba(15,23,42,0.08); border-bottom: 3px solid var(--accent);`;
+      }
+
+      return `:root {
+  --primary: ${s.primaryColor};
+  --accent: ${s.accentColor};
+  --bg: ${s.bgColor};
+  --surface-alt: ${s.surfaceAltColor};
+  --card-bg: ${s.cardBgColor};
+  --text-main: ${s.textColor};
+  --border-subtle: ${borderCol};
+  --radius: ${s.borderRadius};
+  --btn-radius: ${btnRadius};
+  --section-pad: ${s.sectionPadding};
+  --font-heading: '${s.headingFont}', Georgia, serif;
+  --font-body: '${s.bodyFont}', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  ${patternRule}
+  color: var(--text-main);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .brand {
+  font-family: var(--font-heading);
+  color: var(--primary);
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.container-narrow { max-width: 780px; }
+
+/* Top Boutique Ribbon & Sticky Header */
+.top-ribbon {
+  background: var(--primary);
+  color: var(--bg);
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  font-weight: 600;
+}
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: ${headerBg};
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.header-inner {
+  height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { font-weight: 700; font-size: 1.32rem; letter-spacing: -0.01em; }
+.nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.9rem; font-weight: 500; opacity: 0.88; }
+.nav-links a:hover { color: var(--accent); opacity: 1; }
+
+/* Buttons & Badges */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 26px; border-radius: var(--btn-radius);
+  font-weight: 600; font-size: 0.92rem; cursor: pointer;
+  letter-spacing: 0.01em;
+  border: 1.5px solid transparent; transition: all 0.2s ease;
+}
+.btn-sm { padding: 9px 18px; font-size: 0.84rem; }
+.btn-full { width: 100%; }
+.btn-accent {
+  background: ${s.buttonStyle === 'editorial' ? 'transparent' : 'var(--accent)'};
+  color: ${s.buttonStyle === 'editorial' ? 'var(--accent)' : '#ffffff'};
+  border-color: var(--accent);
+}
+.btn-accent:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.btn-outline { border-color: var(--border-subtle); color: var(--primary); background: var(--card-bg); }
+.btn-outline:hover { border-color: var(--primary); }
+.btn-outline-light { border-color: rgba(255,255,255,0.5); color: #ffffff; background: rgba(255,255,255,0.08); }
+.btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+
+.kicker {
+  display: inline-block; font-size: 0.76rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent); margin-bottom: 12px;
+}
+
+/* 4 Hero Layout Architectures */
+.hero-banner {
+  background-size: cover; background-position: center; color: #ffffff;
+  padding: 112px 0; text-align: center;
+}
+.hero-banner-inner { max-width: 780px; }
+.hero-banner h1 { color: #ffffff; font-size: clamp(2.1rem, 4.2vw, 3.35rem); line-height: 1.14; font-weight: 700; margin-bottom: 18px; }
+.hero-banner p { font-size: 1.12rem; color: rgba(255,255,255,0.88); margin-bottom: 30px; }
+.hero-banner .hero-actions { justify-content: center; }
+
+.hero-split { padding: var(--section-pad) 0; }
+.hero-copy h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.14; font-weight: 700; margin-bottom: 18px; }
+.hero-copy p { font-size: 1.06rem; opacity: 0.86; margin-bottom: 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-media img {
+  border-radius: var(--radius);
+  box-shadow: 0 22px 44px -16px rgba(15,23,42,0.22);
+  border: 1px solid var(--border-subtle);
+  width: 100%; aspect-ratio: 16/11; object-fit: cover;
+}
+
+.hero-framed { padding: var(--section-pad) 0; text-align: center; }
+.hero-framed-head { max-width: 760px; margin: 0 auto 38px; }
+.hero-framed-head h1 { font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.14; font-weight: 700; margin-bottom: 16px; }
+.hero-framed-head p { font-size: 1.08rem; opacity: 0.86; margin-bottom: 26px; }
+.hero-framed-head .hero-actions { justify-content: center; }
+.hero-framed-media {
+  padding: 12px; background: var(--card-bg); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius); box-shadow: 0 20px 45px -18px rgba(15,23,42,0.16);
+}
+.hero-framed-media img { width: 100%; max-height: 490px; object-fit: cover; border-radius: calc(var(--radius) * 0.7); }
+
+/* Editorial Story Band */
+.story-band {
+  padding: calc(var(--section-pad) * 0.85) 0;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.story-centered { text-align: center; max-width: 740px; margin: 0 auto; }
+.story-centered h2, .story-cols h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.2; margin-bottom: 16px; }
+.story-centered p, .story-cols p { font-size: 1.05rem; opacity: 0.88; }
+.story-cols { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
+.divider-ornament { width: 56px; height: 2px; background: var(--accent); margin: 22px auto 0; }
+
+/* Sections & Grids */
+.section { padding: var(--section-pad) 0; }
+.section-alt { background: var(--surface-alt); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+.section-head { text-align: center; max-width: 660px; margin: 0 auto 48px; }
+.section-head h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.2; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.items-center { align-items: center; }
+
+.card {
+  background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+  overflow: hidden; ${cardShadowRule}
+}
+.card-img { width: 100%; height: 240px; object-fit: cover; }
+.card-img-sm { height: 195px; }
+.card-body { padding: 26px; }
+.card-body h3 { font-size: 1.22rem; font-weight: 700; margin-bottom: 8px; }
+.card-body p { font-size: 0.95rem; opacity: 0.85; }
+.price-pill {
+  display: inline-block; font-size: 0.78rem; font-weight: 700;
+  color: var(--accent); margin-bottom: 6px; letter-spacing: 0.03em;
+}
+
+/* Alternating Brochure Rows (2-Pick Option) */
+.alt-rows { display: flex; flex-direction: column; gap: 44px; }
+.alt-row {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center;
+  background: var(--card-bg); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius); overflow: hidden; ${cardShadowRule}
+}
+.alt-row.reverse .alt-row-media { order: 2; }
+.alt-row-media img { width: 100%; height: 310px; object-fit: cover; }
+.alt-row-body { padding: 34px; }
+.alt-row-body h3 { font-size: 1.45rem; margin-bottom: 12px; line-height: 1.25; }
+.alt-row-body p { font-size: 0.98rem; opacity: 0.86; }
+
+/* Editorial Brochure Menu List (3-Pick Option) */
+.brochure-list {
+  background: var(--card-bg); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius); padding: 12px 32px; ${cardShadowRule}
+}
+.brochure-item {
+  padding: 24px 0; border-bottom: 1px solid var(--border-subtle);
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+}
+.brochure-item:last-child { border-bottom: none; }
+.brochure-item h3 { font-size: 1.18rem; margin-bottom: 4px; }
+.brochure-item p { font-size: 0.94rem; opacity: 0.84; max-width: 620px; }
+.brochure-price {
+  font-weight: 700; color: var(--accent); font-size: 0.92rem; white-space: nowrap;
+  padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-subtle);
+}
+
+/* Pull Quote Band */
+.quote-band {
+  padding: calc(var(--section-pad) * 0.85) 0;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+}
+.quote-band blockquote {
+  font-family: var(--font-heading); font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-style: italic; color: var(--primary); max-width: 780px; margin: 0 auto 14px; line-height: 1.45;
+}
+.quote-band cite { font-style: normal; font-size: 0.88rem; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; }
+
+/* Contact & Human Verification */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: start; }
+.contact-centered { max-width: 640px; margin: 0 auto; }
+.contact-info h2 { font-size: 2.1rem; font-weight: 700; margin-bottom: 12px; line-height: 1.18; }
+.contact-info p { opacity: 0.86; margin-bottom: 24px; }
+.info-list { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem; }
+.info-list a { color: var(--accent); font-weight: 600; }
+
+.contact-form {
+  background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+  padding: 32px; ${cardShadowRule}
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; opacity: 0.92; }
+.form-group input, .form-group textarea {
+  width: 100%; padding: 11px 14px; border: 1px solid var(--border-subtle);
+  border-radius: calc(var(--radius) * 0.65); font-family: inherit; font-size: 0.95rem;
+  background: var(--bg); color: var(--text-main);
+  transition: border-color 0.15s;
+}
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+
+.verify-box {
+  background: var(--surface-alt); border: 1px solid var(--border-subtle); border-radius: calc(var(--radius) * 0.75);
+  padding: 14px; margin-bottom: 18px;
+}
+.verify-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.verify-refresh { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; cursor: pointer; }
+.verify-box label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; }
+.verify-box input[type="number"] {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 0.95rem;
+  background: var(--card-bg); color: var(--text-main);
+}
+.verify-hint { display: block; margin-top: 6px; font-size: 0.78rem; opacity: 0.75; }
+.checkbox-row { display: flex !important; align-items: center; gap: 10px; margin-bottom: 0 !important; cursor: pointer; }
+.checkbox-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+
+.form-feedback { margin-top: 14px; font-size: 0.9rem; font-weight: 600; border-radius: 8px; display: none; padding: 11px 14px; }
+.form-feedback.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.form-feedback.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* Footer */
+.site-footer {
+  background: ${darkBg ? '#070b14' : 'var(--primary)'};
+  color: ${darkBg ? '#cbd5e1' : 'var(--bg)'};
+  padding: 40px 0; font-size: 0.88rem;
+  border-top: 1px solid var(--border-subtle);
+}
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+@media (max-width: 820px) {
+  .grid-2, .grid-3, .contact-grid, .form-row, .story-cols, .alt-row { grid-template-columns: 1fr; }
+  .alt-row.reverse .alt-row-media { order: 0; }
+  .nav-links { display: none; }
+  .brochure-item { flex-direction: column; gap: 8px; }
+}
+
+/* User Custom CSS Overrides */
+${s.customCss || ''}`;
+    }
+
+    // Generates standalone production HTML (uses inline <style> in preview, or linked styles.css when exported)
+    function buildGeneratedSiteHTML(s, externalCss = false) {
+      const telHref = 'tel:' + (s.phone || '').replace(/[^+\d]/g, '');
+      const ctaHref = s.heroCtaLink === 'tel' ? telHref : s.heroCtaLink;
+
+      let heroMarkup = '';
+      if (s.heroLayout === 'banner') {
+        heroMarkup = `
+          <section class="hero-banner" style="background-image: linear-gradient(rgba(15,23,42,0.66), rgba(15,23,42,0.74)), url('${s.heroImage}');">
+            <div class="container hero-banner-inner">
+              <span class="kicker" style="color:#fbbf24;">${escapeHtml(s.heroKicker)}</span>
+              <h1>${escapeHtml(s.heroHeadline)}</h1>
+              <p>${escapeHtml(s.heroSubheadline)}</p>
+              <div class="hero-actions">
+                <a href="${escapeHtml(ctaHref)}" class="btn btn-accent">${escapeHtml(s.heroCtaText)}</a>
+                <a href="${escapeHtml(telHref)}" class="btn btn-outline-light">Call ${escapeHtml(s.phone)}</a>
+              </div>
+            </div>
+          </section>`;
+      } else if (s.heroLayout === 'framed') {
+        heroMarkup = `
+          <section class="hero-framed">
+            <div class="container">
+              <div class="hero-framed-head">
+                <span class="kicker">${escapeHtml(s.heroKicker)}</span>
+                <h1>${escapeHtml(s.heroHeadline)}</h1>
+                <p>${escapeHtml(s.heroSubheadline)}</p>
+                <div class="hero-actions">
+                  <a href="${escapeHtml(ctaHref)}" class="btn btn-accent">${escapeHtml(s.heroCtaText)}</a>
+                  <a href="${escapeHtml(telHref)}" class="btn btn-outline">Call ${escapeHtml(s.phone)}</a>
+                </div>
+              </div>
+              <div class="hero-framed-media">
+                <img src="${s.heroImage}" alt="${escapeHtml(s.businessName)}" />
+              </div>
+            </div>
+          </section>`;
+      } else if (s.heroLayout === 'reversed') {
+        heroMarkup = `
+          <section class="hero-split">
+            <div class="container grid-2 items-center">
+              <div class="hero-media">
+                <img src="${s.heroImage}" alt="${escapeHtml(s.businessName)}" />
+              </div>
+              <div class="hero-copy">
+                <span class="kicker">${escapeHtml(s.heroKicker)}</span>
+                <h1>${escapeHtml(s.heroHeadline)}</h1>
+                <p>${escapeHtml(s.heroSubheadline)}</p>
+                <div class="hero-actions">
+                  <a href="${escapeHtml(ctaHref)}" class="btn btn-accent">${escapeHtml(s.heroCtaText)}</a>
+                  <a href="${escapeHtml(telHref)}" class="btn btn-outline">Call ${escapeHtml(s.phone)}</a>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      } else {
+        heroMarkup = `
+          <section class="hero-split">
+            <div class="container grid-2 items-center">
+              <div class="hero-copy">
+                <span class="kicker">${escapeHtml(s.heroKicker)}</span>
+                <h1>${escapeHtml(s.heroHeadline)}</h1>
+                <p>${escapeHtml(s.heroSubheadline)}</p>
+                <div class="hero-actions">
+                  <a href="${escapeHtml(ctaHref)}" class="btn btn-accent">${escapeHtml(s.heroCtaText)}</a>
+                  <a href="${escapeHtml(telHref)}" class="btn btn-outline">Call ${escapeHtml(s.phone)}</a>
+                </div>
+              </div>
+              <div class="hero-media">
+                <img src="${s.heroImage}" alt="${escapeHtml(s.businessName)}" />
+              </div>
+            </div>
+          </section>`;
+      }
+
+      const storyMarkup = s.showStory ? `
+        <section class="story-band" id="story">
+          <div class="container">
+            ${s.storyLayout === 'columns' ? `
+              <div class="story-cols">
+                <div>
+                  <span class="kicker">${escapeHtml(s.storyKicker)}</span>
+                  <h2>${escapeHtml(s.storyTitle)}</h2>
+                </div>
+                <div>
+                  <p>${escapeHtml(s.storyBody)}</p>
+                </div>
+              </div>
+            ` : `
+              <div class="story-centered">
+                <span class="kicker">${escapeHtml(s.storyKicker)}</span>
+                <h2>${escapeHtml(s.storyTitle)}</h2>
+                <p>${escapeHtml(s.storyBody)}</p>
+                <div class="divider-ornament"></div>
+              </div>
+            `}
+          </div>
+        </section>` : '';
+
+      const twoPickMarkup = s.showTwoPick ? `
+        <section class="section" id="highlights">
+          <div class="container">
+            <div class="section-head">
+              <span class="kicker">Featured Highlights</span>
+              <h2>${escapeHtml(s.twoPickTitle)}</h2>
+            </div>
+            ${s.twoPickLayout === 'alternating' ? `
+              <div class="alt-rows">
+                ${s.twoPicks.map((p, i) => `
+                  <article class="alt-row ${i % 2 === 1 ? 'reverse' : ''}">
+                    <div class="alt-row-media">
+                      <img src="${p.image}" alt="${escapeHtml(p.title)}" />
+                    </div>
+                    <div class="alt-row-body">
+                      <span class="kicker">0${i + 1}</span>
+                      <h3>${escapeHtml(p.title)}</h3>
+                      <p>${escapeHtml(p.desc)}</p>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="grid-2">
+                ${s.twoPicks.map(p => `
+                  <article class="card">
+                    <img src="${p.image}" alt="${escapeHtml(p.title)}" class="card-img" />
+                    <div class="card-body">
+                      <h3>${escapeHtml(p.title)}</h3>
+                      <p>${escapeHtml(p.desc)}</p>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </section>` : '';
+
+      let threePickInner = '';
+      if (s.threePickLayout === 'brochure-list') {
+        threePickInner = `
+          <div class="container-narrow" style="margin:0 auto;">
+            <div class="brochure-list">
+              ${s.threePicks.map(p => `
+                <div class="brochure-item">
+                  <div>
+                    <h3>${escapeHtml(p.title)}</h3>
+                    <p>${escapeHtml(p.desc)}</p>
+                  </div>
+                  ${p.price ? `<span class="brochure-price">${escapeHtml(p.price)}</span>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (s.threePickLayout === 'minimal-tiles') {
+        threePickInner = `
+          <div class="grid-3">
+            ${s.threePicks.map((p, idx) => `
+              <article class="card">
+                <div class="card-body">
+                  <span class="price-pill">${escapeHtml(p.price || '0' + (idx + 1))}</span>
+                  <h3>${escapeHtml(p.title)}</h3>
+                  <p>${escapeHtml(p.desc)}</p>
+                </div>
+              </article>
+            `).join('')}
+          </div>`;
+      } else {
+        threePickInner = `
+          <div class="grid-3">
+            ${s.threePicks.map(p => `
+              <article class="card">
+                <img src="${p.image}" alt="${escapeHtml(p.title)}" class="card-img card-img-sm" />
+                <div class="card-body">
+                  ${p.price ? `<span class="price-pill">${escapeHtml(p.price)}</span>` : ''}
+                  <h3>${escapeHtml(p.title)}</h3>
+                  <p>${escapeHtml(p.desc)}</p>
+                </div>
+              </article>
+            `).join('')}
+          </div>`;
+      }
+
+      const threePickMarkup = s.showThreePick ? `
+        <section class="section section-alt" id="services">
+          <div class="container">
+            <div class="section-head">
+              <span class="kicker">Offerings</span>
+              <h2>${escapeHtml(s.threePickTitle)}</h2>
+            </div>
+            ${threePickInner}
+          </div>
+        </section>` : '';
+
+      const quoteMarkup = s.showQuote ? `
+        <section class="quote-band">
+          <div class="container">
+            <blockquote>${escapeHtml(s.quoteText)}</blockquote>
+            <cite>${escapeHtml(s.quoteAuthor)}</cite>
+          </div>
+        </section>` : '';
+
+      const humanVerifyHtml = s.enableHumanVerify
+        ? (s.humanVerifyMode === 'math'
+            ? `<div class="verify-box" id="humanVerifyBox">
+                <div class="verify-header">
+                  <span>&#128737; Human Verification</span>
+                  <button type="button" id="refreshChallengeBtn" class="verify-refresh" title="New question">&#8635; New</button>
+                </div>
+                <label for="humanMathAnswer" id="humanMathLabel">Security Check: What is 4 + 3?</label>
+                <input type="number" id="humanMathAnswer" required placeholder="Enter the number answer" autocomplete="off" />
+                <small id="humanVerifyStatus" class="verify-hint">Please solve the quick math question above to enable submission.</small>
+              </div>`
+            : `<div class="verify-box" id="humanVerifyBox">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="humanCheckConfirm" required />
+                  <span>I am a human submitting a genuine inquiry (Anti-spam check)</span>
+                </label>
+              </div>`)
+        : '';
+
+      const formElementHtml = `
+        <form id="wizardContactForm" action="${escapeHtml(s.formspreeEndpoint)}" method="POST" class="contact-form" novalidate>
+          <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_subject" value="New Website Inquiry — ${escapeHtml(s.businessName)}" />
+
+          <div class="form-group">
+            <label for="cName">Your Name *</label>
+            <input type="text" id="cName" name="name" required placeholder="Jane Citizen" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cEmail">Email Address *</label>
+              <input type="email" id="cEmail" name="email" required placeholder="jane@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="cPhone">Phone Number</label>
+              <input type="tel" id="cPhone" name="phone" placeholder="0400 000 000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cMessage">How can we help? *</label>
+            <textarea id="cMessage" name="message" rows="4" required placeholder="Tell us about your inquiry, preferred dates, or questions..."></textarea>
+          </div>
+
+          ${humanVerifyHtml}
+
+          <button type="submit" id="contactSubmitBtn" class="btn btn-accent btn-full">${escapeHtml(s.contactBtnText)}</button>
+          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>`;
+
+      const contactMarkup = s.showContact ? `
+        <section class="section" id="contact">
+          <div class="container">
+            ${s.contactLayout === 'centered' ? `
+              <div class="contact-centered">
+                <div class="section-head" style="margin-bottom:28px;">
+                  <span class="kicker">Direct Inquiry</span>
+                  <h2>${escapeHtml(s.contactTitle)}</h2>
+                  <p style="margin-top:10px;opacity:0.85;">${escapeHtml(s.contactSubtitle)}</p>
+                </div>
+                ${formElementHtml}
+              </div>
+            ` : `
+              <div class="contact-grid">
+                <div class="contact-info">
+                  <span class="kicker">Direct Contact</span>
+                  <h2>${escapeHtml(s.contactTitle)}</h2>
+                  <p>${escapeHtml(s.contactSubtitle)}</p>
+                  <ul class="info-list">
+                    <li><strong>Phone:</strong> <a href="${escapeHtml(telHref)}">${escapeHtml(s.phone)}</a></li>
+                    <li><strong>Email:</strong> <a href="mailto:${escapeHtml(s.publicEmail)}">${escapeHtml(s.publicEmail)}</a></li>
+                    <li><strong>Location:</strong> ${escapeHtml(s.location)}</li>
+                    ${s.businessHours ? `<li><strong>Hours:</strong> ${escapeHtml(s.businessHours)}</li>` : ''}
+                  </ul>
+                </div>
+                ${formElementHtml}
+              </div>
+            `}
+          </div>
+        </section>` : '';
+
+      const styleBlock = externalCss
+        ? `<link rel="stylesheet" href="styles.css" />`
+        : `<style>${buildGeneratedCSS(s)}</style>`;
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(s.metaTitle || s.businessName)}</title>
+  <meta name="description" content="${escapeHtml(s.metaDescription)}" />
+  <link rel="canonical" href="${escapeHtml(s.customDomain)}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  ${styleBlock}
+</head>
+<body>
+  ${s.tagline ? `<div class="top-ribbon">${escapeHtml(s.tagline)}</div>` : ''}
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">${escapeHtml(s.businessName)}</a>
+      <nav class="nav-links">
+        ${s.showStory ? '<a href="#story">About</a>' : ''}
+        ${s.showTwoPick ? '<a href="#highlights">Highlights</a>' : ''}
+        ${s.showThreePick ? '<a href="#services">Services</a>' : ''}
+        ${s.showContact ? '<a href="#contact">Contact</a>' : ''}
+      </nav>
+      <a href="${escapeHtml(telHref)}" class="btn btn-accent btn-sm">Call ${escapeHtml(s.phone)}</a>
+    </div>
+  </header>
+
+  <main id="top">
+    ${heroMarkup}
+    ${storyMarkup}
+    ${twoPickMarkup}
+    ${threePickMarkup}
+    ${quoteMarkup}
+    ${contactMarkup}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>${escapeHtml(s.businessName)}</strong> &mdash; ${escapeHtml(s.location)}</div>
+      <div>&copy; ${new Date().getFullYear()} ${escapeHtml(s.businessName)}. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Smooth in-page anchor navigation inside srcdoc iframe so clicking #services or #contact never reloads parent builder
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(ev) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          ev.preventDefault();
+          if (targetId === '#top') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      const form = document.getElementById('wizardContactForm');
+      if (!form) return;
+
+      const enableVerify = ${JSON.stringify(!!s.enableHumanVerify)};
+      const verifyMode = ${JSON.stringify(s.humanVerifyMode)};
+      let expectedSum = 7;
+
+      function generateMathChallenge() {
+        const a = Math.floor(Math.random() * 8) + 2;
+        const b = Math.floor(Math.random() * 8) + 1;
+        expectedSum = a + b;
+        const lbl = document.getElementById('humanMathLabel');
+        const inp = document.getElementById('humanMathAnswer');
+        if (lbl) lbl.textContent = 'Security Check: What is ' + a + ' + ' + b + '?';
+        if (inp) inp.value = '';
+      }
+
+      if (enableVerify && verifyMode === 'math') {
+        generateMathChallenge();
+        const refreshBtn = document.getElementById('refreshChallengeBtn');
+        if (refreshBtn) refreshBtn.addEventListener('click', generateMathChallenge);
+      }
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const feedback = document.getElementById('formFeedback');
+        const submitBtn = document.getElementById('contactSubmitBtn');
+        feedback.className = 'form-feedback';
+        feedback.textContent = '';
+
+        const honeypot = form.querySelector('input[name="_gotcha"]');
+        if (honeypot && honeypot.value.trim() !== '') {
+          return;
+        }
+
+        const nameVal = form.querySelector('[name="name"]').value.trim();
+        const emailVal = form.querySelector('[name="email"]').value.trim();
+        const msgVal = form.querySelector('[name="message"]').value.trim();
+        if (!nameVal || !emailVal || !msgVal) {
+          feedback.className = 'form-feedback err';
+          feedback.textContent = 'Please complete your name, email address, and message.';
+          return;
+        }
+
+        if (enableVerify) {
+          if (verifyMode === 'math') {
+            const ans = parseInt(document.getElementById('humanMathAnswer').value, 10);
+            if (ans !== expectedSum) {
+              feedback.className = 'form-feedback err';
+              feedback.textContent = 'Human verification failed. Please enter the correct answer to the math question.';
+              generateMathChallenge();
+              return;
+            }
+          } else {
+            const chk = document.getElementById('humanCheckConfirm');
+            if (!chk || !chk.checked) {
+              feedback.className = 'form-feedback err';
+              feedback.textContent = 'Please tick the human verification checkbox before sending.';
+              return;
+            }
+          }
+        }
+
+        const endpoint = form.getAttribute('action') || '';
+        if (!endpoint || endpoint.includes('your-form-id')) {
+          feedback.className = 'form-feedback ok';
+          feedback.textContent = 'Human verification passed! (Preview Mode: Add your Formspree endpoint URL in the Contact tab to receive live emails.)';
+          form.reset();
+          if (enableVerify && verifyMode === 'math') generateMathChallenge();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+          const formData = new FormData(form);
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            feedback.className = 'form-feedback ok';
+            feedback.textContent = 'Thank you! Your verified message has been sent.';
+            form.reset();
+            if (enableVerify && verifyMode === 'math') generateMathChallenge();
+          } else {
+            const data = await res.json().catch(() => ({}));
+            feedback.className = 'form-feedback err';
+            feedback.textContent = (data.errors && data.errors.map(err => err.message).join(', ')) || 'Submission error. Please verify your Formspree endpoint URL.';
+          }
+        } catch (err) {
+          feedback.className = 'form-feedback err';
+          feedback.textContent = 'Network error sending inquiry. Please try again or call us directly.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    })();
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function renderPreview() {
+      const iframe = document.getElementById('livePreviewFrame');
+      if (!iframe) return;
+      iframe.srcdoc = buildGeneratedSiteHTML(state, false);
+    }
+
+    function downloadProjectJSON() {
+      const slug = (state.businessName || 'website-project').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}-project.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProjectJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = Object.assign({}, DEFAULT_STATE, parsed);
+          saveState();
+          syncControlsFromState();
+          renderPreview();
+          alert('Project loaded successfully! All styles, images, and Formspree settings restored.');
+        } catch (err) {
+          alert('Invalid project.json file.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openExportModal() {
+      syncControlsFromState();
+      const modal = document.getElementById('exportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExportModal() {
+      const modal = document.getElementById('exportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function simulateStripeUnlock() {
+      state.licensed = true;
+      saveState();
+      syncControlsFromState();
+    }
+
+    async function generateProductionZIP() {
+      if (typeof JSZip === 'undefined') {
+        alert('ZIP library still loading. Please try again in a moment.');
+        return;
+      }
+      const zip = new JSZip();
+      const domain = (state.customDomain || 'https://yourbusiness.com.au').replace(/\/+$/, '');
+      const slug = (state.businessName || 'website').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+      // 1. Production index.html & styles.css
+      zip.file('index.html', buildGeneratedSiteHTML(state, true));
+      zip.file('styles.css', buildGeneratedCSS(state));
+
+      // 2. robots.txt
+      zip.file('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${domain}/sitemap.xml\n`);
+
+      // 3. sitemap.xml
+      const today = new Date().toISOString().split('T')[0];
+      zip.file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${domain}/</loc>\n    <lastmod>${today}</lastmod>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`);
+
+      // 4. Portable project.json
+      zip.file('project.json', JSON.stringify(state, null, 2));
+
+      // 5. README-HOW-TO-EDIT.html
+      zip.file('README-HOW-TO-EDIT.html', `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>How to Edit &amp; Host ${escapeHtml(state.businessName)}</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1e293b}h1{color:#0f172a}code{background:#f1f5f9;padding:2px 6px;border-radius:4px}</style></head>
+<body>
+<h1>Website Wizard ($150 Core Edition) &mdash; Owner Launch &amp; Edit Guide</h1>
+<p><strong>Business:</strong> ${escapeHtml(state.businessName)}</p>
+<h2>1. How to Make Free Unlimited Edits Later</h2>
+<ol>
+<li>Open Website Wizard (<code>builder.html</code>).</li>
+<li>Click <strong>Load .JSON</strong> in the top bar and select the <code>project.json</code> file included in this folder.</li>
+<li>Make your text, photo, CSS, or Formspree updates and export your updated ZIP at $0 cost.</li>
+</ol>
+<h2>2. How to Host Online for $0/Month (Cloudflare Pages)</h2>
+<ol>
+<li>Sign in to <strong>dash.cloudflare.com</strong> and go to <em>Workers &amp; Pages &rarr; Create &rarr; Pages &rarr; Direct Upload</em>.</li>
+<li>Drag and drop this unzipped folder (containing <code>index.html</code>, <code>styles.css</code>, <code>sitemap.xml</code>, and <code>robots.txt</code>).</li>
+<li>Connect your custom domain under <em>Custom Domains</em> for free automatic SSL.</li>
+</ol>
+</body></html>`);
+
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}-production-site.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetToDefault() {
+      if (!confirm('Reset all fields and theme styles back to the default boutique brochure template?')) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      syncControlsFromState();
+      renderPreview();
+    }
+
+    document.querySelectorAll('[data-bind]').forEach(el => {
+      const eventName = (el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'input';
+      el.addEventListener(eventName, e => {
+        const key = e.target.getAttribute('data-bind');
+        const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+        state[key] = val;
+        saveState();
+        if (key === 'customDomain') {
+          document.getElementById('previewUrlBar').textContent = val || 'https://yourbusiness.com.au';
+        }
+        renderPreview();
+      });
+    });
+
+    syncControlsFromState();
+    renderPreview();
+  </script>
+</body>
+</html>
