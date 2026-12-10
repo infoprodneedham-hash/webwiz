@@ -6,10 +6,10 @@
   <title>Website Wizard — Pay Once ($150), Own Your Website Forever. Zero Monthly Fees.</title>
   <meta name="description" content="Build a custom small business website in minutes with Website Wizard. One-time $150 lifetime payment, unlimited edits via JSON backup, and free hosting setup." />
   
-  <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,24 +18,21 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
             brand: {
               ink: '#0F172A',
-              cream: '#FFFDF8',
+              surface: '#F8FAFC',
               indigo: '#4F46E5',
-              violet: '#7C3AED',
               emerald: '#10B981',
-              amber: '#F59E0B',
-              coral: '#F43F5E',
             }
           },
           boxShadow: {
-            'neo': '5px 5px 0px 0px #0F172A',
-            'neo-sm': '3px 3px 0px 0px #0F172A',
-            'neo-lg': '8px 8px 0px 0px #0F172A',
+            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'elevated': '0 20px 40px -12px rgba(15, 23, 42, 0.12), 0 4px 16px -4px rgba(15, 23, 42, 0.06)',
+            'glow-indigo': '0 10px 25px -5px rgba(79, 70, 229, 0.35)',
           }
         }
       }
@@ -43,32 +40,45 @@
   </script>
   <style>
     body {
-      background-color: #FFFDF8;
+      background-color: #FAFAFC;
       color: #0F172A;
-      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
-      background-size: 24px 24px;
     }
-    .neo-card {
-      border: 2.5px solid #0F172A;
-      box-shadow: 5px 5px 0px 0px #0F172A;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    .agency-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
     }
-    .neo-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0px 0px #0F172A;
+    .agency-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(199, 210, 254, 1);
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.09), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
     }
-    .neo-btn {
-      border: 2.5px solid #0F172A;
-      box-shadow: 4px 4px 0px 0px #0F172A;
-      transition: all 0.12s ease;
+    .btn-primary {
+      background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.35);
+      transition: all 0.18s ease;
     }
-    .neo-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px 0px #0F172A;
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(79, 70, 229, 0.45);
+      filter: brightness(1.04);
     }
-    .neo-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px 0px #0F172A;
+    .btn-secondary {
+      background: #0F172A;
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.22);
+      transition: all 0.18s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      background: #1E293B;
+      box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.3);
+    }
+    .hero-mesh {
+      background-image:
+        radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(16, 185, 129, 0.07) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(241, 245, 249, 0.9) 0px, transparent 60%);
     }
     /* Custom Range Slider */
     input[type=range] {
@@ -77,60 +87,63 @@
     }
     input[type=range]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      height: 26px;
-      width: 26px;
+      height: 22px;
+      width: 22px;
       border-radius: 50%;
-      background: #F59E0B;
-      border: 3px solid #0F172A;
+      background: #4F46E5;
+      border: 3px solid #FFFFFF;
       cursor: pointer;
-      margin-top: -9px;
-      box-shadow: 2px 2px 0px #0F172A;
+      margin-top: -7px;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.45);
     }
     input[type=range]::-webkit-slider-runnable-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       cursor: pointer;
-      background: #0F172A;
+      background: #E2E8F0;
       border-radius: 999px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-300 selection:text-slate-900">
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
   <!-- Top Announcement Ribbon -->
-  <div class="bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium border-b-2 border-slate-900">
-    <span class="inline-block bg-emerald-400 text-slate-950 font-extrabold px-2 py-0.5 rounded mr-2 uppercase tracking-wider text-[11px]">No Subscriptions</span>
-    Build &amp; preview your entire website for free. Pay once only when you're ready to launch!
+  <div class="bg-slate-900 text-slate-200 text-xs py-2.5 px-4 text-center font-medium">
+    <span class="inline-flex items-center gap-1.5 bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-semibold px-2.5 py-0.5 rounded-full mr-2 text-[11px]">
+      Zero Monthly Fees
+    </span>
+    Build &amp; preview your entire website for free. Pay once only when you're ready to launch.
   </div>
 
   <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-40 bg-[#FFFDF8]/95 backdrop-blur border-b-2 border-slate-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 border-2 border-slate-900 shadow-neo-sm flex items-center justify-center text-white font-display font-bold text-xl group-hover:rotate-6 transition-transform">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 shadow-sm flex items-center justify-center text-white font-display font-bold text-lg group-hover:scale-105 transition-transform">
           ✦
         </div>
-        <div>
-          <span class="font-display font-bold text-xl tracking-tight text-slate-900">Website<span class="text-indigo-600">Wizard</span></span>
-          <span class="hidden sm:inline-block ml-1.5 text-[11px] font-bold bg-amber-300 border border-slate-900 px-1.5 py-0.5 rounded-md">DIY CMS</span>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">Website<span class="text-indigo-600">Wizard</span></span>
+          <span class="hidden sm:inline-block text-[11px] font-semibold text-slate-500 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-full">DIY CMS</span>
         </div>
       </a>
 
       <!-- Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-700">
-        <a href="#explorer" class="hover:text-indigo-600 transition-colors">What It Does</a>
-        <a href="#layouts" class="hover:text-indigo-600 transition-colors">Themes &amp; Layouts</a>
-        <a href="#calculator" class="hover:text-indigo-600 transition-colors">Why Pay Once?</a>
-        <a href="#pricing" class="hover:text-indigo-600 transition-colors">Wizard vs Wizard+</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#explorer" class="hover:text-slate-900 transition-colors">What It Does</a>
+        <a href="#layouts" class="hover:text-slate-900 transition-colors">Themes &amp; Layouts</a>
+        <a href="#calculator" class="hover:text-slate-900 transition-colors">Why Pay Once?</a>
+        <a href="#pricing" class="hover:text-slate-900 transition-colors">Wizard vs Wizard+</a>
       </nav>
 
       <!-- Actions -->
-      <div class="flex items-center gap-2.5">
-        <button onclick="openJsonLoader()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold border-2 border-slate-900 hover:bg-slate-100 transition-colors">
-          <span>📂</span> Resume .JSON
+      <div class="flex items-center gap-3">
+        <button onclick="openJsonLoader()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-slate-700 text-xs font-semibold border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          Resume .JSON
         </button>
-        <a href="#pricing" class="neo-btn px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm">
+        <a href="#pricing" class="btn-primary px-4 py-2 rounded-xl text-white font-semibold text-xs sm:text-sm">
           Launch Builder →
         </a>
       </div>
@@ -138,135 +151,135 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section class="pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+  <section class="hero-mesh pt-14 pb-20 lg:pt-20 lg:pb-28 overflow-hidden border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
         
         <!-- Hero Left Copy -->
         <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 border-2 border-slate-900 text-indigo-950 text-xs font-extrabold uppercase tracking-wide">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             100% Ownership • Unlimited Lifetime Edits
           </div>
 
-          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight text-slate-900">
-            Stop Paying Rent on Your Own <span class="relative inline-block">
-              <span class="relative z-10 text-indigo-600">Business Website.</span>
-              <span class="absolute bottom-1 left-0 w-full h-3.5 bg-amber-300 -z-0 rounded"></span>
-            </span>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-tight text-slate-900">
+            Stop Paying Rent on Your Own <span class="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">Business Website.</span>
           </h1>
 
-          <p class="text-lg text-slate-700 leading-relaxed font-medium">
-            Design a fast, modern brochure website in minutes with our visual DIY builder. 
-            Pay <strong class="text-slate-950 underline decoration-emerald-400 decoration-4">$150 once</strong> (or <strong class="text-slate-950">$250</strong> for Wizard+ pro features), follow our simple 3-step guide to host it online for <strong>$0/month</strong>, and edit it anytime for life.
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Design a fast, agency-grade brochure website in minutes with our visual DIY builder. 
+            Pay <strong class="text-slate-900 font-semibold">$150 once</strong> (or <strong class="text-slate-900 font-semibold">$250</strong> for Wizard+ pro features), follow our 3-step guide to host it online for <strong class="text-slate-900 font-semibold">$0/month</strong>, and edit it anytime for life.
           </p>
 
           <!-- Primary Hero CTAs -->
-          <div class="flex flex-col sm:flex-row gap-4 pt-2">
-            <button onclick="launchBuilder('Website Wizard', 150)" class="neo-btn px-7 py-4 rounded-2xl bg-indigo-600 text-white font-display font-bold text-lg flex items-center justify-center gap-2.5">
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <button onclick="launchBuilder('Website Wizard', 150)" class="btn-primary px-6 py-3.5 rounded-xl text-white font-display font-bold text-base flex items-center justify-center gap-2.5">
               <span>Launch Website Wizard</span>
-              <span class="bg-white/20 text-xs px-2 py-0.5 rounded-lg">$150 Once</span>
+              <span class="bg-white/15 text-xs font-semibold px-2.5 py-0.5 rounded-full">$150 Once</span>
             </button>
-            <button onclick="launchBuilder('Website Wizard+', 250)" class="neo-btn px-7 py-4 rounded-2xl bg-emerald-400 text-slate-950 font-display font-bold text-lg flex items-center justify-center gap-2.5">
+            <button onclick="launchBuilder('Website Wizard+', 250)" class="btn-secondary px-6 py-3.5 rounded-xl text-white font-display font-bold text-base flex items-center justify-center gap-2.5">
               <span>Launch Wizard+</span>
-              <span class="bg-slate-900 text-white text-xs px-2 py-0.5 rounded-lg">$250 Once</span>
+              <span class="bg-emerald-400/20 text-emerald-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">$250 Once</span>
             </button>
           </div>
 
           <!-- Trust Pills -->
-          <div class="grid grid-cols-3 gap-3 pt-4 border-t-2 border-dashed border-slate-300 text-xs sm:text-sm font-bold text-slate-700">
-            <div class="flex items-center gap-1.5">
-              <span class="text-emerald-600 text-base">✔</span> No coding skills
+          <div class="grid grid-cols-3 gap-3 pt-5 border-t border-slate-200/80 text-xs sm:text-sm font-medium text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</span>
+              No coding skills
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-emerald-600 text-base">✔</span> JSON backup &amp; reload
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</span>
+              JSON backup &amp; reload
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-emerald-600 text-base">✔</span> Free SSL hosting guide
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</span>
+              Free SSL hosting guide
             </div>
           </div>
         </div>
 
         <!-- Hero Right Interactive Live Preview Card -->
         <div class="lg:col-span-6">
-          <div class="neo-card rounded-3xl bg-white overflow-hidden">
-            <!-- Fake Browser Top Bar -->
+          <div class="rounded-2xl bg-white border border-slate-200/90 shadow-elevated overflow-hidden">
+            <!-- Sleek Browser Top Bar -->
             <div class="bg-slate-900 px-4 py-3 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-400"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
               </div>
-              <div class="bg-slate-800 text-slate-300 text-xs font-mono px-3 py-1 rounded-lg truncate max-w-[220px]" id="preview-url">
-                https://yourbusiness.com.au
+              <div class="bg-slate-800/90 text-slate-300 text-xs font-mono px-3.5 py-1 rounded-md truncate max-w-[230px]" id="preview-url">
+                https://apexplumbing.com.au
               </div>
-              <span class="text-[11px] font-bold bg-emerald-400 text-slate-950 px-2 py-0.5 rounded">LIVE PREVIEW</span>
+              <span class="text-[10px] font-semibold tracking-wider uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-400/20 px-2 py-0.5 rounded-full">Live Preview</span>
             </div>
 
             <!-- Interactive Theme Switcher Bar -->
-            <div class="bg-slate-100 border-b-2 border-slate-900 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Try a Theme:</span>
+            <div class="bg-slate-50 border-b border-slate-200/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Preview Industry Theme:</span>
               <div class="flex flex-wrap gap-1.5">
-                <button onclick="setHeroPreview('tradie')" id="btn-theme-tradie" class="theme-pill px-3 py-1 rounded-lg text-xs font-bold border-2 border-slate-900 bg-amber-400 text-slate-950">
-                  🔨 Tradie Pro
+                <button onclick="setHeroPreview('tradie')" id="btn-theme-tradie" class="theme-pill px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all">
+                  Tradie Pro
                 </button>
-                <button onclick="setHeroPreview('cafe')" id="btn-theme-cafe" class="theme-pill px-3 py-1 rounded-lg text-xs font-bold border-2 border-slate-900 bg-white text-slate-700 hover:bg-slate-50">
-                  ☕ Local Cafe
+                <button onclick="setHeroPreview('cafe')" id="btn-theme-cafe" class="theme-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                  Local Cafe
                 </button>
-                <button onclick="setHeroPreview('studio')" id="btn-theme-studio" class="theme-pill px-3 py-1 rounded-lg text-xs font-bold border-2 border-slate-900 bg-white text-slate-700 hover:bg-slate-50">
-                  🌿 Wellness &amp; Spa
+                <button onclick="setHeroPreview('studio')" id="btn-theme-studio" class="theme-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                  Wellness &amp; Spa
                 </button>
               </div>
             </div>
 
             <!-- Simulated Mini Website Canvas -->
-            <div id="hero-canvas" class="p-6 transition-colors duration-300 bg-amber-50">
+            <div id="hero-canvas" class="p-6 sm:p-7 transition-colors duration-300 bg-gradient-to-br from-slate-50 to-indigo-50/40">
               <!-- Mini Site Nav -->
-              <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-900/15">
-                <div class="font-display font-bold text-base" id="canvas-brand">Apex Plumbing &amp; Gas</div>
-                <div class="flex items-center gap-3 text-xs font-semibold opacity-80">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200/80">
+                <div class="font-display font-bold text-base text-slate-900" id="canvas-brand">Apex Plumbing &amp; Gas</div>
+                <div class="flex items-center gap-3.5 text-xs font-medium text-slate-600">
                   <span>Services</span>
                   <span>Gallery</span>
-                  <span id="canvas-nav-cta" class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-bold">Get Quote</span>
+                  <span id="canvas-nav-cta" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-semibold">Get Quote</span>
                 </div>
               </div>
 
               <!-- Mini Site Hero -->
-              <div class="grid sm:grid-cols-12 gap-4 items-center">
+              <div class="grid sm:grid-cols-12 gap-5 items-center">
                 <div class="sm:col-span-7 space-y-2.5">
-                  <span id="canvas-badge" class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-300 text-slate-950">24/7 Local Service</span>
+                  <span id="canvas-badge" class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">24/7 Local Service</span>
                   <h3 id="canvas-headline" class="font-display font-bold text-xl leading-snug text-slate-900">
                     Fast, Reliable Plumbing You Can Count On.
                   </h3>
-                  <p id="canvas-sub" class="text-xs text-slate-700 leading-relaxed">
+                  <p id="canvas-sub" class="text-xs text-slate-600 leading-relaxed">
                     Upfront fixed pricing, fully licensed local technicians, and same-day emergency callouts across town.
                   </p>
-                  <div class="pt-1 flex gap-2">
-                    <span id="canvas-btn" class="inline-block px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Book Online Now</span>
-                    <span class="inline-block px-3 py-1.5 rounded-lg border border-slate-900 text-xs font-bold bg-white">Call 0400 123 456</span>
+                  <div class="pt-1.5 flex gap-2">
+                    <span id="canvas-btn" class="inline-block px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold shadow-sm">Book Online Now</span>
+                    <span class="inline-block px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold bg-white">Call 0400 123 456</span>
                   </div>
                 </div>
                 <div class="sm:col-span-5">
-                  <div id="canvas-visual" class="h-36 rounded-2xl border-2 border-slate-900 bg-amber-200 flex flex-col items-center justify-center text-center p-3">
-                    <span class="text-4xl mb-1" id="canvas-emoji">🔧</span>
-                    <span class="text-[11px] font-extrabold text-slate-900" id="canvas-img-label">Hero Photo + Custom CSS</span>
+                  <div id="canvas-visual" class="h-36 rounded-xl border border-slate-200/90 bg-white shadow-sm flex flex-col items-center justify-center text-center p-3">
+                    <span class="text-3xl mb-1.5" id="canvas-emoji">🔧</span>
+                    <span class="text-[11px] font-semibold text-slate-700" id="canvas-img-label">Tradie Theme • Split Layout</span>
                   </div>
                 </div>
               </div>
 
               <!-- Mini 3-Card Feature Row -->
-              <div class="grid grid-cols-3 gap-2.5 mt-5 pt-4 border-t border-slate-900/15">
-                <div class="bg-white/90 border border-slate-900/20 rounded-xl p-2.5">
-                  <div class="text-xs font-extrabold" id="canvas-f1">⚡ Same-Day</div>
-                  <div class="text-[10px] text-slate-600 mt-0.5">Edited in 1 click</div>
+              <div class="grid grid-cols-3 gap-2.5 mt-6 pt-5 border-t border-slate-200/80">
+                <div class="bg-white border border-slate-200/80 rounded-xl p-2.5 shadow-sm">
+                  <div class="text-xs font-bold text-slate-800" id="canvas-f1">⚡ Same-Day</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">Edited in 1 click</div>
                 </div>
-                <div class="bg-white/90 border border-slate-900/20 rounded-xl p-2.5">
-                  <div class="text-xs font-extrabold" id="canvas-f2">⭐ 5-Star Rated</div>
-                  <div class="text-[10px] text-slate-600 mt-0.5">Mobile responsive</div>
+                <div class="bg-white border border-slate-200/80 rounded-xl p-2.5 shadow-sm">
+                  <div class="text-xs font-bold text-slate-800" id="canvas-f2">⭐ 5-Star Rated</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">Mobile responsive</div>
                 </div>
-                <div class="bg-white/90 border border-slate-900/20 rounded-xl p-2.5">
-                  <div class="text-xs font-extrabold" id="canvas-f3">📩 Free Quotes</div>
-                  <div class="text-[10px] text-slate-600 mt-0.5">Direct to inbox</div>
+                <div class="bg-white border border-slate-200/80 rounded-xl p-2.5 shadow-sm">
+                  <div class="text-xs font-bold text-slate-800" id="canvas-f3">📩 Free Quotes</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">Direct to inbox</div>
                 </div>
               </div>
             </div>
@@ -278,82 +291,82 @@
   </section>
 
   <!-- INTERACTIVE INFORMATIONAL SLIDESHOW / FEATURE EXPLORER -->
-  <section id="explorer" class="py-20 bg-white border-y-2 border-slate-900">
+  <section id="explorer" class="py-24 bg-white border-b border-slate-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-300 border-2 border-slate-900 text-xs font-extrabold uppercase tracking-wider">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-semibold tracking-wide uppercase">
           Interactive Tour
         </span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
           Everything You Need to Know in 4 Quick Slides
         </h2>
-        <p class="text-slate-600 font-medium">
-          Click through the cards below to see how Website Wizard works, what’s inside Wizard+, and how you own your site outright.
+        <p class="text-slate-600 text-base">
+          Explore how Website Wizard works, what’s included in Wizard+, and how you launch your site with zero ongoing fees.
         </p>
       </div>
 
-      <!-- Slideshow Navigation Tabs -->
-      <div class="flex flex-wrap justify-center gap-2.5 mb-8" role="tablist">
-        <button onclick="goToSlide(0)" id="tab-0" class="slide-tab neo-btn px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm">
-          1. What Website Wizard Does
+      <!-- Segmented Slideshow Navigation Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-slate-100/90 border border-slate-200/80 max-w-3xl mx-auto mb-10" role="tablist">
+        <button onclick="goToSlide(0)" id="tab-0" class="slide-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl bg-white text-slate-900 shadow-sm font-semibold text-xs sm:text-sm transition-all">
+          1. Website Wizard
         </button>
-        <button onclick="goToSlide(1)" id="tab-1" class="slide-tab neo-btn px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm">
-          2. What Wizard+ Adds
+        <button onclick="goToSlide(1)" id="tab-1" class="slide-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm transition-all">
+          2. Wizard+ Add-Ons
         </button>
-        <button onclick="goToSlide(2)" id="tab-2" class="slide-tab neo-btn px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm">
-          3. Who It’s Built For
+        <button onclick="goToSlide(2)" id="tab-2" class="slide-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm transition-all">
+          3. Who It’s For
         </button>
-        <button onclick="goToSlide(3)" id="tab-3" class="slide-tab neo-btn px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm">
-          4. How Hosting Works ($0/mo)
+        <button onclick="goToSlide(3)" id="tab-3" class="slide-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm transition-all">
+          4. $0/mo Hosting
         </button>
       </div>
 
       <!-- Slideshow Stage Card -->
-      <div class="neo-card rounded-3xl bg-[#FFFDF8] p-6 sm:p-10 relative">
+      <div class="rounded-3xl bg-slate-50/70 border border-slate-200/90 shadow-soft p-6 sm:p-10 lg:p-12 relative">
         
         <!-- Slide 0: What Website Wizard Does -->
-        <div class="slide-panel grid lg:grid-cols-12 gap-8 items-center" id="slide-0">
+        <div class="slide-panel grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" id="slide-0">
           <div class="lg:col-span-7 space-y-4">
-            <div class="inline-block px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold text-xs">
-              CORE PLATFORM • $150 ONE-TIME
+            <div class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold text-xs">
+              Core Platform • $150 One-Time
             </div>
-            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
-              A Visual DIY Website Builder That Exports Real, Clean Code
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              A Visual DIY Website Builder That Exports Clean, Fast Code
             </h3>
-            <p class="text-slate-700 leading-relaxed">
-              Instead of trapping your website inside a monthly rental platform, <strong>Website Wizard</strong> lets you customize industry themes, colors, fonts, layouts, and photos right in your browser—and exports a clean, ready-to-upload static website package.
+            <p class="text-slate-600 leading-relaxed">
+              Instead of locking your business into a monthly rental platform, <strong class="text-slate-900">Website Wizard</strong> lets you customize industry themes, colors, fonts, layouts, and photos right in your browser—and exports a lightweight, ready-to-upload static website package.
             </p>
-            <ul class="space-y-2.5 text-sm font-semibold text-slate-800 pt-2">
-              <li class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-md bg-emerald-400 border border-slate-900 flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
-                <span><strong>Custom CSS &amp; Brand Controls:</strong> Pick from curated industry themes or dial in your exact brand colors, fonts, and button styles.</span>
+            <ul class="space-y-3 text-sm text-slate-700 pt-2">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-slate-900">Custom CSS &amp; Brand Controls:</strong> Pick from curated industry themes or dial in your exact brand colors, typography, and button styles.</span>
               </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-md bg-emerald-400 border border-slate-900 flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
-                <span><strong>Portable JSON Project Backup:</strong> Download your <code class="bg-slate-200 px-1.5 py-0.5 rounded text-xs">project.json</code> anytime. Reload it 6 months later, tweak your prices or photos, and re-export for free.</span>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-slate-900">Portable JSON Project Backup:</strong> Download your <code class="bg-white border border-slate-200 px-1.5 py-0.5 rounded text-xs text-slate-800">project.json</code> anytime. Reload it 6 months later, tweak your prices or photos, and re-export for free.</span>
               </li>
-              <li class="flex items-start gap-2.5">
-                <span class="w-5 h-5 rounded-md bg-emerald-400 border border-slate-900 flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
-                <span><strong>Built-In Contact Form &amp; SEO Ready:</strong> Includes fast image compression, mobile responsiveness, and working inbox contact forms without a heavy database.</span>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-slate-900">Built-In Contact Form &amp; SEO Ready:</strong> Automatic image optimization, mobile responsiveness, and working inbox contact forms without a heavy database.</span>
               </li>
             </ul>
           </div>
           <div class="lg:col-span-5">
-            <div class="rounded-2xl border-2 border-slate-900 bg-indigo-600 text-white p-6 space-y-4 shadow-neo-sm">
+            <div class="rounded-2xl bg-slate-900 text-white p-6 sm:p-7 space-y-4 shadow-elevated">
               <div class="flex items-center justify-between">
-                <span class="font-display font-bold text-lg">Your Portable Backup</span>
-                <span class="text-2xl">💾</span>
+                <span class="font-display font-bold text-base text-slate-100">Portable Project Backup</span>
+                <span class="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2.5 py-0.5 rounded-full">project.json</span>
               </div>
-              <div class="bg-slate-950/70 rounded-xl p-4 font-mono text-xs text-emerald-300 space-y-1">
+              <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 font-mono text-xs text-indigo-300 space-y-1.5">
                 <div>{</div>
-                <div class="pl-3">"siteName": "Bright Smile Dental",</div>
-                <div class="pl-3">"theme": "clean-medical",</div>
-                <div class="pl-3">"heroLayout": "split-left-image",</div>
-                <div class="pl-3">"lifetimeEdits": "UNLIMITED"</div>
+                <div class="pl-3">"siteName": <span class="text-emerald-300">"Bright Smile Dental"</span>,</div>
+                <div class="pl-3">"theme": <span class="text-emerald-300">"clean-medical"</span>,</div>
+                <div class="pl-3">"heroLayout": <span class="text-emerald-300">"split-left-image"</span>,</div>
+                <div class="pl-3">"lifetimeEdits": <span class="text-amber-300">"UNLIMITED"</span></div>
                 <div>}</div>
               </div>
-              <p class="text-xs text-indigo-100 leading-relaxed">
+              <p class="text-xs text-slate-400 leading-relaxed">
                 No logins or forgotten passwords. Just drop your saved JSON file back into Website Wizard whenever you want to update your site.
               </p>
             </div>
@@ -361,55 +374,55 @@
         </div>
 
         <!-- Slide 1: What Wizard+ Does -->
-        <div class="slide-panel hidden grid lg:grid-cols-12 gap-8 items-center" id="slide-1">
+        <div class="slide-panel hidden grid lg:grid-cols-12 gap-8 lg:gap-10 items-center" id="slide-1">
           <div class="lg:col-span-7 space-y-4">
-            <div class="inline-block px-3 py-1 rounded-lg bg-emerald-200 text-emerald-950 font-extrabold text-xs border border-slate-900">
-              PRO UPGRADE • $250 ONE-TIME
+            <div class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs">
+              Pro Upgrade • $250 One-Time
             </div>
-            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
               Website Wizard+: Interactive Power-Ups Without a Database
             </h3>
-            <p class="text-slate-700 leading-relaxed">
-              Need more than a single brochure page? <strong>Website Wizard+</strong> unlocks multi-page websites and interactive lead-capture tools—engineered to run fast and reliably with zero backend maintenance.
+            <p class="text-slate-600 leading-relaxed">
+              Need more than a single brochure page? <strong class="text-slate-900">Website Wizard+</strong> unlocks multi-page websites and interactive lead-capture tools—engineered to run fast and reliably with zero backend maintenance.
             </p>
-            <div class="grid sm:grid-cols-2 gap-3 pt-2">
-              <div class="p-3.5 rounded-xl bg-white border-2 border-slate-900">
-                <div class="font-extrabold text-sm">🎞️ Photo Slideshows &amp; Lightboxes</div>
-                <p class="text-xs text-slate-600 mt-1">Showcase before-and-after projects, menus, or property galleries with swipeable sliders.</p>
+            <div class="grid sm:grid-cols-2 gap-3.5 pt-2">
+              <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm">
+                <div class="font-semibold text-sm text-slate-900">🎞️ Photo Slideshows &amp; Lightboxes</div>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Showcase before-and-after projects, menus, or property galleries with swipeable sliders.</p>
               </div>
-              <div class="p-3.5 rounded-xl bg-white border-2 border-slate-900">
-                <div class="font-extrabold text-sm">📋 Smart Quote &amp; Inquiry Forms</div>
-                <p class="text-xs text-slate-600 mt-1">Multi-step service selectors and instant quote request forms routed straight to your email.</p>
+              <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm">
+                <div class="font-semibold text-sm text-slate-900">📋 Smart Quote &amp; Inquiry Forms</div>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Multi-step service selectors and instant quote request forms routed straight to your email.</p>
               </div>
-              <div class="p-3.5 rounded-xl bg-white border-2 border-slate-900">
-                <div class="font-extrabold text-sm">📅 Appointment &amp; Booking Calendars</div>
-                <p class="text-xs text-slate-600 mt-1">1-click integration with Cal.com / Calendly or preferred-time booking request forms.</p>
+              <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm">
+                <div class="font-semibold text-sm text-slate-900">📅 Appointment &amp; Booking Calendars</div>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">1-click integration with Cal.com / Calendly or preferred-time booking request forms.</p>
               </div>
-              <div class="p-3.5 rounded-xl bg-white border-2 border-slate-900">
-                <div class="font-extrabold text-sm">📑 Multi-Page Site Export</div>
-                <p class="text-xs text-slate-600 mt-1">Generate separate Home, Services, Gallery, FAQ, and Contact pages with linked navigation.</p>
+              <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm">
+                <div class="font-semibold text-sm text-slate-900">📑 Multi-Page Site Export</div>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Generate separate Home, Services, Gallery, FAQ, and Contact pages with linked navigation.</p>
               </div>
             </div>
           </div>
           <div class="lg:col-span-5">
-            <div class="rounded-2xl border-2 border-slate-900 bg-emerald-400 text-slate-950 p-6 space-y-4 shadow-neo-sm">
-              <div class="font-display font-bold text-xl">Wizard+ Conversion Boosters</div>
+            <div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white p-6 sm:p-7 space-y-4 shadow-elevated">
+              <div class="font-display font-bold text-lg">Wizard+ Conversion Boosters</div>
               <div class="space-y-2.5">
-                <div class="bg-white rounded-xl p-3 border-2 border-slate-900 flex items-center justify-between">
-                  <span class="text-xs font-extrabold">📱 Sticky Mobile Call &amp; Quote Bar</span>
-                  <span class="text-[10px] font-bold bg-amber-300 px-2 py-0.5 rounded">INCLUDED</span>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15 flex items-center justify-between">
+                  <span class="text-xs font-medium">📱 Sticky Mobile Call &amp; Quote Bar</span>
+                  <span class="text-[10px] font-semibold bg-emerald-400/20 text-emerald-200 px-2 py-0.5 rounded-full">Included</span>
                 </div>
-                <div class="bg-white rounded-xl p-3 border-2 border-slate-900 flex items-center justify-between">
-                  <span class="text-xs font-extrabold">🕒 Live "Open Now" Hours Badge</span>
-                  <span class="text-[10px] font-bold bg-amber-300 px-2 py-0.5 rounded">INCLUDED</span>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15 flex items-center justify-between">
+                  <span class="text-xs font-medium">🕒 Live "Open Now" Hours Badge</span>
+                  <span class="text-[10px] font-semibold bg-emerald-400/20 text-emerald-200 px-2 py-0.5 rounded-full">Included</span>
                 </div>
-                <div class="bg-white rounded-xl p-3 border-2 border-slate-900 flex items-center justify-between">
-                  <span class="text-xs font-extrabold">⭐ Google Reviews Showcase Grid</span>
-                  <span class="text-[10px] font-bold bg-amber-300 px-2 py-0.5 rounded">INCLUDED</span>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15 flex items-center justify-between">
+                  <span class="text-xs font-medium">⭐ Google Reviews Showcase Grid</span>
+                  <span class="text-[10px] font-semibold bg-emerald-400/20 text-emerald-200 px-2 py-0.5 rounded-full">Included</span>
                 </div>
-                <div class="bg-white rounded-xl p-3 border-2 border-slate-900 flex items-center justify-between">
-                  <span class="text-xs font-extrabold">🗺️ Interactive Map &amp; FAQ Accordion</span>
-                  <span class="text-[10px] font-bold bg-amber-300 px-2 py-0.5 rounded">INCLUDED</span>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15 flex items-center justify-between">
+                  <span class="text-xs font-medium">🗺️ Interactive Map &amp; FAQ Accordion</span>
+                  <span class="text-[10px] font-semibold bg-emerald-400/20 text-emerald-200 px-2 py-0.5 rounded-full">Included</span>
                 </div>
               </div>
             </div>
@@ -420,37 +433,37 @@
         <div class="slide-panel hidden grid lg:grid-cols-12 gap-8 items-center" id="slide-2">
           <div class="lg:col-span-12 space-y-6">
             <div class="max-w-2xl">
-              <div class="inline-block px-3 py-1 rounded-lg bg-amber-200 text-slate-950 font-extrabold text-xs border border-slate-900 mb-2">
-                BUILT FOR REAL-WORLD SMALL BUSINESSES
+              <div class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold text-xs mb-2">
+                Built for Real-World Small Businesses
               </div>
-              <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
                 Who Gets the Most Out of Website Wizard?
               </h3>
-              <p class="text-slate-700 mt-2">
+              <p class="text-slate-600 mt-2">
                 If you need a sharp, trustworthy online presence that brings in phone calls, bookings, and quote inquiries—without paying an agency $3,000 or a platform $45 every month—this was built for you.
               </p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="p-5 rounded-2xl bg-white border-2 border-slate-900 space-y-2">
-                <div class="text-3xl">🛠️</div>
-                <h4 class="font-display font-bold text-lg">Tradies &amp; Home Services</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">Plumbers, sparkies, landscapers, and cleaners who want before/after photos, service areas, and fast quote forms.</p>
+              <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">🛠️</div>
+                <h4 class="font-display font-bold text-base text-slate-900">Tradies &amp; Home Services</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">Plumbers, sparkies, landscapers, and cleaners who want before/after photos, service areas, and fast quote forms.</p>
               </div>
-              <div class="p-5 rounded-2xl bg-white border-2 border-slate-900 space-y-2">
-                <div class="text-3xl">☕</div>
-                <h4 class="font-display font-bold text-lg">Cafes, Salons &amp; Retail</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">Local storefronts needing opening hours, menus or treatment price lists, Google Maps, and booking links.</p>
+              <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">☕</div>
+                <h4 class="font-display font-bold text-base text-slate-900">Cafes, Salons &amp; Retail</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">Local storefronts needing opening hours, menus or treatment price lists, Google Maps, and booking links.</p>
               </div>
-              <div class="p-5 rounded-2xl bg-white border-2 border-slate-900 space-y-2">
-                <div class="text-3xl">💼</div>
-                <h4 class="font-display font-bold text-lg">Consultants &amp; Sole Traders</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">Support workers, bookkeepers, coaches, and freelancers who want a clean digital business card they fully control.</p>
+              <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">💼</div>
+                <h4 class="font-display font-bold text-base text-slate-900">Consultants &amp; Sole Traders</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">Support workers, bookkeepers, coaches, and freelancers who want a clean digital business card they fully control.</p>
               </div>
-              <div class="p-5 rounded-2xl bg-white border-2 border-slate-900 space-y-2">
-                <div class="text-3xl">🚀</div>
-                <h4 class="font-display font-bold text-lg">Side Hustles &amp; New Launches</h4>
-                <p class="text-xs text-slate-600 leading-relaxed">Test a new business idea online this weekend without locking yourself into ongoing monthly overhead.</p>
+              <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2.5">
+                <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center text-xl">🚀</div>
+                <h4 class="font-display font-bold text-base text-slate-900">Side Hustles &amp; Launches</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">Test a new business idea online this weekend without locking yourself into ongoing monthly overhead.</p>
               </div>
             </div>
           </div>
@@ -460,35 +473,35 @@
         <div class="slide-panel hidden grid lg:grid-cols-12 gap-8 items-center" id="slide-3">
           <div class="lg:col-span-12 space-y-6">
             <div class="max-w-2xl">
-              <div class="inline-block px-3 py-1 rounded-lg bg-rose-200 text-slate-950 font-extrabold text-xs border border-slate-900 mb-2">
-                STEP-BY-STEP SELF-SERVE LAUNCH
+              <div class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs mb-2">
+                Step-by-Step Self-Serve Launch
               </div>
-              <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
                 From Blank Screen to Live Custom Domain in 3 Simple Steps
               </h3>
-              <p class="text-slate-700 mt-2">
+              <p class="text-slate-600 mt-2">
                 No tech jargon or complicated server setup. We walk you through every click with plain-English instructions.
               </p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-              <div class="p-6 rounded-2xl bg-white border-2 border-slate-900 relative">
-                <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-display font-bold flex items-center justify-center border-2 border-slate-900 mb-4">1</span>
-                <h4 class="font-display font-bold text-lg mb-2">Build &amp; Preview Free</h4>
+              <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+                <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 font-display font-bold text-sm flex items-center justify-center mb-4">1</span>
+                <h4 class="font-display font-bold text-base text-slate-900 mb-2">Build &amp; Preview Free</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
                   Choose a theme and layout, type your text, drop in your photos, and preview your site on desktop and mobile—completely free before paying a cent.
                 </p>
               </div>
-              <div class="p-6 rounded-2xl bg-white border-2 border-slate-900 relative">
-                <span class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-display font-bold flex items-center justify-center border-2 border-slate-900 mb-4">2</span>
-                <h4 class="font-display font-bold text-lg mb-2">Unlock &amp; Download ZIP</h4>
+              <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+                <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 font-display font-bold text-sm flex items-center justify-center mb-4">2</span>
+                <h4 class="font-display font-bold text-base text-slate-900 mb-2">Unlock &amp; Download ZIP</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Happy with your site? Complete your one-time payment to download your production website ZIP plus your lifetime <code class="bg-slate-100 px-1 rounded">project.json</code> backup file.
+                  Happy with your site? Complete your one-time payment to download your production website ZIP plus your lifetime <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">project.json</code> backup file.
                 </p>
               </div>
-              <div class="p-6 rounded-2xl bg-white border-2 border-slate-900 relative">
-                <span class="w-9 h-9 rounded-xl bg-emerald-400 text-slate-950 font-display font-bold flex items-center justify-center border-2 border-slate-900 mb-4">3</span>
-                <h4 class="font-display font-bold text-lg mb-2">Drag &amp; Drop Online ($0/mo)</h4>
+              <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+                <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 font-display font-bold text-sm flex items-center justify-center mb-4">3</span>
+                <h4 class="font-display font-bold text-base text-slate-900 mb-2">Drag &amp; Drop Online ($0/mo)</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
                   Follow our visual checklist to register your own domain name (~$15–$20/yr wholesale) and drag-and-drop your ZIP onto free global hosting with SSL.
                 </p>
@@ -498,17 +511,17 @@
         </div>
 
         <!-- Bottom Slideshow Controls -->
-        <div class="mt-8 pt-6 border-t-2 border-slate-200 flex items-center justify-between">
-          <button onclick="prevSlide()" class="px-4 py-2 rounded-xl border-2 border-slate-900 bg-white font-bold text-sm hover:bg-slate-100">
+        <div class="mt-8 pt-6 border-t border-slate-200/80 flex items-center justify-between">
+          <button onclick="prevSlide()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50 transition-colors">
             ← Previous
           </button>
           <div class="flex items-center gap-2" id="slide-dots">
-            <button onclick="goToSlide(0)" class="w-3.5 h-3.5 rounded-full bg-indigo-600 border border-slate-900"></button>
-            <button onclick="goToSlide(1)" class="w-3.5 h-3.5 rounded-full bg-slate-300 border border-slate-900"></button>
-            <button onclick="goToSlide(2)" class="w-3.5 h-3.5 rounded-full bg-slate-300 border border-slate-900"></button>
-            <button onclick="goToSlide(3)" class="w-3.5 h-3.5 rounded-full bg-slate-300 border border-slate-900"></button>
+            <button onclick="goToSlide(0)" class="w-6 h-2 rounded-full bg-indigo-600 transition-all"></button>
+            <button onclick="goToSlide(1)" class="w-2 h-2 rounded-full bg-slate-300 transition-all"></button>
+            <button onclick="goToSlide(2)" class="w-2 h-2 rounded-full bg-slate-300 transition-all"></button>
+            <button onclick="goToSlide(3)" class="w-2 h-2 rounded-full bg-slate-300 transition-all"></button>
           </div>
-          <button onclick="nextSlide()" class="px-4 py-2 rounded-xl border-2 border-slate-900 bg-slate-900 text-white font-bold text-sm hover:bg-slate-800">
+          <button onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-semibold text-xs sm:text-sm hover:bg-slate-800 transition-colors">
             Next Slide →
           </button>
         </div>
@@ -518,17 +531,17 @@
   </section>
 
   <!-- LAYOUTS & CUSTOMIZABLE CSS SHOWCASE -->
-  <section id="layouts" class="py-20">
+  <section id="layouts" class="py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
-        <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 border-2 border-slate-900 text-xs font-extrabold uppercase tracking-wider text-indigo-950">
-          Mix &amp; Match Building Blocks
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-semibold tracking-wide uppercase">
+          Modular Design System
         </span>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
           Flexible Page Layouts &amp; Custom CSS Themes
         </h2>
-        <p class="text-slate-600 font-medium">
-          Every layout automatically adapts to phones, tablets, and desktops. Switch section structures in one click without breaking your design.
+        <p class="text-slate-600 text-base">
+          Every section automatically adapts to phones, tablets, and desktops. Switch section structures in one click without breaking your design.
         </p>
       </div>
 
@@ -536,94 +549,94 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
         <!-- Layout 1: Full-Width Hero -->
-        <div class="neo-card rounded-2xl bg-white p-5 flex flex-col justify-between">
+        <div class="agency-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="h-32 rounded-xl bg-slate-100 border-2 border-slate-900 p-3 flex flex-col justify-center items-center text-center mb-4">
-              <div class="w-full h-14 rounded-lg bg-indigo-500/20 border border-indigo-600 flex items-center justify-center text-[10px] font-extrabold text-indigo-900">
+            <div class="h-32 rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex flex-col justify-center items-center text-center mb-4">
+              <div class="w-full h-14 rounded-lg bg-indigo-50 border border-indigo-200/80 flex items-center justify-center text-[10px] font-semibold tracking-wide text-indigo-700">
                 FULL-WIDTH HERO BANNER
               </div>
-              <div class="w-2/3 h-2.5 bg-slate-800 rounded mt-2.5"></div>
-              <div class="w-1/3 h-4 bg-amber-400 border border-slate-900 rounded mt-2"></div>
+              <div class="w-2/3 h-2 bg-slate-300 rounded-full mt-2.5"></div>
+              <div class="w-1/3 h-3.5 bg-indigo-600 rounded-md mt-2"></div>
             </div>
-            <h3 class="font-display font-bold text-lg">Hero Banner Across</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            <h3 class="font-display font-bold text-base text-slate-900">Hero Banner Across</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
               Bold full-width hero image with centered headline and call-to-action button—ideal for making an instant first impression.
             </p>
           </div>
-          <span class="mt-4 inline-block text-[11px] font-extrabold text-indigo-600">Included in All Tiers</span>
+          <span class="mt-4 inline-block text-[11px] font-semibold text-indigo-600">Included in All Tiers</span>
         </div>
 
         <!-- Layout 2: Split Image + Text -->
-        <div class="neo-card rounded-2xl bg-white p-5 flex flex-col justify-between">
+        <div class="agency-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="h-32 rounded-xl bg-slate-100 border-2 border-slate-900 p-3 grid grid-cols-2 gap-2 items-center mb-4">
-              <div class="h-full rounded-lg bg-emerald-400/30 border border-emerald-700 flex items-center justify-center text-[10px] font-extrabold text-emerald-950">
+            <div class="h-32 rounded-xl bg-slate-50 border border-slate-200/80 p-3 grid grid-cols-2 gap-2.5 items-center mb-4">
+              <div class="h-full rounded-lg bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-[10px] font-semibold text-emerald-700 text-center px-1">
                 PHOTO LEFT / RIGHT
               </div>
               <div class="space-y-1.5">
-                <div class="w-full h-2.5 bg-slate-800 rounded"></div>
-                <div class="w-4/5 h-2 bg-slate-400 rounded"></div>
-                <div class="w-3/5 h-2 bg-slate-400 rounded"></div>
-                <div class="w-2/3 h-4 bg-indigo-500 rounded mt-1"></div>
+                <div class="w-full h-2 bg-slate-400 rounded-full"></div>
+                <div class="w-4/5 h-1.5 bg-slate-300 rounded-full"></div>
+                <div class="w-3/5 h-1.5 bg-slate-300 rounded-full"></div>
+                <div class="w-2/3 h-3.5 bg-indigo-600 rounded-md mt-1"></div>
               </div>
             </div>
-            <h3 class="font-display font-bold text-lg">Side-by-Side Split</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            <h3 class="font-display font-bold text-base text-slate-900">Side-by-Side Split</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
               Feature photo on either the left or right with crisp story copy and bullet points opposite. Great for About &amp; Service blocks.
             </p>
           </div>
-          <span class="mt-4 inline-block text-[11px] font-extrabold text-indigo-600">Included in All Tiers</span>
+          <span class="mt-4 inline-block text-[11px] font-semibold text-indigo-600">Included in All Tiers</span>
         </div>
 
         <!-- Layout 3: 2-Column Feature Grid -->
-        <div class="neo-card rounded-2xl bg-white p-5 flex flex-col justify-between">
+        <div class="agency-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="h-32 rounded-xl bg-slate-100 border-2 border-slate-900 p-3 grid grid-cols-2 gap-2.5 mb-4">
-              <div class="rounded-lg bg-white border border-slate-900 p-2 flex flex-col justify-between">
-                <div class="h-10 rounded bg-amber-300/60"></div>
-                <div class="h-2 w-3/4 bg-slate-800 rounded"></div>
-                <div class="h-2 w-1/2 bg-slate-400 rounded"></div>
+            <div class="h-32 rounded-xl bg-slate-50 border border-slate-200/80 p-3 grid grid-cols-2 gap-2.5 mb-4">
+              <div class="rounded-lg bg-white border border-slate-200/80 p-2 flex flex-col justify-between shadow-2xs">
+                <div class="h-10 rounded bg-indigo-50"></div>
+                <div class="h-2 w-3/4 bg-slate-400 rounded-full"></div>
+                <div class="h-1.5 w-1/2 bg-slate-200 rounded-full"></div>
               </div>
-              <div class="rounded-lg bg-white border border-slate-900 p-2 flex flex-col justify-between">
-                <div class="h-10 rounded bg-rose-300/60"></div>
-                <div class="h-2 w-3/4 bg-slate-800 rounded"></div>
-                <div class="h-2 w-1/2 bg-slate-400 rounded"></div>
+              <div class="rounded-lg bg-white border border-slate-200/80 p-2 flex flex-col justify-between shadow-2xs">
+                <div class="h-10 rounded bg-violet-50"></div>
+                <div class="h-2 w-3/4 bg-slate-400 rounded-full"></div>
+                <div class="h-1.5 w-1/2 bg-slate-200 rounded-full"></div>
               </div>
             </div>
-            <h3 class="font-display font-bold text-lg">Two-Pick Showcase</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            <h3 class="font-display font-bold text-base text-slate-900">Two-Pick Showcase</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
               Compare two core packages, before-and-after transformations, or primary service categories side by side.
             </p>
           </div>
-          <span class="mt-4 inline-block text-[11px] font-extrabold text-indigo-600">Included in All Tiers</span>
+          <span class="mt-4 inline-block text-[11px] font-semibold text-indigo-600">Included in All Tiers</span>
         </div>
 
         <!-- Layout 4: 3-Column Card Grid -->
-        <div class="neo-card rounded-2xl bg-white p-5 flex flex-col justify-between">
+        <div class="agency-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="h-32 rounded-xl bg-slate-100 border-2 border-slate-900 p-3 grid grid-cols-3 gap-1.5 mb-4">
-              <div class="rounded-lg bg-white border border-slate-900 p-1.5 flex flex-col justify-between">
-                <div class="h-9 rounded bg-indigo-200"></div>
-                <div class="h-2 w-full bg-slate-800 rounded"></div>
-                <div class="h-1.5 w-2/3 bg-slate-400 rounded"></div>
+            <div class="h-32 rounded-xl bg-slate-50 border border-slate-200/80 p-3 grid grid-cols-3 gap-1.5 mb-4">
+              <div class="rounded-lg bg-white border border-slate-200/80 p-1.5 flex flex-col justify-between">
+                <div class="h-9 rounded bg-indigo-50"></div>
+                <div class="h-1.5 w-full bg-slate-400 rounded-full"></div>
+                <div class="h-1.5 w-2/3 bg-slate-200 rounded-full"></div>
               </div>
-              <div class="rounded-lg bg-white border border-slate-900 p-1.5 flex flex-col justify-between">
-                <div class="h-9 rounded bg-emerald-200"></div>
-                <div class="h-2 w-full bg-slate-800 rounded"></div>
-                <div class="h-1.5 w-2/3 bg-slate-400 rounded"></div>
+              <div class="rounded-lg bg-white border border-slate-200/80 p-1.5 flex flex-col justify-between">
+                <div class="h-9 rounded bg-emerald-50"></div>
+                <div class="h-1.5 w-full bg-slate-400 rounded-full"></div>
+                <div class="h-1.5 w-2/3 bg-slate-200 rounded-full"></div>
               </div>
-              <div class="rounded-lg bg-white border border-slate-900 p-1.5 flex flex-col justify-between">
-                <div class="h-9 rounded bg-amber-200"></div>
-                <div class="h-2 w-full bg-slate-800 rounded"></div>
-                <div class="h-1.5 w-2/3 bg-slate-400 rounded"></div>
+              <div class="rounded-lg bg-white border border-slate-200/80 p-1.5 flex flex-col justify-between">
+                <div class="h-9 rounded bg-amber-50"></div>
+                <div class="h-1.5 w-full bg-slate-400 rounded-full"></div>
+                <div class="h-1.5 w-2/3 bg-slate-200 rounded-full"></div>
               </div>
             </div>
-            <h3 class="font-display font-bold text-lg">Three-Pick Grid</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            <h3 class="font-display font-bold text-base text-slate-900">Three-Pick Grid</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
               Classic 3-card layout for top services, pricing tiers, team members, or customer testimonials.
             </p>
           </div>
-          <span class="mt-4 inline-block text-[11px] font-extrabold text-indigo-600">Included in All Tiers</span>
+          <span class="mt-4 inline-block text-[11px] font-semibold text-indigo-600">Included in All Tiers</span>
         </div>
 
       </div>
@@ -631,34 +644,34 @@
   </section>
 
   <!-- INTERACTIVE SAVINGS CALCULATOR (WHY ONE-TIME BEATS SUBSCRIPTIONS) -->
-  <section id="calculator" class="py-20 bg-slate-900 text-white border-y-2 border-slate-900">
+  <section id="calculator" class="py-24 bg-slate-900 text-white">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         
         <div class="lg:col-span-6 space-y-4">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/25 text-xs font-semibold uppercase tracking-wider">
             Do The Math
           </span>
-          <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-tight">
             Why Pay $40/Month Forever for a Simple Brochure Site?
           </h2>
-          <p class="text-slate-300 leading-relaxed">
-            Typical drag-and-drop website builders lure you in with a "free trial" and then charge <strong>$35–$55 every single month</strong> just to connect your domain and keep your pages online. Stop paying, and your site vanishes.
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Typical drag-and-drop website builders lure you in with a "free trial" and then charge <strong class="text-white font-semibold">$35–$55 every single month</strong> just to connect your domain and keep your pages online. Stop paying, and your site vanishes.
           </p>
-          <p class="text-slate-300 leading-relaxed">
-            With <strong class="text-white">Website Wizard</strong>, you pay once, host on free global edge infrastructure, and keep your money in your business.
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            With <strong class="text-white font-semibold">Website Wizard</strong>, you pay once, host on free global edge infrastructure, and keep your money in your business.
           </p>
         </div>
 
         <div class="lg:col-span-6">
-          <div class="rounded-3xl bg-[#FFFDF8] text-slate-900 p-6 sm:p-8 border-2 border-amber-400 shadow-[6px_6px_0px_0px_#F59E0B] space-y-6">
+          <div class="rounded-3xl bg-white text-slate-900 p-6 sm:p-8 shadow-elevated space-y-6">
             <div>
-              <div class="flex justify-between items-center mb-2">
-                <label for="years-slider" class="font-extrabold text-sm uppercase tracking-wide text-slate-700">How long will you run your website?</label>
-                <span id="years-display" class="font-display font-bold text-2xl text-indigo-600">3 Years</span>
+              <div class="flex justify-between items-center mb-3">
+                <label for="years-slider" class="font-semibold text-xs uppercase tracking-wider text-slate-500">How long will you run your website?</label>
+                <span id="years-display" class="font-display font-extrabold text-xl text-indigo-600">3 Years</span>
               </div>
               <input id="years-slider" type="range" min="1" max="5" value="3" oninput="updateCalculator(this.value)" class="w-full" />
-              <div class="flex justify-between text-xs font-bold text-slate-500 mt-1">
+              <div class="flex justify-between text-xs font-medium text-slate-400 mt-1.5">
                 <span>1 Yr</span>
                 <span>2 Yrs</span>
                 <span>3 Yrs</span>
@@ -667,22 +680,22 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 pt-2">
-              <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300">
-                <div class="text-xs font-bold text-rose-800 uppercase">Monthly Builder (~$39/mo)</div>
-                <div id="sub-cost" class="font-display font-bold text-2xl sm:text-3xl text-rose-600 mt-1">$1,404</div>
-                <div class="text-[11px] text-rose-700 mt-1">+ Locked into their platform</div>
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90">
+                <div class="text-[11px] font-semibold text-slate-500 uppercase">Monthly Builder (~$39/mo)</div>
+                <div id="sub-cost" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 mt-1">$1,404</div>
+                <div class="text-[11px] text-slate-500 mt-1">Ongoing subscription</div>
               </div>
-              <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500">
-                <div class="text-xs font-bold text-emerald-900 uppercase">Website Wizard (Once)</div>
-                <div class="font-display font-bold text-2xl sm:text-3xl text-emerald-600 mt-1">$150</div>
-                <div class="text-[11px] text-emerald-800 mt-1">+ Free static hosting ($0/mo)</div>
+              <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/90">
+                <div class="text-[11px] font-semibold text-indigo-700 uppercase">Website Wizard (Once)</div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-indigo-600 mt-1">$150</div>
+                <div class="text-[11px] text-indigo-700/80 mt-1">+ Free static hosting ($0/mo)</div>
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-amber-300 border-2 border-slate-900 flex items-center justify-between">
-              <span class="font-extrabold text-sm sm:text-base">Your Total Savings:</span>
-              <span id="total-savings" class="font-display font-bold text-2xl sm:text-3xl text-slate-950">$1,254 Saved</span>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/90 flex items-center justify-between">
+              <span class="font-semibold text-sm text-emerald-900">Your Total Savings:</span>
+              <span id="total-savings" class="font-display font-extrabold text-2xl text-emerald-600">$1,254 Saved</span>
             </div>
           </div>
         </div>
@@ -695,14 +708,14 @@
   <section id="pricing" class="py-24">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
-        <span class="inline-block px-3 py-1 rounded-full bg-emerald-300 border-2 border-slate-900 text-xs font-extrabold uppercase tracking-wider">
-          Simple One-Time Lifetime Pricing
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-semibold tracking-wide uppercase">
+          Transparent Lifetime Pricing
         </span>
-        <h2 class="font-display font-bold text-3xl sm:text-5xl text-slate-900">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
           Pick Your Wizard &amp; Start Building Free
         </h2>
-        <p class="text-slate-600 font-medium text-lg">
+        <p class="text-slate-600 text-base">
           Jump straight into the DIY builder right now. No account signup required—only pay when you’re ready to export and launch.
         </p>
       </div>
@@ -710,106 +723,118 @@
       <div class="grid md:grid-cols-2 gap-8 items-stretch">
 
         <!-- TIER 1: WEBSITE WIZARD ($150) -->
-        <div class="neo-card rounded-3xl bg-white p-8 flex flex-col justify-between">
+        <div class="agency-card rounded-3xl p-8 sm:p-9 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-900 font-extrabold text-xs uppercase">Essential Brochure</span>
-              <span class="text-xs font-bold text-slate-500">One-Time Payment</span>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs">Essential Brochure</span>
+              <span class="text-xs font-medium text-slate-400">One-Time Payment</span>
             </div>
 
-            <h3 class="font-display font-bold text-3xl text-slate-900">Website Wizard</h3>
-            <p class="text-sm text-slate-600 mt-1.5">
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Website Wizard</h3>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
               Everything you need to launch a fast, clean single-page business website with zero monthly hosting fees.
             </p>
 
-            <div class="my-6 pb-6 border-b-2 border-slate-100 flex items-baseline gap-2">
-              <span class="font-display font-bold text-5xl text-slate-900">$150</span>
-              <span class="text-sm font-bold text-slate-500">one-time • lifetime access</span>
+            <div class="my-6 pb-6 border-b border-slate-100 flex items-baseline gap-2">
+              <span class="font-display font-extrabold text-5xl text-slate-900">$150</span>
+              <span class="text-sm font-medium text-slate-500">one-time • lifetime access</span>
             </div>
 
-            <ul class="space-y-3 text-sm font-semibold text-slate-800 mb-8">
-              <li class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-extrabold">✔</span> Visual DIY Brochure Builder (Desktop &amp; Mobile Preview)
+            <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                Visual DIY Brochure Builder (Desktop &amp; Mobile Preview)
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-extrabold">✔</span> Industry Themes &amp; Customizable CSS Colors/Fonts
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                Industry Themes &amp; Customizable CSS Colors/Fonts
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-extrabold">✔</span> Flexible Layouts (Hero Banner, Split, 2-Pick &amp; 3-Pick Grids)
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                Flexible Layouts (Hero Banner, Split, 2-Pick &amp; 3-Pick Grids)
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-extrabold">✔</span> Built-In Contact Form (Direct-to-Inbox Ready)
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                Built-In Contact Form (Direct-to-Inbox Ready)
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-extrabold">✔</span> <strong>Unlimited Lifetime Edits</strong> via Portable JSON Backup
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span><strong class="text-slate-900 font-semibold">Unlimited Lifetime Edits</strong> via Portable JSON Backup</span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-extrabold">✔</span> Step-by-Step Self-Serve Free Hosting &amp; Domain Guide
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                Step-by-Step Self-Serve Free Hosting &amp; Domain Guide
               </li>
             </ul>
           </div>
 
           <div class="space-y-3">
-            <button onclick="launchBuilder('Website Wizard', 150)" class="neo-btn w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xl flex items-center justify-center gap-2">
+            <button onclick="launchBuilder('Website Wizard', 150)" class="btn-secondary w-full py-4 px-6 rounded-xl text-white font-display font-bold text-lg flex items-center justify-center gap-2">
               <span>Launch App Now</span>
               <span>→</span>
             </button>
-            <p class="text-center text-xs font-bold text-slate-500">
+            <p class="text-center text-xs text-slate-400">
               Try the full builder free first • Pay $150 only on export
             </p>
           </div>
         </div>
 
         <!-- TIER 2: WEBSITE WIZARD+ ($250) -->
-        <div class="neo-card rounded-3xl bg-amber-50 p-8 flex flex-col justify-between relative">
-          <div class="absolute -top-4 right-6 bg-emerald-400 text-slate-950 border-2 border-slate-900 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-neo-sm">
-            ★ Most Popular for Growth
+        <div class="agency-card rounded-3xl p-8 sm:p-9 flex flex-col justify-between relative ring-2 ring-indigo-600/90">
+          <div class="absolute -top-3.5 right-6 bg-indigo-600 text-white px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide shadow-sm">
+            Most Popular for Growth
           </div>
 
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-lg bg-amber-300 border border-slate-900 text-slate-950 font-extrabold text-xs uppercase">Full Business Suite</span>
-              <span class="text-xs font-bold text-slate-600">One-Time Payment</span>
+              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold text-xs">Full Business Suite</span>
+              <span class="text-xs font-medium text-slate-400">One-Time Payment</span>
             </div>
 
-            <h3 class="font-display font-bold text-3xl text-slate-900">Website Wizard<span class="text-indigo-600">+</span></h3>
-            <p class="text-sm text-slate-700 mt-1.5">
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Website Wizard<span class="text-indigo-600">+</span></h3>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
               For businesses that want multi-page sites, interactive galleries, quote builders, and booking calendars.
             </p>
 
-            <div class="my-6 pb-6 border-b-2 border-amber-200 flex items-baseline gap-2">
-              <span class="font-display font-bold text-5xl text-slate-900">$250</span>
-              <span class="text-sm font-bold text-slate-600">one-time • lifetime access</span>
+            <div class="my-6 pb-6 border-b border-slate-100 flex items-baseline gap-2">
+              <span class="font-display font-extrabold text-5xl text-slate-900">$250</span>
+              <span class="text-sm font-medium text-slate-500">one-time • lifetime access</span>
             </div>
 
-            <ul class="space-y-3 text-sm font-semibold text-slate-800 mb-8">
-              <li class="flex items-center gap-2.5">
-                <span class="text-emerald-600 font-extrabold">✔</span> <strong>Everything in Website Wizard ($150)</strong>
+            <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <strong class="text-slate-900 font-semibold">Everything in Website Wizard ($150)</strong>
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-emerald-600 font-extrabold">✔</span> <strong>Multi-Page Website Export</strong> (Home, Services, Gallery, Contact)
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span><strong class="text-slate-900 font-semibold">Multi-Page Website Export</strong> (Home, Services, Gallery, Contact)</span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-emerald-600 font-extrabold">✔</span> <strong>Interactive Slideshows</strong> &amp; Lightbox Photo Galleries
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span><strong class="text-slate-900 font-semibold">Interactive Slideshows</strong> &amp; Lightbox Photo Galleries</span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-emerald-600 font-extrabold">✔</span> <strong>Smart Quote &amp; Inquiry Forms</strong> (Service &amp; Budget Selectors)
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span><strong class="text-slate-900 font-semibold">Smart Quote &amp; Inquiry Forms</strong> (Service &amp; Budget Selectors)</span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-emerald-600 font-extrabold">✔</span> <strong>Booking Calendar Integration</strong> (Cal.com / Calendly &amp; Time Requests)
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span><strong class="text-slate-900 font-semibold">Booking Calendar Integration</strong> (Cal.com / Calendly &amp; Time Requests)</span>
               </li>
-              <li class="flex items-center gap-2.5">
-                <span class="text-emerald-600 font-extrabold">✔</span> Sticky Mobile Call/Quote Bar, Live Open Hours &amp; Reviews Grid
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                Sticky Mobile Call/Quote Bar, Live Open Hours &amp; Reviews Grid
               </li>
             </ul>
           </div>
 
           <div class="space-y-3">
-            <button onclick="launchBuilder('Website Wizard+', 250)" class="neo-btn w-full py-4 px-6 rounded-2xl bg-emerald-400 hover:bg-emerald-500 text-slate-950 font-display font-bold text-xl flex items-center justify-center gap-2">
+            <button onclick="launchBuilder('Website Wizard+', 250)" class="btn-primary w-full py-4 px-6 rounded-xl text-white font-display font-bold text-lg flex items-center justify-center gap-2">
               <span>Launch App Now</span>
-              <span>✦</span>
+              <span>→</span>
             </button>
-            <p class="text-center text-xs font-bold text-slate-600">
+            <p class="text-center text-xs text-slate-400">
               Includes all Wizard+ modules • Unlimited lifetime JSON edits
             </p>
           </div>
@@ -818,17 +843,17 @@
       </div>
 
       <!-- Returning Customer JSON Banner -->
-      <div class="mt-12 neo-card rounded-2xl bg-white p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="mt-12 agency-card rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-4 text-center sm:text-left">
-          <div class="w-12 h-12 rounded-2xl bg-amber-300 border-2 border-slate-900 flex items-center justify-center text-2xl shrink-0">
-            📂
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
           </div>
           <div>
-            <h4 class="font-display font-bold text-lg text-slate-900">Already Built a Site With Us?</h4>
-            <p class="text-sm text-slate-600">Load your saved <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">project.json</code> backup to make unlimited free edits and re-download your updated site.</p>
+            <h4 class="font-display font-bold text-base text-slate-900">Already Built a Site With Us?</h4>
+            <p class="text-sm text-slate-500">Load your saved <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs text-slate-700">project.json</code> backup to make unlimited free edits and re-download your updated site.</p>
           </div>
         </div>
-        <button onclick="openJsonLoader()" class="neo-btn px-5 py-3 rounded-xl bg-slate-900 text-white font-bold text-sm shrink-0">
+        <button onclick="openJsonLoader()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 font-semibold text-sm shrink-0 transition-colors">
           Load Saved .JSON Project
         </button>
       </div>
@@ -837,10 +862,10 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-white border-t-2 border-slate-900 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600 font-medium">
-      <div class="flex items-center gap-2 font-display font-bold text-slate-900">
-        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm">✦</span>
+  <footer class="bg-white border-t border-slate-200/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2.5 font-display font-bold text-slate-900">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center text-xs">✦</span>
         <span>Website Wizard &amp; Website Wizard+</span>
       </div>
       <div>
@@ -850,36 +875,36 @@
   </footer>
 
   <!-- INTERACTIVE LAUNCH / JSON HANDOFF MODAL -->
-  <div id="launch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="neo-card bg-[#FFFDF8] rounded-3xl max-w-md w-full p-7 relative space-y-5">
-      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg border-2 border-slate-900 bg-white font-bold text-sm hover:bg-slate-100">✕</button>
+  <div id="launch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white border border-slate-200 shadow-elevated rounded-3xl max-w-md w-full p-7 relative space-y-5">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center text-sm transition-colors">✕</button>
       
-      <div class="inline-block px-3 py-1 rounded-lg bg-emerald-300 border border-slate-900 text-xs font-extrabold uppercase" id="modal-badge">
-        BUILDER WORKSPACE READY
+      <div class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold uppercase tracking-wide" id="modal-badge">
+        Builder Workspace Ready
       </div>
       
-      <h3 class="font-display font-bold text-2xl text-slate-900" id="modal-title">
+      <h3 class="font-display font-extrabold text-2xl text-slate-900" id="modal-title">
         Launching Website Wizard
       </h3>
       
-      <p class="text-sm text-slate-700 leading-relaxed" id="modal-desc">
-        You're entering the interactive DIY CMS Builder in <strong>Free Preview Mode</strong>. Customize your theme, CSS, layouts, and content—your one-time payment is only requested when you export your finished website ZIP.
+      <p class="text-sm text-slate-600 leading-relaxed" id="modal-desc">
+        You're entering the interactive DIY CMS Builder in <strong class="text-slate-900">Free Preview Mode</strong>. Customize your theme, CSS, layouts, and content—your one-time payment is only requested when you export your finished website ZIP.
       </p>
 
-      <div id="json-upload-box" class="hidden p-4 rounded-2xl border-2 border-dashed border-slate-900 bg-white text-center space-y-2">
+      <div id="json-upload-box" class="hidden p-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 text-center space-y-2">
         <div class="text-2xl">📄</div>
-        <label class="block text-xs font-bold text-slate-700 cursor-pointer">
+        <label class="block text-xs font-semibold text-slate-700 cursor-pointer">
           Select your <span class="underline text-indigo-600">project.json</span> backup file
           <input type="file" accept=".json" class="hidden" onchange="handleJsonSelected(this)" />
         </label>
-        <p id="json-status" class="text-xs text-emerald-700 font-bold"></p>
+        <p id="json-status" class="text-xs text-emerald-600 font-semibold"></p>
       </div>
 
-      <div class="pt-2 flex flex-col gap-2.5">
-        <button onclick="closeModal()" class="neo-btn w-full py-3.5 rounded-xl bg-indigo-600 text-white font-display font-bold text-base">
+      <div class="pt-2 flex flex-col gap-2">
+        <button onclick="closeModal()" class="btn-primary w-full py-3.5 rounded-xl text-white font-display font-bold text-base">
           Continue to DIY CMS Builder →
         </button>
-        <button onclick="closeModal()" class="text-xs font-bold text-slate-500 hover:text-slate-800 py-1">
+        <button onclick="closeModal()" class="text-xs font-medium text-slate-500 hover:text-slate-800 py-1.5">
           Back to Landing Page
         </button>
       </div>
@@ -891,15 +916,14 @@
     // 1. Hero Mini-Website Theme Switcher
     const heroThemes = {
       tradie: {
-        bg: 'bg-amber-50',
+        bg: 'bg-gradient-to-br from-slate-50 to-indigo-50/40',
         url: 'https://apexplumbing.com.au',
         brand: 'Apex Plumbing & Gas',
         badge: '24/7 Local Service',
-        badgeClass: 'bg-amber-300 text-slate-950',
+        badgeClass: 'bg-indigo-100 text-indigo-700',
         headline: 'Fast, Reliable Plumbing You Can Count On.',
         sub: 'Upfront fixed pricing, fully licensed local technicians, and same-day emergency callouts across town.',
         btnClass: 'bg-indigo-600 text-white',
-        visualBg: 'bg-amber-200',
         emoji: '🔧',
         imgLabel: 'Tradie Theme • Split Layout',
         f1: '⚡ Same-Day',
@@ -907,15 +931,14 @@
         f3: '📩 Free Quotes'
       },
       cafe: {
-        bg: 'bg-orange-50',
+        bg: 'bg-gradient-to-br from-stone-50 to-amber-50/50',
         url: 'https://roastandcrumb.com.au',
         brand: 'Roast & Crumb Bakery',
         badge: 'Open Daily 6:30am – 3pm',
-        badgeClass: 'bg-rose-300 text-slate-950',
+        badgeClass: 'bg-amber-100 text-amber-800',
         headline: 'Artisan Sourdough & Specialty Coffee.',
         sub: 'Baked fresh every morning. Order catering platters online or drop in for breakfast by the bay.',
-        btnClass: 'bg-rose-600 text-white',
-        visualBg: 'bg-rose-200',
+        btnClass: 'bg-amber-600 text-white',
         emoji: '🥐',
         imgLabel: 'Hospitality Theme • Gallery Ready',
         f1: '☕ House Roast',
@@ -923,15 +946,14 @@
         f3: '📅 Event Catering'
       },
       studio: {
-        bg: 'bg-emerald-50',
+        bg: 'bg-gradient-to-br from-slate-50 to-emerald-50/50',
         url: 'https://serenebotanicalspa.com.au',
         brand: 'Serene Botanical Spa',
         badge: 'Holistic Skin & Massage',
-        badgeClass: 'bg-emerald-300 text-slate-950',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
         headline: 'Restore Your Calm. Book Your Escape.',
         sub: 'Organic facials, remedial massage, and tailored wellness packages with instant online appointment requests.',
-        btnClass: 'bg-emerald-700 text-white',
-        visualBg: 'bg-emerald-200',
+        btnClass: 'bg-emerald-600 text-white',
         emoji: '🌿',
         imgLabel: 'Wellness Theme • Booking Ready',
         f1: '✨ Organic Care',
@@ -943,20 +965,18 @@
     function setHeroPreview(key) {
       const t = heroThemes[key];
       const canvas = document.getElementById('hero-canvas');
-      canvas.className = `p-6 transition-colors duration-300 ${t.bg}`;
+      canvas.className = `p-6 sm:p-7 transition-colors duration-300 ${t.bg}`;
       document.getElementById('preview-url').textContent = t.url;
       document.getElementById('canvas-brand').textContent = t.brand;
       
       const badge = document.getElementById('canvas-badge');
       badge.textContent = t.badge;
-      badge.className = `inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${t.badgeClass}`;
+      badge.className = `inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${t.badgeClass}`;
       
       document.getElementById('canvas-headline').textContent = t.headline;
       document.getElementById('canvas-sub').textContent = t.sub;
-      document.getElementById('canvas-btn').className = `inline-block px-3.5 py-1.5 rounded-lg text-xs font-bold ${t.btnClass}`;
+      document.getElementById('canvas-btn').className = `inline-block px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-sm ${t.btnClass}`;
       
-      const visual = document.getElementById('canvas-visual');
-      visual.className = `h-36 rounded-2xl border-2 border-slate-900 flex flex-col items-center justify-center text-center p-3 ${t.visualBg}`;
       document.getElementById('canvas-emoji').textContent = t.emoji;
       document.getElementById('canvas-img-label').textContent = t.imgLabel;
       
@@ -966,12 +986,10 @@
 
       // Update active pill styling
       document.querySelectorAll('.theme-pill').forEach(btn => {
-        btn.classList.remove('bg-amber-400', 'text-slate-950');
-        btn.classList.add('bg-white', 'text-slate-700');
+        btn.className = 'theme-pill px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all';
       });
       const activeBtn = document.getElementById(`btn-theme-${key}`);
-      activeBtn.classList.remove('bg-white', 'text-slate-700');
-      activeBtn.classList.add('bg-amber-400', 'text-slate-950');
+      activeBtn.className = 'theme-pill px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all';
     }
 
     // 2. Informational Slideshow Controller
@@ -980,26 +998,21 @@
 
     function goToSlide(index) {
       currentSlide = index;
-      // Panels
       document.querySelectorAll('.slide-panel').forEach((panel, i) => {
         panel.classList.toggle('hidden', i !== index);
       });
-      // Tabs
       document.querySelectorAll('.slide-tab').forEach((tab, i) => {
         if (i === index) {
-          tab.classList.remove('bg-white', 'text-slate-900');
-          tab.classList.add('bg-indigo-600', 'text-white');
+          tab.className = 'slide-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl bg-white text-slate-900 shadow-sm font-semibold text-xs sm:text-sm transition-all';
         } else {
-          tab.classList.remove('bg-indigo-600', 'text-white');
-          tab.classList.add('bg-white', 'text-slate-900');
+          tab.className = 'slide-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm transition-all';
         }
       });
-      // Dots
       const dots = document.getElementById('slide-dots').children;
       for (let i = 0; i < dots.length; i++) {
         dots[i].className = i === index
-          ? 'w-3.5 h-3.5 rounded-full bg-indigo-600 border border-slate-900'
-          : 'w-3.5 h-3.5 rounded-full bg-slate-300 border border-slate-900';
+          ? 'w-6 h-2 rounded-full bg-indigo-600 transition-all'
+          : 'w-2 h-2 rounded-full bg-slate-300 transition-all';
       }
     }
 
@@ -1028,10 +1041,10 @@
     function launchBuilder(tierName, price) {
       const modal = document.getElementById('launch-modal');
       document.getElementById('json-upload-box').classList.add('hidden');
-      document.getElementById('modal-badge').textContent = `${tierName.toUpperCase()} • $${price} ONE-TIME`;
+      document.getElementById('modal-badge').textContent = `${tierName} • $${price} One-Time`;
       document.getElementById('modal-title').textContent = `Launching ${tierName}`;
       document.getElementById('modal-desc').innerHTML = `
-        You're opening the <strong>${tierName}</strong> DIY CMS Builder in <strong>Free Build &amp; Preview Mode</strong>. Customize your layouts, CSS theme, and content—your $${price} lifetime unlock is only needed when you're ready to download your finished site ZIP.
+        You're opening the <strong class="text-slate-900">${tierName}</strong> DIY CMS Builder in <strong class="text-slate-900">Free Build &amp; Preview Mode</strong>. Customize your layouts, CSS theme, and content—your $${price} lifetime unlock is only needed when you're ready to download your finished site ZIP.
       `;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1041,7 +1054,7 @@
       const modal = document.getElementById('launch-modal');
       document.getElementById('json-upload-box').classList.remove('hidden');
       document.getElementById('json-status').textContent = '';
-      document.getElementById('modal-badge').textContent = 'LIFETIME EDIT MODE';
+      document.getElementById('modal-badge').textContent = 'Lifetime Edit Mode';
       document.getElementById('modal-title').textContent = 'Load Your Saved Project (.JSON)';
       document.getElementById('modal-desc').textContent = 'Upload the project.json file from your previous Website Wizard download to restore your site and make unlimited free updates.';
       modal.classList.remove('hidden');
@@ -1050,7 +1063,7 @@
 
     function handleJsonSelected(input) {
       if (input.files && input.files[0]) {
-        document.getElementById('json-status').textContent = `✔ Loaded "${input.files[0].name}" — ready to open in builder!`;
+        document.getElementById('json-status').textContent = `✓ Loaded "${input.files[0].name}" — ready to open in builder!`;
       }
     }
 
