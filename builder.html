@@ -646,7 +646,7 @@
 
       <div class="p-6 overflow-y-auto space-y-5">
         <!-- Paywall / License Unlock Box -->
-        <div id="paywallGate" class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/60 space-y-3">
+        <div id="paywallGate" class="p-4 rounded-xl border border-indigo-200 bg-indigo-50/70 space-y-3">
           <div class="flex items-start justify-between gap-4">
             <div>
               <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white mb-1">One-Time Lifetime License</span>
@@ -660,9 +660,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button onclick="startStripeCheckout()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
-              Pay $150 AUD via Stripe &amp; Unlock Export &rarr;
-            </button>
+            <a href="https://buy.stripe.com/fZu5kD90g1zAfgf4Aje3e05" onclick="saveState()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+              <span>Pay $150 AUD via Stripe &amp; Unlock Export &rarr;</span>
+            </a>
             <span class="text-[11px] text-slate-500">Already purchased? Load your licensed <code class="bg-white px-1 py-0.5 rounded border border-slate-200">project.json</code> in the top bar.</span>
           </div>
         </div>
@@ -675,6 +675,7 @@
               Lifetime License Active &mdash; Ready to Download
             </div>
             <p class="text-[11px] text-emerald-800 mt-0.5">Bundle contains <code class="font-mono">index.html</code>, <code class="font-mono">styles.css</code>, <code class="font-mono">sitemap.xml</code>, <code class="font-mono">robots.txt</code>, <code class="font-mono">project.json</code> &amp; edit guide.</p>
+            <button type="button" onclick="lockForTesting()" class="mt-1.5 text-[11px] font-medium text-emerald-700 hover:text-emerald-950 underline">Preview locked $150 Stripe paywall</button>
           </div>
           <button onclick="generateProductionZIP()" class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shrink-0 transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1914,9 +1915,12 @@ ${s.customCss || ''}`;
       modal.classList.remove('flex');
     }
 
-    function startStripeCheckout() {
+    function lockForTesting() {
+      state.licensed = false;
+      state.stripeSessionId = '';
+      state.licensedAt = '';
       saveState();
-      window.location.href = STRIPE_PAYMENT_LINK_150;
+      syncControlsFromState();
     }
 
     function checkStripeReturnUnlock() {
